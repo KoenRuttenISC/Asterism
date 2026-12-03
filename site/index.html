@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyberfunk #1: an Asterism issue</title>
+  <meta name="description" content="A timed issue on Cyberfunk #1: annotations linked with LIN, the Asterism spec. Proof of concept.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="issue-head">
+      <p class="eyebrow">Asterism · proof of concept · LIN records</p>
+      <h1 id="issue-title">Cyberfunk #1</h1>
+      <p class="byline">Edited by <span id="issue-editor">dfunkt</span> · <a href="#terms" id="terms-link">Terms</a></p>
+    </div>
+    <button class="map-toggle" id="map-toggle" aria-controls="map-panel" aria-expanded="false">Map</button>
+  </header>
+
+  <main class="layout">
+    <section class="list-panel" id="list-panel" aria-labelledby="list-title">
+      <div class="list-bar">
+        <h2 id="list-title">Annotations</h2>
+        <label class="filter"><input type="checkbox" id="only-marked"> Show marked</label>
+      </div>
+      <ol class="annotations" id="annotations"></ol>
+      <div class="list-empty" id="list-empty" hidden></div>
+    </section>
+
+    <section class="main-panel" id="main-panel" aria-live="polite">
+      <button class="close-main" id="close-main" aria-label="Back to the annotations">← Annotations</button>
+      <article id="main"></article>
+    </section>
+
+    <aside class="map-panel" id="map-panel" aria-label="Map">
+      <div class="map-bar">
+        <h2>Map</h2>
+        <div class="map-buttons">
+          <button id="map-fit">Fit both paths</button>
+          <button id="map-entry">Where I came in</button>
+          <button id="map-now">Now playing</button>
+          <button id="map-close" class="map-close" aria-label="Close map">×</button>
+        </div>
+      </div>
+      <svg id="map" role="img" aria-label="Map of the current node, your path and the issue's path"></svg>
+      <ul class="legend">
+        <li><span class="sw sw-reader"></span>Your path</li>
+        <li><span class="sw sw-issue"></span>The issue's path (played next)</li>
+        <li><span class="sw sw-rel"></span>Relation</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="player" id="player">
+    <button class="play" id="play" aria-label="Play">▶</button>
+    <div class="now">
+      <div class="now-title" id="now-title">Cyberfunk #1</div>
+      <div class="scrub-wrap">
+        <input type="range" id="scrub" min="0" max="163.4" step="0.1" value="0" aria-label="Position">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="time" id="time">0:00 / 2:43</div>
+    <audio id="audio" preload="none"></audio>
+  </footer>
+
+  <dialog id="terms">
+    <h2>Terms</h2>
+    <p>Every record on this page is signed by its author and carries their terms. The default terms: reading, linking, quoting, search indexing, archiving and research are allowed with attribution; <strong>AI training is reserved</strong>.</p>
+    <p>This page records nothing about your reading. Your path and bookmarks stay in this browser.</p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+
+  <script src="records.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

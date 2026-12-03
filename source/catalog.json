@@ -1,0 +1,132 @@
+{
+  "_note": "Works the fragments link to, keyed by URL. 'relation' is the default relation from a fragment to this work. 'excerpt' must be verbatim from 'excerptFrom' and at most 300 characters; null means still to find. Own works (interest 'own') may carry a full body.",
+  "own": {
+    "cyberfunk-1": {
+      "title": "Cyberfunk #1", "kind": "track", "medium": "sound", "credits": "dfunkt", "date": null,
+      "sources": [{ "url": "audio/Cyberfunk1_192kbps.m4a", "type": "audio/mp4", "playable": true }]
+    },
+    "wetware-bounce": {
+      "title": "Wetware Bounce 1 #04", "kind": "track", "medium": "sound", "credits": "dfunkt", "date": "2026-12-03",
+      "sources": [{ "url": "audio/Wetware-Bounce.wav", "type": "audio/wav", "playable": true }]
+    }
+  },
+  "byUrl": {
+    "https://dfunkt.art/wetware": {
+      "id": "wetware", "title": "Wetware", "kind": "tool", "medium": "software", "credits": "dfunkt", "date": null,
+      "interest": "own", "relation": "describes", "pausesPlayer": true
+    },
+    "https://dfunkt.art/": {
+      "id": "the-bargain", "title": "The bargain: Recuperation and Détournement", "kind": "article", "medium": "text", "credits": "dfunkt", "date": null,
+      "interest": "own", "relation": "cites",
+      "body": "Every counter-culture eventually faces the gravity of the market: raw expressions of protest and systemic dissent are sanded down, smoothed into a luxurious aesthetic, and sold back to us as harmless commodities.\n\ndfunkt is no exception; it utilizes high-end design and commercial framing to turn critique into a consumable object. At the same time, it uses pop culture and technological imagery to force a physical confrontation rather than offering a comfortable escape."
+    },
+    "https://www.qobuz.com/album/amerikkkas-most-wanted-ice-cube/0060254727886": {
+      "id": "amerikkkas-most-wanted", "title": "AmeriKKKa's Most Wanted", "kind": "release", "medium": "sound", "credits": "Ice Cube", "date": "1990", "relation": "contrasts"
+    },
+    "https://www.qobuz.com/album/the-chronic-dr-dre/r3x77ee4fm9jc": {
+      "id": "the-chronic", "title": "The Chronic", "kind": "release", "medium": "sound", "credits": "Dr. Dre", "date": "1992", "relation": "describes"
+    },
+    "https://en.wikipedia.org/wiki/Recuperation_(politics)": {
+      "id": "recuperation-wikipedia", "title": "Recuperation (politics)", "kind": "article", "medium": "text", "credits": "Wikipedia contributors", "date": null, "relation": "cites",
+      "excerpt": "In the sociological sense, recuperation is the process by which politically radical ideas and images are twisted, co-opted…"
+    },
+    "https://www.hachettebookgroup.com/titles/tricia-rose/the-hip-hop-wars/9780465008971/": {
+      "id": "hip-hop-wars", "title": "The Hip Hop Wars", "kind": "book", "medium": "text", "credits": "Tricia Rose", "date": "2008", "relation": "cites",
+      "excerpt": "How hip hop shapes our conversations about race — and how race influences our consideration of hip hop"
+    },
+    "https://www.rollingstone.com/feature/dr-dres-the-chronic-10-things-you-didnt-know-119366/": {
+      "id": "rs-chronic-10-things", "title": "Dr. Dre's 'The Chronic': 10 Things You Didn't Know", "kind": "article", "medium": "text", "credits": "Rolling Stone", "date": null, "relation": "cites",
+      "excerpt": null
+    },
+    "https://pitchfork.com/reviews/albums/dr-dre-the-chronic/": {
+      "id": "pitchfork-chronic", "title": "Dr. Dre: The Chronic (review)", "kind": "review", "medium": "text", "credits": "Pitchfork", "date": null, "relation": "cites",
+      "excerpt": "The original version of Chronic track, “The Day the Niggaz Took Over,” called “Mr. Officer,” imagined a vengeful Dre switching places with King and rising up in a way he couldn’t.",
+      "excerptNote": "passage supplied by the user; the page blocks Claude's fetcher"
+    },
+    "https://en.wikipedia.org/wiki/Nuthin%27_but_a_%27G%27_Thang": {
+      "id": "nuthin-but-a-g-thang", "title": "Nuthin' but a 'G' Thang", "kind": "track", "medium": "sound", "credits": "Dr. Dre featuring Snoop Dogg", "date": "1993", "relation": "describes",
+      "excerpt": "\"Nuthin' but a 'G' Thang\" is a song by American rapper and producer Dr. Dre featuring fellow American rapper Snoop Dogg,…"
+    },
+    "https://en.wikipedia.org/wiki/Let_Me_Ride": {
+      "id": "let-me-ride", "title": "Let Me Ride", "kind": "track", "medium": "sound", "credits": "Dr. Dre", "date": "1993", "relation": "describes",
+      "excerpt": "\"Let Me Ride\" is a song by American rapper and producer Dr. Dre, released in August 1993 by Death Row, Interscope and…"
+    },
+    "http://challengingmalesupremacy.org/wp-content/uploads/2015/04/Misogyny-gangsta-rap-and-The-Piano-bell-hooks.pdf": {
+      "id": "hooks-misogyny-gangsta-rap", "title": "Misogyny, Gangsta Rap, and The Piano", "kind": "article", "medium": "text", "credits": "bell hooks", "date": "1994", "relation": "cites",
+      "excerpt": null, "excerptNote": "PDF text not extracted yet; date unverified"
+    },
+    "https://archive.org/details/nuthinbutgthangc0000quin": {
+      "id": "quinn-nuthin-but-a-g-thang", "title": "Nuthin' But a \"G\" Thang: The Culture and Commerce of Gangsta Rap", "kind": "book", "medium": "text", "credits": "Eithne Quinn", "date": "2005", "relation": "cites",
+      "excerpt": "In the late 1980s, gangsta rap music emerged in urban America, giving voice to—and making money for—a social group widely…",
+      "excerptFrom": "https://cup.columbia.edu/book/nuthin-but-a-g-thang/9780231124096"
+    },
+    "https://www.simonandschuster.com/books/Race-Rebels/Robin-D-G-Kelley/9780684826394": {
+      "id": "race-rebels", "title": "Race Rebels: Culture, Politics, and the Black Working Class", "kind": "book", "medium": "text", "credits": "Robin D. G. Kelley", "date": "1994", "relation": "cites",
+      "excerpt": "Race Rebels: Culture, Politics, and the Black Working Class is a 1994 non-fiction book by American writer Robin D. G. Kelley.",
+      "excerptFrom": "https://en.wikipedia.org/wiki/Race_Rebels"
+    },
+    "https://ucpress.edu/books/spaces-of-conflict-sounds-of-solidarity/paper": {
+      "id": "spaces-of-conflict", "title": "Spaces of Conflict, Sounds of Solidarity", "kind": "book", "medium": "text", "credits": "Gaye Theresa Johnson", "date": "2013", "relation": "cites",
+      "excerpt": "In Spaces of Conflict, Sounds of Solidarity, Gaye Theresa Johnson examines interracial anti-racist alliances, divisions among…"
+    },
+    "https://en.wikipedia.org/wiki/Grand_Upright_Music,_Ltd._v._Warner_Bros._Records_Inc.": {
+      "id": "grand-upright", "title": "Grand Upright Music, Ltd. v. Warner Bros. Records Inc.", "kind": "ruling", "medium": "text", "credits": "S.D.N.Y. (Judge Kevin T. Duffy)", "date": "1991", "relation": "describes",
+      "excerpt": "Grand Upright Music, Ltd v. Warner Bros. Records Inc., 780 F. Supp. 182 (S.D.N.Y. 1991), was a copyright case heard by…"
+    },
+    "https://www.dukeupress.edu/creative-license": {
+      "id": "creative-license", "title": "Creative License: The Law and Culture of Digital Sampling", "kind": "book", "medium": "text", "credits": "Kembrew McLeod and Peter DiCola", "date": "2011", "relation": "cites",
+      "excerpt": "How did the Depression-era folk-song collector Alan Lomax end up with a songwriting credit on Jay-Z’s song “Takeover”?"
+    },
+    "https://en.wikipedia.org/wiki/Mothership_Connection": {
+      "id": "mothership-connection", "title": "Mothership Connection", "kind": "release", "medium": "sound", "credits": "Parliament", "date": "1975", "relation": "descendsFrom",
+      "excerpt": "Mothership Connection is the fourth album by the American funk band Parliament, released on December 15, 1975,…"
+    },
+    "https://nmaahc.si.edu/lowriders": {
+      "id": "nmaahc-lowriders", "title": "Lowriders", "kind": "article", "medium": "text", "credits": "Smithsonian National Museum of African American History and Culture", "date": null, "relation": "cites",
+      "excerpt": "The image of lowriders coasting down L.A.'s Crenshaw Boulevard and bouncing in rhythmic unison to the bass-driven music of gangsta rap would become synonymous with the stylized presentation of west coast, urban hip hop culture."
+    },
+    "https://www.versobooks.com/products/1320-city-of-quartz": {
+      "id": "city-of-quartz", "title": "City of Quartz: Excavating the Future in Los Angeles", "kind": "book", "medium": "text", "credits": "Mike Davis", "date": "1990", "relation": "cites",
+      "excerpt": "A new edition of Mike Davis’s visionary work on Los Angeles and the transformation of the modern city."
+    },
+    "https://www.soundonsound.com/reviews/moog-minimoog-model-d": {
+      "id": "minimoog-model-d", "title": "Minimoog Model D", "kind": "instrument", "medium": "object", "credits": "Moog", "date": "1970", "relation": "describes",
+      "excerpt": "Soon, for the first time in 35 years, you will be a able to walk into a shop and buy a brand-new Minimoog.",
+      "excerptNote": "opening of Gordon Reid's 2016 review of the reissue ('a able' sic)"
+    },
+    "https://www.dukeupress.edu/mp3": {
+      "id": "mp3-meaning-of-a-format", "title": "MP3: The Meaning of a Format", "kind": "book", "medium": "text", "credits": "Jonathan Sterne", "date": "2012", "relation": "cites",
+      "excerpt": "MP3: The Meaning of a Format recounts the hundred-year history of the world's most common format for recorded audio."
+    },
+    "https://www.newyorker.com/tech/annals-of-technology/chatgpt-is-a-blurry-jpeg-of-the-web": {
+      "id": "blurry-jpeg", "title": "ChatGPT Is a Blurry JPEG of the Web", "kind": "article", "medium": "text", "credits": "Ted Chiang", "date": "2023", "relation": "cites",
+      "excerpt": null, "excerptNote": "page blocks the fetcher; URL unverified"
+    },
+    "https://www.nature.com/articles/s41586-024-07566-y": {
+      "id": "model-collapse-nature", "title": "AI models collapse when trained on recursively generated data", "kind": "article", "medium": "text", "credits": "Ilia Shumailov et al.", "date": "2024", "relation": "cites",
+      "excerpt": null, "excerptNote": "page behind a login redirect"
+    },
+    "https://www.qobuz.com/nl-nl/album/i-am-sitting-in-a-room-alvin-lucier/ige3ljcxvl2t7": {
+      "id": "i-am-sitting-in-a-room", "title": "I Am Sitting in a Room", "kind": "release", "medium": "sound", "credits": "Alvin Lucier", "date": "1969", "relation": "pairs",
+      "excerpt": "I Am Sitting in a Room is a sound art piece by the American composer and sound artist Alvin Lucier composed in 1969.",
+      "excerptFrom": "https://en.wikipedia.org/wiki/I_Am_Sitting_in_a_Room"
+    },
+    "https://www.routledge.com/Subculture-The-Meaning-of-Style/Hebdige/p/book/9780415039499": {
+      "id": "subculture", "title": "Subculture: The Meaning of Style", "kind": "book", "medium": "text", "credits": "Dick Hebdige", "date": "1979", "relation": "cites",
+      "excerpt": null, "excerptNote": "publisher page has only reviewers' blurbs; use the book's opening"
+    },
+    "https://www.e-flux.com/journal/10/61362/in-defense-of-the-poor-image/": {
+      "id": "poor-image", "title": "In Defense of the Poor Image", "kind": "essay", "medium": "text", "credits": "Hito Steyerl", "date": "2009", "relation": "cites",
+      "excerpt": "The poor image is a copy in motion. Its quality is bad, its resolution substandard. As it accelerates, it deteriorates."
+    },
+    "https://en.wikipedia.org/wiki/G-funk": {
+      "id": "g-funk-wikipedia", "title": "G-funk", "kind": "article", "medium": "text", "credits": "Wikipedia contributors", "date": null, "relation": "cites",
+      "excerpt": "G-funk, short for gangsta funk, is a sub-genre of gangsta rap that emerged from the West Coast scene in the early 1990s."
+    }
+  },
+  "extraLinks": [
+    { "subject": "frag-0-45", "object": "frag-0-00", "relation": "answers", "reasonFromSentenceContaining": "recuperation perspective ignores" },
+    { "subject": "wetware-bounce", "object": "cyberfunk-1", "relation": "versionOf", "reason": "Eight bars of Cyberfunk #1 rendered through Wetware.", "interest": "own" },
+    { "subject": "wetware-bounce", "object": "wetware", "relation": "madeWith", "reason": "Rendered with Wetware, dfunkt's own sound tool.", "interest": "own" }
+  ]
+}

@@ -1,0 +1,1297 @@
+[
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l001",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/amerikkkas-most-wanted",
+    "relation": "contrasts",
+    "family": "judgment",
+    "hierarchical": false,
+    "reason": "Following the 1992 Los Angeles uprising, West Coast hip-hop pivoted from the confrontational political urgency of early gangsta rap—such as Ice Cube's AmeriKKKa's Most Wanted—toward G-Funk, exemplified by Dr. Dre’s The Chronic.",
+    "author": "dfunkt",
+    "linkText": "AmeriKKKa's Most Wanted"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l002",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/the-chronic",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Following the 1992 Los Angeles uprising, West Coast hip-hop pivoted from the confrontational political urgency of early gangsta rap—such as Ice Cube's AmeriKKKa's Most Wanted—toward G-Funk, exemplified by Dr. Dre’s The Chronic.",
+    "author": "dfunkt",
+    "linkText": "The Chronic"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l003",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/recuperation-wikipedia",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "One perspective frames G-Funk as commercial recuperation - a process by which radical culture is co-opted or diluted in order to become acceptable to bourgeois society.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "recuperation"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l004",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/hip-hop-wars",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Tricia Rose The Hip Hop Wars argues that major-label consolidation favored marketable hedonism over systemic critique.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "The Hip Hop Wars"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l005",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/rs-chronic-10-things",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Tellingly, \"Mr. Officer\", an anti-police track naming LAPD chief Daryl Gates, was dropped from The Chronic and never released (Rolling Stone), (Pitchfork).",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Rolling Stone"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l006",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/pitchfork-chronic",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Tellingly, \"Mr. Officer\", an anti-police track naming LAPD chief Daryl Gates, was dropped from The Chronic and never released (Rolling Stone), (Pitchfork).",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Pitchfork"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l007",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/nuthin-but-a-g-thang",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "The two remaining political tracks remained deep cuts, whereas three party anthems were selected as the record's singles: \"Nuthin' but a 'G' Thang\", \"Dre Day\" and \"Let Me Ride\".",
+    "author": "dfunkt",
+    "linkText": "\"Nuthin' but a 'G' Thang\""
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l008",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/let-me-ride",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "The two remaining political tracks remained deep cuts, whereas three party anthems were selected as the record's singles: \"Nuthin' but a 'G' Thang\", \"Dre Day\" and \"Let Me Ride\".",
+    "author": "dfunkt",
+    "linkText": "\"Let Me Ride\""
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l009",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/hooks-misogyny-gangsta-rap",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Bell Hooks and Eithne Quinn in Nuthin' But a \"G\" Thang demonstrate that recuperation did not require sanitizing the content—only severing it from institutional culpability.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Bell Hooks"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l010",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/quinn-nuthin-but-a-g-thang",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Bell Hooks and Eithne Quinn in Nuthin' But a \"G\" Thang demonstrate that recuperation did not require sanitizing the content—only severing it from institutional culpability.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Nuthin' But a \"G\" Thang"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l011",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-45",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/race-rebels",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Robin D. G. Kelley in Race Rebels and Gaye Theresa Johnson in Spaces of Conflict, Sounds of Solidarity argue that the turn toward warm grooves and hedonistic themes provided a sonic sanctuary, offering a traumatized population a refuge from state surveillance and street-level grief.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Race Rebels"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l012",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-45",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/spaces-of-conflict",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Robin D. G. Kelley in Race Rebels and Gaye Theresa Johnson in Spaces of Conflict, Sounds of Solidarity argue that the turn toward warm grooves and hedonistic themes provided a sonic sanctuary, offering a traumatized population a refuge from state surveillance and street-level grief.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Spaces of Conflict, Sounds of Solidarity"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l013",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/grand-upright",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "However, following landmark copyright rulings—most notably Grand Upright Music, Ltd. v. Warner Bros. Records Inc. (1991)—clearing samples of master recordings became prohibitively expensive.",
+    "author": "dfunkt",
+    "linkText": "Grand Upright Music, Ltd. v. Warner Bros. Records Inc."
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l014",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/creative-license",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Music historians and legal scholars such as Kembrew McLeod and Peter DiCola in Creative License demonstrate how these legal pressures forced producers away from dense, multi-layered sample mosaics toward interpolation: hiring live session musicians to replay foundational grooves, bypassing master-use royalties while only paying publishing fees.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Creative License"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l015",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-15",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mothership-connection",
+    "relation": "descendsFrom",
+    "family": "lineage",
+    "hierarchical": true,
+    "reason": "Drawing directly from the sonic blueprint of George Clinton’s Parliament-Funkadelic and Roger Troutman’s Zapp, producers like Cold 187um (Above the Law) and Dr. Dre re-engineered funk for Los Angeles’s sprawling, car-centric geography.",
+    "author": "dfunkt",
+    "linkText": "Parliament-Funkadelic"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l016",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-15",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/nmaahc-lowriders",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Heavily shaped by South Central’s lowrider and cruising culture and the territorial street dynamics chronicled in Mike Davis’s City of Quartz, G-Funk was engineered specifically as mobile architecture.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "lowrider and cruising culture"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l017",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-15",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/city-of-quartz",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Heavily shaped by South Central’s lowrider and cruising culture and the territorial street dynamics chronicled in Mike Davis’s City of Quartz, G-Funk was engineered specifically as mobile architecture.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "City of Quartz"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l018",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-15",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/minimoog-model-d",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Dre utilized live bass, talkboxes, and analog synthesizers—specifically the Minimoog—to craft piercing high-pitched leads and heavy, sustained sub-bass designed to project from custom trunk speaker enclosures along Crenshaw Boulevard.",
+    "author": "dfunkt",
+    "linkText": "Minimoog"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l019",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-22",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mp3-meaning-of-a-format",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "A lossy codec operates on a judgment call about human perception: it encodes a statistical model of an average listener and throws away whatever that model predicts the ear will not miss (Jonathan Sterne, MP3: The Meaning of a Format).",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Jonathan Sterne, MP3: The Meaning of a Format"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l020",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-30",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/blurry-jpeg",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Ted Chiang’s characterization of ChatGPT as a blurry JPEG of the web captures the mechanism: a lossy compression of existing text and media that preserves the broad average while smoothing out the specific edge.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "ChatGPT as a blurry JPEG"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l021",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-30",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/model-collapse-nature",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "When models train recursively on synthetic outputs, minority registers and rare idioms erode first—a dynamic of model collapse in which iterative resampling strips away the tail of the distribution.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "model collapse"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l022",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-30",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/i-am-sitting-in-a-room",
+    "relation": "pairs",
+    "family": "judgment",
+    "hierarchical": false,
+    "reason": "Alvin Lucier demonstrated the acoustic limit of this loop in 1969 with I Am Sitting in a Room: pass speech through enough cycles of recording and playback in a space, and the intelligible voice dissolves into the resonant frequencies of the room itself.",
+    "author": "dfunkt",
+    "linkText": "I Am Sitting in a Room"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l023",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/subculture",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "A subculture’s sound is detached from the material pressures and collective friction that gave it urgency, then repackaged as pure style—a process Dick Hebdige analyzed as incorporation in Subculture: The Meaning of Style.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "Subculture: The Meaning of Style"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l024",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/poor-image",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "Hito Steyerl’s essay \"In Defense of the Poor Image\" diagnoses this exact bargain, where degraded copies gain circulation speed and reach precisely by shedding fidelity, context, and historical weight.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "\"In Defense of the Poor Image\""
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l025",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-20",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/wetware",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "By routing audio through Wetware—DFUNKT’s own processing tool that pushes signals across early digital telephony lines—it exposes packet loss, codec jumps, and skeletal spectral artifacts as compositional elements rather than mere errors.",
+    "author": "dfunkt",
+    "interest": "own",
+    "linkText": "Wetware"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l026",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-20",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/the-bargain",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "That move operates as détournement, yet it remains inside the same gravity well: DFUNKT states directly that even critical aesthetic work is liable to be absorbed as a consumable commodity.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "interest": "own",
+    "linkText": "states directly"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l027",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-g-funk",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/g-funk-wikipedia",
+    "relation": "cites",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": "G-funk is a style of West Coast hip-hop that took shape in Los Angeles in the early 1990s and reached the mainstream with Dr. Dre's The Chronic and Ice Cube's The Predator in late 1992.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "linkText": "G-funk"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l028",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-g-funk",
+    "relation": "partOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": null,
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l029",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-45",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-g-funk",
+    "relation": "partOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": null,
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l030",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-g-funk",
+    "relation": "partOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": null,
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l031",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-15",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-g-funk",
+    "relation": "partOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": null,
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l032",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-22",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-digitization",
+    "relation": "partOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": null,
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l033",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-30",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-digitization",
+    "relation": "partOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": null,
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l034",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-digitization",
+    "relation": "partOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": null,
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l035",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-20",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-digitization",
+    "relation": "partOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": null,
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l036",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": null,
+    "author": "dfunkt",
+    "selector": {
+      "type": "FragmentSelector",
+      "conformsTo": "http://www.w3.org/TR/media-frags/",
+      "value": "t=0,45",
+      "source": "audio/Cyberfunk1_192kbps.m4a"
+    }
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l037",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-45",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": null,
+    "author": "dfunkt",
+    "selector": {
+      "type": "FragmentSelector",
+      "conformsTo": "http://www.w3.org/TR/media-frags/",
+      "value": "t=45,60",
+      "source": "audio/Cyberfunk1_192kbps.m4a"
+    }
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l038",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": null,
+    "author": "dfunkt",
+    "selector": {
+      "type": "FragmentSelector",
+      "conformsTo": "http://www.w3.org/TR/media-frags/",
+      "value": "t=60,75",
+      "source": "audio/Cyberfunk1_192kbps.m4a"
+    }
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l039",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-15",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": null,
+    "author": "dfunkt",
+    "selector": {
+      "type": "FragmentSelector",
+      "conformsTo": "http://www.w3.org/TR/media-frags/",
+      "value": "t=75,82",
+      "source": "audio/Cyberfunk1_192kbps.m4a"
+    }
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l040",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-22",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": null,
+    "author": "dfunkt",
+    "selector": {
+      "type": "FragmentSelector",
+      "conformsTo": "http://www.w3.org/TR/media-frags/",
+      "value": "t=82,90",
+      "source": "audio/Cyberfunk1_192kbps.m4a"
+    },
+    "hear": "stutter"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l041",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-30",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": null,
+    "author": "dfunkt",
+    "selector": {
+      "type": "FragmentSelector",
+      "conformsTo": "http://www.w3.org/TR/media-frags/",
+      "value": "t=90,120",
+      "source": "audio/Cyberfunk1_192kbps.m4a"
+    }
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l042",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-00",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": null,
+    "author": "dfunkt",
+    "selector": {
+      "type": "FragmentSelector",
+      "conformsTo": "http://www.w3.org/TR/media-frags/",
+      "value": "t=120,140",
+      "source": "audio/Cyberfunk1_192kbps.m4a"
+    }
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l043",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-20",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "describes",
+    "family": "commentary",
+    "hierarchical": false,
+    "reason": null,
+    "author": "dfunkt",
+    "selector": {
+      "type": "FragmentSelector",
+      "conformsTo": "http://www.w3.org/TR/media-frags/",
+      "value": "t=140,163.4",
+      "source": "audio/Cyberfunk1_192kbps.m4a"
+    }
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l044",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-45",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "relation": "answers",
+    "family": "lineage",
+    "hierarchical": false,
+    "reason": "While informative, the recuperation perspective ignores how G-Funk was a response to the needs of a fractured local community, dealing with the physical devastation of the LA riots, ongoing LAPD militarization, and the economic fallout of deindustrialization.",
+    "author": "dfunkt"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l045",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/wetware-bounce",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+    "relation": "versionOf",
+    "family": "material",
+    "hierarchical": true,
+    "reason": "Eight bars of Cyberfunk #1 rendered through Wetware.",
+    "author": "dfunkt",
+    "interest": "own"
+  },
+  {
+    "$type": "art.dfunkt.lin.link",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l046",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-03T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/wetware-bounce",
+    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/wetware",
+    "relation": "madeWith",
+    "family": "material",
+    "hierarchical": false,
+    "reason": "Rendered with Wetware, dfunkt's own sound tool.",
+    "author": "dfunkt",
+    "localTerm": true,
+    "interest": "own"
+  }
+]

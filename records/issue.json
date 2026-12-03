@@ -1,0 +1,34 @@
+{
+  "$type": "art.dfunkt.lin.collection",
+  "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.collection/cyberfunk-1-issue",
+  "did": "did:web:dfunkt.art",
+  "createdAt": "2026-12-03T00:00:00Z",
+  "terms": {
+    "version": "lin-default-draft-1",
+    "aiTraining": "reserved",
+    "allows": [
+      "read",
+      "link",
+      "quote",
+      "index",
+      "archive",
+      "research"
+    ],
+    "attribution": "required"
+  },
+  "title": "Cyberfunk #1",
+  "editor": "dfunkt",
+  "kind": "issue",
+  "timing": "timed",
+  "media": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+  "items": [
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l036",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l037",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l038",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l039",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l040",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l041",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l042",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l043"
+  ]
+}
