@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asterism: the web</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header class="head">
+    <span class="brand">✳ The web</span>
+    <span class="webname" id="webname"></span>
+  </header>
+  <p class="here" id="here" aria-live="polite"></p>
+
+  <div class="tools">
+    <label class="overlay"><input type="checkbox" id="overlay" checked> Issue overlay</label>
+    <span class="zoom">
+      <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+      <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+      <button type="button" id="fit">Fit</button>
+    </span>
+  </div>
+
+  <div class="stage" id="stage">
+    <svg id="map" role="img" aria-labelledby="map-desc"><desc id="map-desc">Map of the web around this page</desc></svg>
+    <div class="tags" id="tags"></div>
+    <div class="popover" id="popover" role="dialog" aria-modal="false" hidden></div>
+    <p class="empty" id="empty" hidden></p>
+  </div>
+  <ul class="sr-only" id="sr-list" aria-label="Links of the selected work"></ul>
+
+  <div class="legend" aria-hidden="true">
+    <span><i class="sw sw-path"></i>Your path</span>
+    <span><i class="sw sw-web"></i>Web</span>
+    <span><i class="sw sw-issue"></i>Issue</span>
+    <span><i class="dot"></i>In the issue</span>
+  </div>
+  <nav class="nav" aria-label="Your path">
+    <button type="button" id="nav-start">⏮ Start</button>
+    <button type="button" id="nav-back">◀ Back</button>
+    <button type="button" id="nav-fwd">Forward ▶</button>
+    <button type="button" id="nav-end">End ⏭</button>
+  </nav>
+
+  <script src="records.js"></script>
+  <script src="lib.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

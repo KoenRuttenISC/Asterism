@@ -1,0 +1,7 @@
+{
+  "_note": "Works the graph needs that no annotation links to directly (decided 5 Dec). No source URL means status 'unavailable'.",
+  "works": {
+    "mr-officer": {"title": "Mr. Officer", "kind": "track", "medium": "sound", "credits": "Dr. Dre", "date": null, "status": "unavailable", "note": "Dropped from The Chronic and never released (Pitchfork, Rolling Stone)."},
+    "doggystyle": {"title": "Doggystyle", "kind": "release", "medium": "sound", "credits": "Snoop Doggy Dogg", "date": "1993", "status": "available"}
+  }
+}

@@ -53,7 +53,9 @@
     },
     "http://challengingmalesupremacy.org/wp-content/uploads/2015/04/Misogyny-gangsta-rap-and-The-Piano-bell-hooks.pdf": {
       "id": "hooks-misogyny-gangsta-rap", "title": "Misogyny, Gangsta Rap, and The Piano", "kind": "article", "medium": "text", "credits": "bell hooks", "date": "1994", "relation": "cites",
-      "excerpt": null, "excerptNote": "PDF text not extracted yet; date unverified"
+      "excerpt": "For the past several months white mainstream media has been calling me to hear my views on gangsta rap. Whether major television networks, or small independent radio shows, they seek me out for the black and feminist \"take\" on the issue.",
+      "excerptFrom": "http://challengingmalesupremacy.org/wp-content/uploads/2015/04/Misogyny-gangsta-rap-and-The-Piano-bell-hooks.pdf",
+      "excerptNote": "verbatim from the PDF, extracted 2026-12-05; the PDF's heading reads 'Sexism and Misogyny: Who Takes the Rap? / Misogyny, gangsta rap, and The Piano'; date unverified"
     },
     "https://archive.org/details/nuthinbutgthangc0000quin": {
       "id": "quinn-nuthin-but-a-g-thang", "title": "Nuthin' But a \"G\" Thang: The Culture and Commerce of Gangsta Rap", "kind": "book", "medium": "text", "credits": "Eithne Quinn", "date": "2005", "relation": "cites",

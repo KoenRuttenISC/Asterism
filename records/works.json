@@ -3,7 +3,7 @@
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -24,19 +24,27 @@
     "date": null,
     "sources": [
       {
-        "url": "audio/Cyberfunk1_192kbps.m4a",
+        "url": "https://asterism.dfunkt.art/media/cyberfunk1-visualizer-720p.mp4",
+        "type": "video/mp4",
+        "playable": true,
+        "duration": 161.28
+      },
+      {
+        "url": "https://asterism.dfunkt.art/media/Cyberfunk1_192kbps.m4a",
         "type": "audio/mp4",
-        "playable": true
+        "playable": true,
+        "duration": 163.4
       }
     ],
     "author": "dfunkt",
-    "interest": "own"
+    "interest": "own",
+    "mapLabel": "Cyberfunk #1"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/wetware-bounce",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -63,13 +71,14 @@
       }
     ],
     "author": "dfunkt",
-    "interest": "own"
+    "interest": "own",
+    "mapLabel": "Wetware Bounce"
   },
   {
     "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-00",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/wetware",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -83,237 +92,28 @@
       ],
       "attribution": "required"
     },
-    "title": "G-FUNK AND RECUPERATION",
-    "kind": "essay",
-    "medium": "text",
+    "title": "Wetware",
+    "kind": "tool",
+    "medium": "software",
     "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "Following the 1992 Los Angeles uprising, West Coast hip-hop pivoted from the confrontational political urgency of early gangsta rap—such as Ice Cube's [*AmeriKKKa's Most Wanted*](https://www.qobuz.com/album/amerikkkas-most-wanted-ice-cube/0060254727886)—toward G-Funk, exemplified by Dr. Dre’s [*The Chronic*](https://www.qobuz.com/album/the-chronic-dr-dre/r3x77ee4fm9jc). This musical shift—which paired Parliament-Funkadelic-derived grooves with lyrics generally abandoning political criticism in favor of hedonist escapism— is subject to various interpretations.\n\nOne perspective frames G-Funk as commercial [recuperation](https://en.wikipedia.org/wiki/Recuperation_(politics)) - a process by which radical culture is co-opted or diluted in order to become acceptable to bourgeois society. Tricia Rose [*The Hip Hop Wars*](https://www.hachettebookgroup.com/titles/tricia-rose/the-hip-hop-wars/9780465008971/) argues that major-label consolidation favored marketable hedonism over systemic critique. \n\nTellingly, \"Mr. Officer\", an anti-police track naming LAPD chief Daryl Gates, was dropped from The Chronic and never released ([Rolling Stone](https://www.rollingstone.com/feature/dr-dres-the-chronic-10-things-you-didnt-know-119366/)), ([Pitchfork](https://pitchfork.com/reviews/albums/dr-dre-the-chronic/)). The two remaining political tracks remained deep cuts, whereas three party anthems were selected as the record's singles: [\"Nuthin' but a 'G' Thang\"](https://en.wikipedia.org/wiki/Nuthin%27_but_a_%27G%27_Thang), \"Dre Day\" and [\"Let Me Ride\"](https://en.wikipedia.org/wiki/Let_Me_Ride).\n\nWhile political messaging took a backseat to escapism, G-Funk remained explicitly violent and misogynistic. [Bell Hooks](http://challengingmalesupremacy.org/wp-content/uploads/2015/04/Misogyny-gangsta-rap-and-The-Piano-bell-hooks.pdf) and Eithne Quinn in [*Nuthin' But a \"G\" Thang*](https://archive.org/details/nuthinbutgthangc0000quin) demonstrate that recuperation did not require sanitizing the content—only severing it from institutional culpability. By abstracting violence into a self-contained lifestyle fantasy rather than an indictment of state power, G-Funk allowed mainstream suburban audiences to consume vicarious danger as safe escapism without confronting societal complicity.",
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-0-45",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "G-FUNK AS SONIC SANCTUARY",
-    "kind": "essay",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "While informative, the recuperation perspective ignores how G-Funk was a response to the needs of a fractured local community, dealing with the physical devastation of the LA riots, ongoing LAPD militarization, and the economic fallout of deindustrialization. Robin D. G. Kelley in [*Race Rebels*](https://www.simonandschuster.com/books/Race-Rebels/Robin-D-G-Kelley/9780684826394) and Gaye Theresa Johnson in [*Spaces of Conflict, Sounds of Solidarity*](https://ucpress.edu/books/spaces-of-conflict-sounds-of-solidarity/paper) argue that the turn toward warm grooves and hedonistic themes provided a sonic sanctuary, offering a traumatized population a refuge from state surveillance and street-level grief.",
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-00",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "G-FUNK: SONIC LINEAGE AND EXTERNAL INFLUENCES",
-    "kind": "essay",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "Sonically, G-Funk emerged from the intersection of 1970s funk heritage, evolving studio hardware, tightening intellectual property law, and the specific street-level realities of Southern California. Early West Coast hip-hop relied heavily on raw, sample-based collages built on samplers like the E-mu SP-1200 and Akai MPC60. However, following landmark copyright rulings—most notably [*Grand Upright Music, Ltd. v. Warner Bros. Records Inc.*](https://en.wikipedia.org/wiki/Grand_Upright_Music,_Ltd._v._Warner_Bros._Records_Inc.) (1991)—clearing samples of master recordings became prohibitively expensive. Music historians and legal scholars such as Kembrew McLeod and Peter DiCola in [*Creative License*](https://www.dukeupress.edu/creative-license) demonstrate how these legal pressures forced producers away from dense, multi-layered sample mosaics toward interpolation: hiring live session musicians to replay foundational grooves, bypassing master-use royalties while only paying publishing fees.",
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-15",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "G-FUNK: A LOCAL PHENOMENON",
-    "kind": "essay",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "Drawing directly from the sonic blueprint of George Clinton’s [Parliament-Funkadelic](https://en.wikipedia.org/wiki/Mothership_Connection) and Roger Troutman’s Zapp, producers like Cold 187um (Above the Law) and Dr. Dre re-engineered funk for Los Angeles’s sprawling, car-centric geography. Heavily shaped by South Central’s [lowrider and cruising culture](https://nmaahc.si.edu/lowriders) and the territorial street dynamics chronicled in Mike Davis’s [*City of Quartz*](https://www.versobooks.com/products/1320-city-of-quartz), G-Funk was engineered specifically as mobile architecture. Dre utilized live bass, talkboxes, and analog synthesizers—specifically the [Minimoog](https://www.soundonsound.com/reviews/moog-minimoog-model-d)—to craft piercing high-pitched leads and heavy, sustained sub-bass designed to project from custom trunk speaker enclosures along Crenshaw Boulevard.",
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-22",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "DIGITIZATION: THE LOSS OF SOUND (I)",
-    "kind": "essay",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "A lossy codec operates on a judgment call about human perception: it encodes a statistical model of an average listener and throws away whatever that model predicts the ear will not miss ([Jonathan Sterne, *MP3: The Meaning of a Format*](https://www.dukeupress.edu/mp3)). What survives is the typical; what gets excised is the irreducible detail—the room’s acoustics, the physical grain, the lived context.",
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-1-30",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "DIGITIZATION: REPRODUCTION AND COLLAPSE",
-    "kind": "essay",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "Generative models execute the same reduction across culture at scale. Ted Chiang’s characterization of [ChatGPT as a blurry JPEG](https://www.newyorker.com/tech/annals-of-technology/chatgpt-is-a-blurry-jpeg-of-the-web) of the web captures the mechanism: a lossy compression of existing text and media that preserves the broad average while smoothing out the specific edge. When models train recursively on synthetic outputs, minority registers and rare idioms erode first—a dynamic of [model collapse](https://www.nature.com/articles/s41586-024-07566-y) in which iterative resampling strips away the tail of the distribution. Alvin Lucier demonstrated the acoustic limit of this loop in 1969 with [*I Am Sitting in a Room*](https://www.qobuz.com/nl-nl/album/i-am-sitting-in-a-room-alvin-lucier/ige3ljcxvl2t7): pass speech through enough cycles of recording and playback in a space, and the intelligible voice dissolves into the resonant frequencies of the room itself. Repeated transmission converges on the medium rather than the source.",
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-00",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "DIGITIZATION: THE SOUND OF LOSS",
-    "kind": "essay",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "Recuperation performs an analogous compression on social meaning. A subculture’s sound is detached from the material pressures and collective friction that gave it urgency, then repackaged as pure style—a process Dick Hebdige analyzed as incorporation in [*Subculture: The Meaning of Style*](https://www.routledge.com/Subculture-The-Meaning-of-Style/Hebdige/p/book/9780415039499). Market capture and statistical averaging compound one another: commercial circulation strips away provenance and political context, predictive models average what remains, and the flattened average is re-presented as the baseline norm. Hito Steyerl’s essay [\"In Defense of the Poor Image\"](https://www.e-flux.com/journal/10/61362/in-defense-of-the-poor-image/) diagnoses this exact bargain, where degraded copies gain circulation speed and reach precisely by shedding fidelity, context, and historical weight.",
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/frag-2-20",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "DIGITIZATION: DETOURNEMENT",
-    "kind": "essay",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "Cyberfunk turns that degradation back into material. By routing audio through [Wetware](https://dfunkt.art/wetware)—*DFUNKT*’s own processing tool that pushes signals across early digital telephony lines—it exposes packet loss, codec jumps, and skeletal spectral artifacts as compositional elements rather than mere errors. That move operates as *détournement*, yet it remains inside the same gravity well: *DFUNKT* [states directly](https://dfunkt.art/) that even critical aesthetic work is liable to be absorbed as a consumable commodity.",
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-g-funk",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "G-FUNK",
-    "kind": "essay",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "[G-funk](https://en.wikipedia.org/wiki/G-funk) is a style of West Coast hip-hop that took shape in Los Angeles in the early 1990s and reached the mainstream with Dr. Dre's *The Chronic* and Ice Cube's *The Predator* in late 1992. It slowed the tempo, replayed Parliament-Funkadelic grooves with live players and synthesizers rather than only sampling them, and laid high synth leads over deep bass. Cyberfunk is built on it. This issue reads g-funk four ways: as recuperation, as sanctuary, as the product of law and hardware, and as music made for one city. The readings don't resolve into one; they sit side by side.",
+    "date": null,
+    "pausesPlayer": true,
+    "sources": [
+      {
+        "url": "https://dfunkt.art/wetware",
+        "addedBy": "dfunkt",
+        "status": "available"
+      }
+    ],
     "author": "dfunkt",
     "interest": "own",
-    "role": "parent"
+    "mapLabel": "Wetware"
   },
   {
     "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/parent-digitization",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/the-bargain",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -327,21 +127,28 @@
       ],
       "attribution": "required"
     },
-    "title": "DIGITIZATION",
-    "kind": "essay",
+    "title": "The bargain: Recuperation and Détournement",
+    "kind": "article",
     "medium": "text",
     "credits": "dfunkt",
-    "date": "2026-12-03",
-    "body": "Every transmission decides what can be lost. A lossy codec keeps what a model of the average listener expects to hear; a generative model keeps what is frequent in the record it learned from; recuperation keeps what sells. These fragments follow that logic from sound to culture: what compression removes, how repeated copying converges on the medium, how market capture and statistical averaging compound one another, and what happens when the loss itself becomes the instrument. Cyberfunk's source material is made of that loss.",
+    "date": null,
+    "body": "Every counter-culture eventually faces the gravity of the market: raw expressions of protest and systemic dissent are sanded down, smoothed into a luxurious aesthetic, and sold back to us as harmless commodities.\n\ndfunkt is no exception; it utilizes high-end design and commercial framing to turn critique into a consumable object. At the same time, it uses pop culture and technological imagery to force a physical confrontation rather than offering a comfortable escape.",
+    "sources": [
+      {
+        "url": "https://dfunkt.art/",
+        "addedBy": "dfunkt",
+        "status": "available"
+      }
+    ],
     "author": "dfunkt",
     "interest": "own",
-    "role": "parent"
+    "mapLabel": "The bargain"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/amerikkkas-most-wanted",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -367,13 +174,14 @@
         "status": "available"
       }
     ],
-    "excerpt": null
+    "excerpt": null,
+    "mapLabel": "AmeriKKKa's"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/the-chronic",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -399,13 +207,14 @@
         "status": "available"
       }
     ],
-    "excerpt": null
+    "excerpt": null,
+    "mapLabel": "The Chronic"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/recuperation-wikipedia",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -434,13 +243,14 @@
     "excerpt": {
       "text": "In the sociological sense, recuperation is the process by which politically radical ideas and images are twisted, co-opted…",
       "from": "https://en.wikipedia.org/wiki/Recuperation_(politics)"
-    }
+    },
+    "mapLabel": "Recuperation"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/hip-hop-wars",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -469,13 +279,14 @@
     "excerpt": {
       "text": "How hip hop shapes our conversations about race — and how race influences our consideration of hip hop",
       "from": "https://www.hachettebookgroup.com/titles/tricia-rose/the-hip-hop-wars/9780465008971/"
-    }
+    },
+    "mapLabel": "Hip Hop Wars"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/rs-chronic-10-things",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -501,13 +312,14 @@
         "status": "available"
       }
     ],
-    "excerpt": null
+    "excerpt": null,
+    "mapLabel": "Rolling Stone"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/pitchfork-chronic",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -537,13 +349,13 @@
       "text": "The original version of Chronic track, “The Day the Niggaz Took Over,” called “Mr. Officer,” imagined a vengeful Dre switching places with King and rising up in a way he couldn’t.",
       "from": "https://pitchfork.com/reviews/albums/dr-dre-the-chronic/"
     },
-    "excerptNote": "passage supplied by the user; the page blocks Claude's fetcher"
+    "mapLabel": "Pitchfork"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/nuthin-but-a-g-thang",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -572,13 +384,14 @@
     "excerpt": {
       "text": "\"Nuthin' but a 'G' Thang\" is a song by American rapper and producer Dr. Dre featuring fellow American rapper Snoop Dogg,…",
       "from": "https://en.wikipedia.org/wiki/Nuthin%27_but_a_%27G%27_Thang"
-    }
+    },
+    "mapLabel": "Nuthin'"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/let-me-ride",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -607,13 +420,14 @@
     "excerpt": {
       "text": "\"Let Me Ride\" is a song by American rapper and producer Dr. Dre, released in August 1993 by Death Row, Interscope and…",
       "from": "https://en.wikipedia.org/wiki/Let_Me_Ride"
-    }
+    },
+    "mapLabel": "Let Me Ride"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/hooks-misogyny-gangsta-rap",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -639,14 +453,17 @@
         "status": "available"
       }
     ],
-    "excerpt": null,
-    "excerptNote": "PDF text not extracted yet; date unverified"
+    "excerpt": {
+      "text": "For the past several months white mainstream media has been calling me to hear my views on gangsta rap. Whether major television networks, or small independent radio shows, they seek me out for the black and feminist \"take\" on the issue.",
+      "from": "http://challengingmalesupremacy.org/wp-content/uploads/2015/04/Misogyny-gangsta-rap-and-The-Piano-bell-hooks.pdf"
+    },
+    "mapLabel": "hooks"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/quinn-nuthin-but-a-g-thang",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -675,13 +492,14 @@
     "excerpt": {
       "text": "In the late 1980s, gangsta rap music emerged in urban America, giving voice to—and making money for—a social group widely…",
       "from": "https://cup.columbia.edu/book/nuthin-but-a-g-thang/9780231124096"
-    }
+    },
+    "mapLabel": "Quinn"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/race-rebels",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -710,13 +528,14 @@
     "excerpt": {
       "text": "Race Rebels: Culture, Politics, and the Black Working Class is a 1994 non-fiction book by American writer Robin D. G. Kelley.",
       "from": "https://en.wikipedia.org/wiki/Race_Rebels"
-    }
+    },
+    "mapLabel": "Race Rebels"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/spaces-of-conflict",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -745,13 +564,14 @@
     "excerpt": {
       "text": "In Spaces of Conflict, Sounds of Solidarity, Gaye Theresa Johnson examines interracial anti-racist alliances, divisions among…",
       "from": "https://ucpress.edu/books/spaces-of-conflict-sounds-of-solidarity/paper"
-    }
+    },
+    "mapLabel": "Spaces (Johnson)"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/grand-upright",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -780,13 +600,14 @@
     "excerpt": {
       "text": "Grand Upright Music, Ltd v. Warner Bros. Records Inc., 780 F. Supp. 182 (S.D.N.Y. 1991), was a copyright case heard by…",
       "from": "https://en.wikipedia.org/wiki/Grand_Upright_Music,_Ltd._v._Warner_Bros._Records_Inc."
-    }
+    },
+    "mapLabel": "Grand Upright"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/creative-license",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -815,13 +636,14 @@
     "excerpt": {
       "text": "How did the Depression-era folk-song collector Alan Lomax end up with a songwriting credit on Jay-Z’s song “Takeover”?",
       "from": "https://www.dukeupress.edu/creative-license"
-    }
+    },
+    "mapLabel": "Creative License"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mothership-connection",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -850,13 +672,14 @@
     "excerpt": {
       "text": "Mothership Connection is the fourth album by the American funk band Parliament, released on December 15, 1975,…",
       "from": "https://en.wikipedia.org/wiki/Mothership_Connection"
-    }
+    },
+    "mapLabel": "Mothership"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/nmaahc-lowriders",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -885,13 +708,14 @@
     "excerpt": {
       "text": "The image of lowriders coasting down L.A.'s Crenshaw Boulevard and bouncing in rhythmic unison to the bass-driven music of gangsta rap would become synonymous with the stylized presentation of west coast, urban hip hop culture.",
       "from": "https://nmaahc.si.edu/lowriders"
-    }
+    },
+    "mapLabel": "Lowriders"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/city-of-quartz",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -920,13 +744,14 @@
     "excerpt": {
       "text": "A new edition of Mike Davis’s visionary work on Los Angeles and the transformation of the modern city.",
       "from": "https://www.versobooks.com/products/1320-city-of-quartz"
-    }
+    },
+    "mapLabel": "City of Quartz"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/minimoog-model-d",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -956,13 +781,13 @@
       "text": "Soon, for the first time in 35 years, you will be a able to walk into a shop and buy a brand-new Minimoog.",
       "from": "https://www.soundonsound.com/reviews/moog-minimoog-model-d"
     },
-    "excerptNote": "opening of Gordon Reid's 2016 review of the reissue ('a able' sic)"
+    "mapLabel": "Minimoog"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mp3-meaning-of-a-format",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -991,13 +816,14 @@
     "excerpt": {
       "text": "MP3: The Meaning of a Format recounts the hundred-year history of the world's most common format for recorded audio.",
       "from": "https://www.dukeupress.edu/mp3"
-    }
+    },
+    "mapLabel": "MP3"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/blurry-jpeg",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -1024,13 +850,13 @@
       }
     ],
     "excerpt": null,
-    "excerptNote": "page blocks the fetcher; URL unverified"
+    "mapLabel": "Blurry JPEG"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/model-collapse-nature",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -1057,13 +883,13 @@
       }
     ],
     "excerpt": null,
-    "excerptNote": "page behind a login redirect"
+    "mapLabel": "Model collapse"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/i-am-sitting-in-a-room",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -1092,13 +918,14 @@
     "excerpt": {
       "text": "I Am Sitting in a Room is a sound art piece by the American composer and sound artist Alvin Lucier composed in 1969.",
       "from": "https://en.wikipedia.org/wiki/I_Am_Sitting_in_a_Room"
-    }
+    },
+    "mapLabel": "Lucier"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/subculture",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -1125,13 +952,13 @@
       }
     ],
     "excerpt": null,
-    "excerptNote": "publisher page has only reviewers' blurbs; use the book's opening"
+    "mapLabel": "Subculture"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/poor-image",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -1160,81 +987,14 @@
     "excerpt": {
       "text": "The poor image is a copy in motion. Its quality is bad, its resolution substandard. As it accelerates, it deteriorates.",
       "from": "https://www.e-flux.com/journal/10/61362/in-defense-of-the-poor-image/"
-    }
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/wetware",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
     },
-    "title": "Wetware",
-    "kind": "tool",
-    "medium": "software",
-    "credits": "dfunkt",
-    "date": null,
-    "pausesPlayer": true,
-    "sources": [
-      {
-        "url": "https://dfunkt.art/wetware",
-        "addedBy": "dfunkt",
-        "status": "available"
-      }
-    ],
-    "author": "dfunkt",
-    "interest": "own"
-  },
-  {
-    "$type": "art.dfunkt.lin.work",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/the-bargain",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "title": "The bargain: Recuperation and Détournement",
-    "kind": "article",
-    "medium": "text",
-    "credits": "dfunkt",
-    "date": null,
-    "body": "Every counter-culture eventually faces the gravity of the market: raw expressions of protest and systemic dissent are sanded down, smoothed into a luxurious aesthetic, and sold back to us as harmless commodities.\n\ndfunkt is no exception; it utilizes high-end design and commercial framing to turn critique into a consumable object. At the same time, it uses pop culture and technological imagery to force a physical confrontation rather than offering a comfortable escape.",
-    "sources": [
-      {
-        "url": "https://dfunkt.art/",
-        "addedBy": "dfunkt",
-        "status": "available"
-      }
-    ],
-    "author": "dfunkt",
-    "interest": "own"
+    "mapLabel": "Poor Image"
   },
   {
     "$type": "art.dfunkt.lin.work",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/g-funk-wikipedia",
     "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-03T00:00:00Z",
+    "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
       "aiTraining": "reserved",
@@ -1263,6 +1023,62 @@
     "excerpt": {
       "text": "G-funk, short for gangsta funk, is a sub-genre of gangsta rap that emerged from the West Coast scene in the early 1990s.",
       "from": "https://en.wikipedia.org/wiki/G-funk"
-    }
+    },
+    "mapLabel": "G-funk (wiki)"
+  },
+  {
+    "$type": "art.dfunkt.lin.work",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mr-officer",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "title": "Mr. Officer",
+    "kind": "track",
+    "medium": "sound",
+    "credits": "Dr. Dre",
+    "date": null,
+    "status": "unavailable",
+    "note": "Dropped from The Chronic and never released (Pitchfork, Rolling Stone).",
+    "sources": [],
+    "mapLabel": "Mr. Officer"
+  },
+  {
+    "$type": "art.dfunkt.lin.work",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/doggystyle",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "title": "Doggystyle",
+    "kind": "release",
+    "medium": "sound",
+    "credits": "Snoop Doggy Dogg",
+    "date": "1993",
+    "status": "available",
+    "sources": [],
+    "mapLabel": "Doggystyle"
   }
 ]

@@ -2,7 +2,7 @@
   "$type": "art.dfunkt.lin.collection",
   "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.collection/cyberfunk-1-issue",
   "did": "did:web:dfunkt.art",
-  "createdAt": "2026-12-03T00:00:00Z",
+  "createdAt": "2026-12-06T00:00:00Z",
   "terms": {
     "version": "lin-default-draft-1",
     "aiTraining": "reserved",
@@ -19,16 +19,540 @@
   "title": "Cyberfunk #1",
   "editor": "dfunkt",
   "kind": "issue",
+  "url": "https://asterism.dfunkt.art/cyberfunk-1",
+  "medium": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
   "timing": "timed",
-  "media": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
+  "sections": [
+    {
+      "title": "G-FUNK",
+      "annotations": [
+        "a000",
+        "a045",
+        "a100",
+        "a115"
+      ]
+    },
+    {
+      "title": "DIGITIZATION",
+      "annotations": [
+        "a122",
+        "a130",
+        "a200",
+        "a220"
+      ]
+    }
+  ],
+  "annotations": [
+    {
+      "id": "a000",
+      "section": "G-FUNK",
+      "time": "0:00",
+      "start": 0,
+      "end": 45,
+      "heading": "G-FUNK AND RECUPERATION",
+      "hear": null,
+      "paragraphs": [
+        [
+          {
+            "t": "Following the 1992 Los Angeles uprising, West Coast hip-hop pivoted from the confrontational political urgency of early gangsta rap—such as Ice Cube's "
+          },
+          {
+            "t": "AmeriKKKa's Most Wanted",
+            "work": "amerikkkas-most-wanted",
+            "em": true
+          },
+          {
+            "t": "—toward G-Funk, exemplified by Dr. Dre’s "
+          },
+          {
+            "t": "The Chronic",
+            "work": "the-chronic",
+            "em": true
+          },
+          {
+            "t": ". This musical shift—which paired Parliament-Funkadelic-derived grooves with lyrics generally abandoning political criticism in favor of hedonist escapism— is subject to various interpretations."
+          }
+        ],
+        [
+          {
+            "t": "One perspective frames G-Funk as commercial "
+          },
+          {
+            "t": "recuperation",
+            "work": "recuperation-wikipedia"
+          },
+          {
+            "t": " - a process by which radical culture is co-opted or diluted in order to become acceptable to bourgeois society. Tricia Rose "
+          },
+          {
+            "t": "The Hip Hop Wars",
+            "work": "hip-hop-wars",
+            "em": true
+          },
+          {
+            "t": " argues that major-label consolidation favored marketable hedonism over systemic critique."
+          }
+        ],
+        [
+          {
+            "t": "Tellingly, \"Mr. Officer\", an anti-police track naming LAPD chief Daryl Gates, was dropped from The Chronic and never released ("
+          },
+          {
+            "t": "Rolling Stone",
+            "work": "rs-chronic-10-things"
+          },
+          {
+            "t": "), ("
+          },
+          {
+            "t": "Pitchfork",
+            "work": "pitchfork-chronic"
+          },
+          {
+            "t": "). The two remaining political tracks remained deep cuts, whereas three party anthems were selected as the record's singles: "
+          },
+          {
+            "t": "\"Nuthin' but a 'G' Thang\"",
+            "work": "nuthin-but-a-g-thang"
+          },
+          {
+            "t": ", \"Dre Day\" and "
+          },
+          {
+            "t": "\"Let Me Ride\"",
+            "work": "let-me-ride"
+          },
+          {
+            "t": "."
+          }
+        ],
+        [
+          {
+            "t": "While political messaging took a backseat to escapism, G-Funk remained explicitly violent and misogynistic. "
+          },
+          {
+            "t": "Bell Hooks",
+            "work": "hooks-misogyny-gangsta-rap"
+          },
+          {
+            "t": " and Eithne Quinn in "
+          },
+          {
+            "t": "Nuthin' But a \"G\" Thang",
+            "work": "quinn-nuthin-but-a-g-thang",
+            "em": true
+          },
+          {
+            "t": " demonstrate that recuperation did not require sanitizing the content—only severing it from institutional culpability. By abstracting violence into a self-contained lifestyle fantasy rather than an indictment of state power, G-Funk allowed mainstream suburban audiences to consume vicarious danger as safe escapism without confronting societal complicity."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a045",
+      "section": "G-FUNK",
+      "time": "0:45",
+      "start": 45,
+      "end": 60,
+      "heading": "G-FUNK AS SONIC SANCTUARY",
+      "hear": null,
+      "paragraphs": [
+        [
+          {
+            "t": "While informative, the recuperation perspective ignores how G-Funk was a response to the needs of a fractured local community, dealing with the physical devastation of the LA riots, ongoing LAPD militarization, and the economic fallout of deindustrialization. Robin D. G. Kelley in "
+          },
+          {
+            "t": "Race Rebels",
+            "work": "race-rebels",
+            "em": true
+          },
+          {
+            "t": " and Gaye Theresa Johnson in "
+          },
+          {
+            "t": "Spaces of Conflict, Sounds of Solidarity",
+            "work": "spaces-of-conflict",
+            "em": true
+          },
+          {
+            "t": " argue that the turn toward warm grooves and hedonistic themes provided a sonic sanctuary, offering a traumatized population a refuge from state surveillance and street-level grief."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a100",
+      "section": "G-FUNK",
+      "time": "1:00",
+      "start": 60,
+      "end": 75,
+      "heading": "G-FUNK: SONIC LINEAGE AND EXTERNAL INFLUENCES",
+      "hear": null,
+      "paragraphs": [
+        [
+          {
+            "t": "Sonically, G-Funk emerged from the intersection of 1970s funk heritage, evolving studio hardware, tightening intellectual property law, and the specific street-level realities of Southern California. Early West Coast hip-hop relied heavily on raw, sample-based collages built on samplers like the E-mu SP-1200 and Akai MPC60. However, following landmark copyright rulings—most notably "
+          },
+          {
+            "t": "Grand Upright Music, Ltd. v. Warner Bros. Records Inc.",
+            "work": "grand-upright",
+            "em": true
+          },
+          {
+            "t": " (1991)—clearing samples of master recordings became prohibitively expensive. Music historians and legal scholars such as Kembrew McLeod and Peter DiCola in "
+          },
+          {
+            "t": "Creative License",
+            "work": "creative-license",
+            "em": true
+          },
+          {
+            "t": " demonstrate how these legal pressures forced producers away from dense, multi-layered sample mosaics toward interpolation: hiring live session musicians to replay foundational grooves, bypassing master-use royalties while only paying publishing fees."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a115",
+      "section": "G-FUNK",
+      "time": "1:15",
+      "start": 75,
+      "end": 82,
+      "heading": "G-FUNK: A LOCAL PHENOMENON",
+      "hear": null,
+      "paragraphs": [
+        [
+          {
+            "t": "Drawing directly from the sonic blueprint of George Clinton’s "
+          },
+          {
+            "t": "Parliament-Funkadelic",
+            "work": "mothership-connection"
+          },
+          {
+            "t": " and Roger Troutman’s Zapp, producers like Cold 187um (Above the Law) and Dr. Dre re-engineered funk for Los Angeles’s sprawling, car-centric geography. Heavily shaped by South Central’s "
+          },
+          {
+            "t": "lowrider and cruising culture",
+            "work": "nmaahc-lowriders"
+          },
+          {
+            "t": " and the territorial street dynamics chronicled in Mike Davis’s "
+          },
+          {
+            "t": "City of Quartz",
+            "work": "city-of-quartz",
+            "em": true
+          },
+          {
+            "t": ", G-Funk was engineered specifically as mobile architecture. Dre utilized live bass, talkboxes, and analog synthesizers—specifically the "
+          },
+          {
+            "t": "Minimoog",
+            "work": "minimoog-model-d"
+          },
+          {
+            "t": "—to craft piercing high-pitched leads and heavy, sustained sub-bass designed to project from custom trunk speaker enclosures along Crenshaw Boulevard."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a122",
+      "section": "DIGITIZATION",
+      "time": "1:22",
+      "start": 82,
+      "end": 90,
+      "heading": "DIGITIZATION: THE LOSS OF SOUND (I)",
+      "hear": "stutter",
+      "paragraphs": [
+        [
+          {
+            "t": "A lossy codec operates on a judgment call about human perception: it encodes a statistical model of an average listener and throws away whatever that model predicts the ear will not miss ("
+          },
+          {
+            "t": "Jonathan Sterne, *MP3: The Meaning of a Format",
+            "work": "mp3-meaning-of-a-format"
+          },
+          {
+            "t": "). What survives is the typical; what gets excised is the irreducible detail—the room’s acoustics, the physical grain, the lived context."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a130",
+      "section": "DIGITIZATION",
+      "time": "1:30",
+      "start": 90,
+      "end": 120,
+      "heading": "DIGITIZATION: REPRODUCTION AND COLLAPSE",
+      "hear": null,
+      "paragraphs": [
+        [
+          {
+            "t": "Generative models execute the same reduction across culture at scale. Ted Chiang’s characterization of "
+          },
+          {
+            "t": "ChatGPT as a blurry JPEG",
+            "work": "blurry-jpeg"
+          },
+          {
+            "t": " of the web captures the mechanism: a lossy compression of existing text and media that preserves the broad average while smoothing out the specific edge. When models train recursively on synthetic outputs, minority registers and rare idioms erode first—a dynamic of "
+          },
+          {
+            "t": "model collapse",
+            "work": "model-collapse-nature"
+          },
+          {
+            "t": " in which iterative resampling strips away the tail of the distribution. Alvin Lucier demonstrated the acoustic limit of this loop in 1969 with "
+          },
+          {
+            "t": "I Am Sitting in a Room",
+            "work": "i-am-sitting-in-a-room",
+            "em": true
+          },
+          {
+            "t": ": pass speech through enough cycles of recording and playback in a space, and the intelligible voice dissolves into the resonant frequencies of the room itself. Repeated transmission converges on the medium rather than the source."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a200",
+      "section": "DIGITIZATION",
+      "time": "2:00",
+      "start": 120,
+      "end": 140,
+      "heading": "DIGITIZATION: THE SOUND OF LOSS",
+      "hear": null,
+      "paragraphs": [
+        [
+          {
+            "t": "Recuperation performs an analogous compression on social meaning. A subculture’s sound is detached from the material pressures and collective friction that gave it urgency, then repackaged as pure style—a process Dick Hebdige analyzed as incorporation in "
+          },
+          {
+            "t": "Subculture: The Meaning of Style",
+            "work": "subculture",
+            "em": true
+          },
+          {
+            "t": ". Market capture and statistical averaging compound one another: commercial circulation strips away provenance and political context, predictive models average what remains, and the flattened average is re-presented as the baseline norm. Hito Steyerl’s essay "
+          },
+          {
+            "t": "\"In Defense of the Poor Image\"",
+            "work": "poor-image"
+          },
+          {
+            "t": " diagnoses this exact bargain, where degraded copies gain circulation speed and reach precisely by shedding fidelity, context, and historical weight."
+          }
+        ]
+      ]
+    },
+    {
+      "id": "a220",
+      "section": "DIGITIZATION",
+      "time": "2:20",
+      "start": 140,
+      "end": 161.28,
+      "heading": "DIGITIZATION: DETOURNEMENT",
+      "hear": null,
+      "paragraphs": [
+        [
+          {
+            "t": "Cyberfunk turns that degradation back into material. By routing audio through "
+          },
+          {
+            "t": "Wetware",
+            "work": "wetware"
+          },
+          {
+            "t": "—"
+          },
+          {
+            "t": "DFUNKT",
+            "em": true
+          },
+          {
+            "t": "’s own processing tool that pushes signals across early digital telephony lines—it exposes packet loss, codec jumps, and skeletal spectral artifacts as compositional elements rather than mere errors. That move operates as "
+          },
+          {
+            "t": "détournement",
+            "em": true
+          },
+          {
+            "t": ", yet it remains inside the same gravity well: "
+          },
+          {
+            "t": "DFUNKT",
+            "em": true
+          },
+          {
+            "t": " "
+          },
+          {
+            "t": "states directly",
+            "work": "the-bargain"
+          },
+          {
+            "t": " that even critical aesthetic work is liable to be absorbed as a consumable commodity."
+          }
+        ]
+      ]
+    }
+  ],
   "items": [
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l036",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l037",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l038",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l039",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l040",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l041",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l042",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l043"
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l001",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l002",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l003",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l004",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l005",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l006",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l007",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l008",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l009",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l010",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l011",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l012",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l013",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l014",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l015",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l016",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l017",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l018",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l019",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l020",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l021",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l022",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l023",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l024",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l025",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l026",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l027",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l038",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l046",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l047",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l048",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l049",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l050",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l051",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l052",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l053",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l054",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l055",
+      "annotation": null
+    }
   ]
 }

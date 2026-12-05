@@ -1,8 +1,16 @@
-"""Build the proof-of-concept records from the user's texts.
+"""Build the proof-of-concept records (spec: research/asterism_poc_ui_spec.md, round 4/5, 6 Dec 2026).
 
-Reads  research/asterism_poc_texts/fragments.md, parents.md and source/catalog.json.
-Writes records/works.json, links.json, issue.json.
-Checks the spec's data rules and prints every problem; exits non-zero if any.
+Reads
+  research/asterism_poc_texts/fragments.md   the annotations (the user's copy)
+  research/asterism_poc_texts/parents.md     section titles and which annotations they hold
+  source/catalog.json                        works the annotations reference, keyed by URL
+  source/extra_works.json                    works no annotation references directly
+  source/work_links.json                     work-to-work links (candidates until the user approves them)
+  source/map_labels.json                     short labels for the map
+Writes
+  records/works.json, links.json, issue.json, web.json
+  site/records.js and extension/records.js   the same records as a script, so pages open from disk
+Prints every problem: ERROR lines fail the build; TODO lines are content still owed.
 
 Run:  python3 -I asterism_poc/build_records.py
 """
@@ -11,12 +19,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 TEXTS = ROOT.parent / "research" / "asterism_poc_texts"
+SRC = ROOT / "source"
 OUT = ROOT / "records"
 
 DID = "did:web:dfunkt.art"          # placeholder DID on the user's own domain (decided 2 Dec)
 HANDLE = "dfunkt"
 NSID = "art.dfunkt.lin"             # draft Lexicon namespace, placeholder
-CREATED = "2026-12-03T00:00:00Z"
+CREATED = "2026-12-06T00:00:00Z"
 TERMS = {
     "version": "lin-default-draft-1",
     "aiTraining": "reserved",
@@ -24,7 +33,13 @@ TERMS = {
     "attribution": "required",
 }
 TRACK_ID = "cyberfunk-1"
-TRACK_END = 163.4                   # seconds, from the WAV master
+ISSUE_ID = "cyberfunk-1-issue"
+ISSUE_URL = "https://asterism.dfunkt.art/cyberfunk-1"
+MEDIA = "https://asterism.dfunkt.art/media/"
+TRACK_SOURCES = [   # the issue's medium; the video's own duration sets the scrubber (161.3 s)
+    {"url": MEDIA + "cyberfunk1-visualizer-720p.mp4", "type": "video/mp4", "playable": True, "duration": 161.28},
+    {"url": MEDIA + "Cyberfunk1_192kbps.m4a", "type": "audio/mp4", "playable": True, "duration": 163.4},
+]
 
 RELATION_FAMILY = {
     "samples": "material", "quotes": "material", "versionOf": "material", "partOf": "material", "sameAs": "material",
@@ -33,14 +48,17 @@ RELATION_FAMILY = {
     "kin": "judgment", "contrasts": "judgment", "pairs": "judgment",
     "extends": "stance", "departsFrom": "stance", "détourns": "stance",
     "reviews": "commentary", "interviews": "commentary", "describes": "commentary",
-    # local terms (webs extend the families); flagged in the output
-    "cites": "commentary", "madeWith": "material",
+    "mentions": "issue", "annotates": "issue",
+    # local terms (outside the taxonomy; flagged in the records and on the map)
+    "cites": "commentary", "madeWith": "material", "droppedFrom": "circumstance",
+    "interpolates": "material", "parallels": "judgment",
 }
-LOCAL_TERMS = {"cites", "madeWith"}
+LOCAL_TERMS = {"cites", "madeWith", "droppedFrom", "interpolates", "parallels"}
 HIERARCHICAL = {"partOf", "versionOf", "descendsFrom"}
+STRUCTURAL = {"mentions", "annotates"}   # the issue's own links; need no reason
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)")
-ABBREV = re.compile(r"(?:\b(?:Dr|Mr|Mrs|Ms|St|Ltd|Inc|Bros|Co|vs|v|et al|e\.g|i\.e)|\b[A-Z])\.$")
+EM_RE = re.compile(r"\*([^*]+)\*")
 
 problems = []
 
@@ -53,185 +71,184 @@ def base(kind, rkey):
     return {"$type": f"{NSID}.{kind}", "uri": uri(kind, rkey), "did": DID, "createdAt": CREATED, "terms": TERMS}
 
 
-def plain(md):
-    md = LINK_RE.sub(lambda m: m.group(1), md)
-    return re.sub(r"[*_]", "", md).strip()
-
-
-def sentences(paragraph):
-    """Split a paragraph into sentences, keeping abbreviations like 'Dr.' and initials intact."""
-    out, cur = [], ""
-    parts = re.split(r"(?<=[.!?])\s+", paragraph)
-    for p in parts:
-        cur = f"{cur} {p}".strip() if cur else p
-        if ABBREV.search(cur):
-            continue
-        out.append(cur)
-        cur = ""
-    if cur:
-        out.append(cur)
-    return out
-
-
 def ts(s):
     m, sec = s.split(":")
     return int(m) * 60 + int(sec)
 
 
-def parse_fragments(text):
-    frags = []
+def runs(text, work_for):
+    """Split one paragraph into runs: {'t': text, 'em': bool, 'work': id}."""
+    out, pos = [], 0
+
+    def plain(chunk):
+        p = 0
+        for m in EM_RE.finditer(chunk):
+            if m.start() > p:
+                out.append({"t": chunk[p:m.start()]})
+            out.append({"t": m.group(1), "em": True})
+            p = m.end()
+        if p < len(chunk):
+            out.append({"t": chunk[p:]})
+
+    for m in LINK_RE.finditer(text):
+        plain(text[pos:m.start()])
+        label, url = m.group(1), m.group(2)
+        em = bool(re.fullmatch(r"\*[^*]+\*", label.strip()))
+        run = {"t": label.strip("*"), "work": work_for(url)}
+        if em:
+            run["em"] = True
+        out.append(run)
+        pos = m.end()
+    plain(text[pos:])
+    return [r for r in out if r["t"]]
+
+
+def parse_annotations(text, work_for):
+    anns = []
     for block in re.split(r"(?m)^## ", text)[1:]:
         head, _, body = block.partition("\n")
         m = re.match(r"(\d+:\d\d)\s+(.+)", head.strip())
         if not m:
-            problems.append(f"fragment heading without a time: {head!r}")
+            problems.append(f"annotation heading without a time: {head!r}")
             continue
-        hear = None
-        lines = []
+        hear, lines = None, []
         for line in body.splitlines():
             if line.strip().lower().startswith("hear:"):
                 hear = line.split(":", 1)[1].strip() or None
             else:
                 lines.append(line)
-        body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+        paras = [p.strip() for p in re.split(r"\n\s*\n", "\n".join(lines)) if p.strip() and p.strip() != "---"]
         t = m.group(1)
-        frags.append({"time": t, "start": ts(t), "title": m.group(2).strip(), "hear": hear, "body": body,
-                      "id": "frag-" + t.replace(":", "-").zfill(4)})
-    return frags
+        anns.append({"id": "a" + t.replace(":", ""), "time": t, "start": ts(t), "heading": m.group(2).strip(),
+                     "hear": hear, "paragraphs": [runs(p, work_for) for p in paras]})
+    anns.sort(key=lambda a: a["start"])
+    return anns
 
 
-def parse_parents(text):
-    parents = []
+def parse_sections(text):
+    secs = []
     for block in re.split(r"(?m)^## ", text)[1:]:
         head, _, body = block.partition("\n")
         cm = re.search(r"\*Children:\s*([^*]+)\*", body)
-        children = [c.strip() for c in cm.group(1).split(",")] if cm else []
-        body = re.sub(r"\*Children:[^*]+\*", "", body).strip()
-        title = head.strip()
-        parents.append({"id": "parent-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"),
-                        "title": title, "children": children, "body": body})
-    return parents
-
-
-def link_mentions(body):
-    """(url, link text, reason sentence) for every inline link."""
-    found = []
-    for para in body.split("\n\n"):
-        for sent in sentences(para):
-            for m in LINK_RE.finditer(sent):
-                found.append((m.group(2), m.group(1), plain(sent)))
-    return found
+        secs.append({"title": head.strip(), "times": [c.strip() for c in cm.group(1).split(",")] if cm else []})
+    return secs
 
 
 def main():
-    cat = json.loads((ROOT / "source" / "catalog.json").read_text())
-    frags = parse_fragments((TEXTS / "fragments.md").read_text())
-    parents = parse_parents((TEXTS / "parents.md").read_text())
-    frags.sort(key=lambda f: f["start"])
+    cat = json.loads((SRC / "catalog.json").read_text())
+    extra = json.loads((SRC / "extra_works.json").read_text())["works"]
+    wl = json.loads((SRC / "work_links.json").read_text())["links"]
+    labels = json.loads((SRC / "map_labels.json").read_text())["labels"]
 
-    works, links = {}, []
+    works = {}
 
     def add_work(rkey, rec):
-        if rkey in works:
-            return
-        works[rkey] = {**base("work", rkey), **rec}
+        if rkey not in works:
+            works[rkey] = {**base("work", rkey), **rec}
 
-    # own works
     for rkey, w in cat["own"].items():
-        add_work(rkey, {**w, "author": HANDLE, "interest": "own"})
-    for f in frags:
-        add_work(f["id"], {"title": f["title"], "kind": "essay", "medium": "text", "credits": "dfunkt", "date": "2026-12-03",
-                           "body": f["body"], "author": HANDLE, "interest": "own"})
-    for p in parents:
-        add_work(p["id"], {"title": p["title"], "kind": "essay", "medium": "text", "credits": "dfunkt", "date": "2026-12-03",
-                           "body": p["body"], "author": HANDLE, "interest": "own", "role": "parent"})
+        rec = {**w, "author": HANDLE, "interest": "own"}
+        if rkey == TRACK_ID:
+            rec["sources"] = TRACK_SOURCES
+        add_work(rkey, rec)
 
-    # catalogued works reached from the texts
-    def work_for(url):
-        c = cat["byUrl"].get(url)
-        if not c:
-            problems.append(f"link not in catalog: {url}")
-            return None
-        own = c.get("interest") == "own"
+    url_to_id = {}
+    for url, c in cat["byUrl"].items():
         rec = {k: v for k, v in c.items() if k not in ("id", "relation", "excerpt", "excerptFrom", "excerptNote", "interest")}
         rec["sources"] = [{"url": url, "addedBy": HANDLE, "status": "available"}]
-        if own:
+        if c.get("interest") == "own":
             rec.update({"author": HANDLE, "interest": "own"})
         else:
-            rec["excerpt"] = None if c.get("excerpt") is None else {
-                "text": c["excerpt"], "from": c.get("excerptFrom", url)}
-            if c.get("excerptNote"):
-                rec["excerptNote"] = c["excerptNote"]
+            rec["excerpt"] = None if c.get("excerpt") is None else {"text": c["excerpt"], "from": c.get("excerptFrom", url)}
         add_work(c["id"], rec)
-        return c
+        url_to_id[url] = c["id"]
+    for rkey, w in extra.items():
+        add_work(rkey, {**w, "sources": [] if w.get("status") == "unavailable" else w.get("sources", [])})
 
-    def add_link(subject, obj, relation, reason, interest=None, selector=None, extra=None):
+    def work_for(url):
+        if url not in url_to_id:
+            problems.append(f"reference not in catalog: {url}")
+            return None
+        return url_to_id[url]
+
+    anns = parse_annotations((TEXTS / "fragments.md").read_text(), work_for)
+    secs = parse_sections((TEXTS / "parents.md").read_text())
+    by_time = {a["time"]: a for a in anns}
+    track_end = TRACK_SOURCES[0]["duration"]
+    for i, a in enumerate(anns):
+        a["end"] = anns[i + 1]["start"] if i + 1 < len(anns) else track_end
+    sections = []
+    for s in secs:
+        ids = []
+        for t in s["times"]:
+            if t in by_time:
+                by_time[t]["section"] = s["title"]
+                ids.append(by_time[t]["id"])
+            else:
+                problems.append(f"section {s['title']} names a missing annotation {t}")
+        sections.append({"title": s["title"], "annotations": ids})
+    for a in anns:
+        if "section" not in a:
+            problems.append(f"annotation {a['time']} is in no section")
+
+    # ---- links ----
+    links = []
+    issue_uri = uri("collection", ISSUE_ID)
+
+    def add_link(subject_uri, object_id, relation, reason, layer, extra_fields=None):
         n = len(links) + 1
-        rec = {**base("link", f"l{n:03d}"), "subject": uri("work", subject), "object": uri("work", obj),
+        rec = {**base("link", f"l{n:03d}"), "subject": subject_uri, "object": uri("work", object_id),
                "relation": relation, "family": RELATION_FAMILY.get(relation),
-               "hierarchical": relation in HIERARCHICAL, "reason": reason, "author": HANDLE}
+               "hierarchical": relation in HIERARCHICAL, "reason": reason, "author": HANDLE, "layer": layer}
         if relation in LOCAL_TERMS:
             rec["localTerm"] = True
         if relation not in RELATION_FAMILY:
             problems.append(f"unknown relation {relation!r}")
-        if interest:
-            rec["interest"] = interest
-        if selector:
-            rec["selector"] = selector
-        if extra:
-            rec.update(extra)
+        if object_id not in works:
+            problems.append(f"link to unknown work {object_id!r}")
+        if extra_fields:
+            rec.update(extra_fields)
         links.append(rec)
         return rec
 
-    # inline links in fragments and parents
-    for doc in frags + parents:
-        for url, text, sent in link_mentions(doc["body"]):
-            c = work_for(url)
-            if c:
-                add_link(doc["id"], c["id"], c["relation"], sent, interest="own" if c.get("interest") == "own" else None,
-                         extra={"linkText": plain(text)})
+    # the issue annotates its medium and mentions every work it references, in order of first reference
+    add_link(issue_uri, TRACK_ID, "annotates", None, "issue")
+    seen = []
+    for a in anns:
+        for para in a["paragraphs"]:
+            for r in para:
+                if r.get("work") and r["work"] not in seen:
+                    seen.append(r["work"])
+    for wid in seen:
+        add_link(issue_uri, wid, "mentions", None, "issue")
 
-    # fragments belong to parents
-    by_time = {f["time"]: f for f in frags}
-    for p in parents:
-        for t in p["children"]:
-            if t not in by_time:
-                problems.append(f"parent {p['title']} names a missing fragment {t}")
-                continue
-            add_link(by_time[t]["id"], p["id"], "partOf", None)   # structural: no reason needed
-    for f in frags:
-        if not any(f["time"] in p["children"] for p in parents):
-            problems.append(f"fragment {f['time']} has no parent")
+    for x in wl:
+        if x["subject"] not in works:
+            problems.append(f"{x['id']}: unknown subject {x['subject']!r}")
+            continue
+        if x["layer"] not in ("web", "issue"):
+            problems.append(f"{x['id']}: layer must be web or issue")
+        add_link(uri("work", x["subject"]), x["object"], x["relation"], x.get("reason"), x["layer"],
+                 {"source": x["id"], "status": x["status"]})
+        if x["status"] != "approved":
+            problems.append(f"TODO approve or drop {x['id']}: {x['subject']} {x['relation']} {x['object']} ({x.get('check', '')})")
+        if not x.get("reason"):
+            problems.append(f"TODO reason {x['id']}: {x['subject']} {x['relation']} {x['object']}")
 
-    # anchors: fragment describes the track at a time span
-    anchor_uris = []
-    track_src = cat["own"][TRACK_ID]["sources"][0]["url"]
-    for i, f in enumerate(frags):
-        end = frags[i + 1]["start"] if i + 1 < len(frags) else TRACK_END
-        rec = add_link(f["id"], TRACK_ID, "describes", None,   # anchor: the heading says it
-                       selector={"type": "FragmentSelector", "conformsTo": "http://www.w3.org/TR/media-frags/",
-                                 "value": f"t={f['start']},{end:g}", "source": track_src},
-                       extra={"hear": f["hear"]} if f["hear"] else None)
-        anchor_uris.append(rec["uri"])
+    # ---- the issue and the demo web ----
+    issue = {**base("collection", ISSUE_ID), "title": "Cyberfunk #1", "editor": HANDLE, "kind": "issue",
+             "url": ISSUE_URL, "medium": uri("work", TRACK_ID), "timing": "timed",
+             "sections": sections,
+             "annotations": [{k: a[k] for k in ("id", "section", "time", "start", "end", "heading", "hear", "paragraphs")}
+                             for a in anns],
+             "items": [{"link": l["uri"], "annotation": None} for l in links if l["layer"] == "issue"]}
+    web = {**base("web", "demo"), "title": "Demo web", "status": "demo web · one steward",
+           "note": "A demonstration web for the proof of concept, with one steward. Not the pilot.",
+           "stewards": [HANDLE], "selected": [l["uri"] for l in links if l["layer"] == "web"]}
 
-    # extra links from the catalog
-    for x in cat["extraLinks"]:
-        reason = x.get("reason")
-        if not reason and x.get("reasonFromSentenceContaining"):
-            src = next((d for d in frags if d["id"] == x["subject"]), None)
-            hits = [s for p in (src["body"].split("\n\n") if src else []) for s in sentences(p)
-                    if x["reasonFromSentenceContaining"] in plain(s)]
-            reason = plain(hits[0]) if hits else None
-            if not hits:
-                problems.append(f"extra link {x['subject']}→{x['object']}: reason sentence not found")
-        add_link(x["subject"], x["object"], x["relation"], reason, interest=x.get("interest"))
-
-    issue = {**base("collection", "cyberfunk-1-issue"), "title": "Cyberfunk #1", "editor": HANDLE,
-             "kind": "issue", "timing": "timed", "media": uri("work", TRACK_ID), "items": anchor_uris}
-
-    # ---- checks (spec rules 7, 15, 16; FR-P0-05) ----
-    own_ids = {k for k, w in works.items() if w.get("interest") == "own"}
+    # ---- checks ----
     for w in works.values():
+        rkey = w["uri"].rsplit("/", 1)[1]
         for k in ("did", "createdAt", "terms"):
             if not w.get(k):
                 problems.append(f"{w['uri']} missing {k}")
@@ -240,25 +257,35 @@ def main():
             problems.append(f"excerpt over 300 characters: {w['title']} ({len(ex['text'])})")
         if w.get("interest") != "own" and "excerpt" in w and ex is None and w.get("medium") == "text":
             problems.append(f"TODO excerpt: {w['title']}")
-    for l in links:
-        s = l["subject"].rsplit("/", 1)[1]
-        o = l["object"].rsplit("/", 1)[1]
-        if s not in own_ids and o not in own_ids:
-            problems.append(f"one-hop rule broken: {s} → {o}")
-        if not l.get("reason") and l["relation"] != "partOf" and "selector" not in l:
-            problems.append(f"link without reason: {s} → {o}")
+        lab = labels.get(rkey)
+        if lab is None:
+            problems.append(f"TODO map label: {rkey}")
+        elif len(lab) > 16:
+            problems.append(f"map label over 16 characters: {rkey} ({lab!r})")
+        else:
+            w["mapLabel"] = lab
+    linked = {l["object"] for l in links} | {l["subject"] for l in links}
+    for w in works.values():
+        if w["uri"] not in linked:
+            problems.append(f"TODO unconnected work: {w['title']}")
 
     OUT.mkdir(exist_ok=True)
-    (OUT / "works.json").write_text(json.dumps(list(works.values()), ensure_ascii=False, indent=2))
-    (OUT / "links.json").write_text(json.dumps(links, ensure_ascii=False, indent=2))
-    (OUT / "issue.json").write_text(json.dumps(issue, ensure_ascii=False, indent=2))
-    # the page reads the same records from a script, so it also opens from disk
-    bundle = {"works": list(works.values()), "links": links, "issues": [issue], "editor": HANDLE}
-    (ROOT / "site" / "records.js").write_text(
-        "// generated by build_records.py from records/*.json; do not edit\nwindow.LIN_RECORDS = "
-        + json.dumps(bundle, ensure_ascii=False) + ";\n")
+    dump = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
+    (OUT / "works.json").write_text(dump(list(works.values())))
+    (OUT / "links.json").write_text(dump(links))
+    (OUT / "issue.json").write_text(dump(issue))
+    (OUT / "web.json").write_text(dump(web))
+    bundle = {"works": list(works.values()), "links": links, "issue": issue, "web": web, "editor": HANDLE}
+    js = ("// generated by build_records.py from records/*.json; do not edit\nwindow.LIN_RECORDS = "
+          + json.dumps(bundle, ensure_ascii=False) + ";\n")
+    (ROOT / "site" / "records.js").write_text(js)
+    ext = ROOT / "extension"
+    if ext.is_dir():
+        (ext / "records.js").write_text(js)
 
-    print(f"{len(works)} works, {len(links)} links, {len(anchor_uris)} anchors")
+    n_web = sum(1 for l in links if l["layer"] == "web")
+    print(f"{len(works)} works, {len(links)} links ({n_web} web, {len(links) - n_web} issue), "
+          f"{len(anns)} annotations in {len(sections)} sections")
     todo = [p for p in problems if p.startswith("TODO")]
     errors = [p for p in problems if not p.startswith("TODO")]
     for p in errors:

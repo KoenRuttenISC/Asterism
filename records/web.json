@@ -1,0 +1,46 @@
+{
+  "$type": "art.dfunkt.lin.web",
+  "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.web/demo",
+  "did": "did:web:dfunkt.art",
+  "createdAt": "2026-12-06T00:00:00Z",
+  "terms": {
+    "version": "lin-default-draft-1",
+    "aiTraining": "reserved",
+    "allows": [
+      "read",
+      "link",
+      "quote",
+      "index",
+      "archive",
+      "research"
+    ],
+    "attribution": "required"
+  },
+  "title": "Demo web",
+  "status": "demo web · one steward",
+  "note": "A demonstration web for the proof of concept, with one steward. Not the pilot.",
+  "stewards": [
+    "dfunkt"
+  ],
+  "selected": [
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l028",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l029",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l030",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l031",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l032",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l033",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l034",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l035",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l036",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l037",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l039",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l040",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l041",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l042",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l043",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l044",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l045",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l056",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l057"
+  ]
+}

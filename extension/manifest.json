@@ -1,0 +1,30 @@
+{
+  "manifest_version": 2,
+  "name": "Asterism",
+  "version": "0.1.0",
+  "description": "Shows the web of signed, reasoned links around the page you are on, with an issue's own links on top. Proof of concept; records nothing about your reading.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "asterism@dfunkt.art",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    },
+    "gecko_android": { "strict_min_version": "142.0" }
+  },
+  "permissions": ["tabs", "storage"],
+  "background": {
+    "scripts": ["records.js", "lib.js", "background.js"],
+    "persistent": false
+  },
+  "sidebar_action": {
+    "default_title": "Asterism: the web",
+    "default_panel": "panel.html",
+    "default_icon": "icons/icon.svg",
+    "open_at_install": false
+  },
+  "browser_action": {
+    "default_title": "Asterism: the web",
+    "default_icon": "icons/icon.svg"
+  },
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg" }
+}

@@ -1,0 +1,76 @@
+:root {
+  --ink: #0a0a0a;
+  --paper: #fbfbf8;
+  --muted: #55554f;
+  --rule: #d8d8d2;
+  --issue: #2453c4;
+  --current: #e6ecfa;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
+a { color: var(--issue); }
+a:hover { color: #163a91; }
+button { font: inherit; cursor: pointer; }
+.link { border: 0; background: none; padding: 0; color: var(--issue); text-decoration: underline; font: inherit; }
+
+/* sticky player */
+.player { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--rule);
+  box-shadow: 0 2px 6px rgba(0,0,0,.05); padding: 14px clamp(14px, 4vw, 40px) 8px; }
+.player-top { display: flex; gap: 22px; align-items: flex-start; max-width: 1100px; margin: 0 auto; }
+.screen { flex: none; width: min(320px, 42vw); aspect-ratio: 16 / 9; background: #e9e9e4; border-radius: 4px; overflow: hidden; }
+.screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.meta { flex: 1; min-width: 0; }
+.eyebrow { margin: 0; font-family: var(--mono); font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.eyebrow .link { text-transform: uppercase; }
+h1 { margin: 2px 0 10px; font-size: clamp(22px, 3.2vw, 30px); font-weight: 600; letter-spacing: -.01em; }
+.controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); font-size: 14px; flex: none; }
+.time { font-family: var(--mono); font-size: 12px; }
+.now { font-family: var(--mono); font-size: 11px; color: var(--issue); text-transform: uppercase; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.scrubber { position: relative; max-width: 1100px; margin: 12px auto 0; }
+.sections { position: relative; height: 14px; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.sections span { position: absolute; top: 0; border-left: 1px solid #9a9a94; padding-left: 4px; white-space: nowrap; }
+.track { position: relative; height: 24px; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 3px; background: #cfcfc8; border-radius: 2px; }
+.played { position: absolute; left: 0; top: 10px; height: 3px; width: 0; background: var(--ink); border-radius: 2px; }
+#seek { position: absolute; inset: 0; width: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.markers { position: relative; height: 22px; }
+.marker { position: absolute; top: -22px; transform: translateX(-1px); border: 0; padding: 0 0 0 0; background: none;
+  font-family: var(--mono); font-size: 10px; color: var(--muted); text-align: left; min-width: 24px; height: 44px; }
+.marker::before { content: ""; position: absolute; left: 0; top: 4px; width: 3px; height: 16px; background: #9a9a94; }
+.marker span { position: absolute; left: 0; top: 24px; white-space: nowrap; }
+.marker.played::before { background: var(--ink); }
+.marker.current::before { background: var(--issue); width: 5px; height: 22px; top: 1px; }
+.marker.current { color: var(--issue); font-weight: 600; }
+
+/* narrative */
+.narrative { max-width: 700px; margin: 0 auto; padding: 8px clamp(16px, 4vw, 40px) 40px; font-size: 16px; line-height: 1.6; color: #222; }
+.section-title { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .04em;
+  border-bottom: 1px solid var(--rule); padding: 26px 0 4px; margin: 0; font-weight: 400; }
+.annotation { margin: 18px -16px 0; padding: 12px 16px; border-radius: 6px; scroll-margin-top: 280px; }
+.annotation[aria-current="true"] { background: var(--current); }
+.annotation h3 { margin: 0; font-size: 15px; font-weight: 600; display: flex; gap: 12px; align-items: baseline; }
+.annotation .at { font-family: var(--mono); font-size: 12px; font-weight: 400; color: var(--issue); border: 0; background: none; padding: 0; text-decoration: none; }
+.annotation .at:hover { text-decoration: underline; }
+.annotation p { margin: 6px 0 0; }
+.hear { display: inline-block; margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--muted);
+  border: 1px solid #cfcfc8; border-radius: 3px; padding: 0 5px; }
+.foot { max-width: 700px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 48px; font-family: var(--mono); font-size: 11px; color: #6b6b66; }
+
+dialog { max-width: 480px; border: 1px solid var(--rule); border-radius: 8px; }
+
+@media (max-width: 640px) {
+  .player { padding: 10px 14px 6px; }
+  .player-top { gap: 12px; }
+  .screen { width: 40vw; }
+  .eyebrow { font-size: 10px; }
+  h1 { margin: 0 0 6px; font-size: 20px; }
+  .controls { gap: 8px; }
+  .now { display: none; }
+  .scrubber { margin-top: 8px; }
+  .annotation { scroll-margin-top: 200px; }
+}
