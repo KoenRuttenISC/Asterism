@@ -1,6 +1,6 @@
 // The issue page (spec: research/asterism_poc_ui_spec.md, "The issue page").
-// Nothing here opens or pauses on its own (FR-P0-02); the narrative follows the medium
-// while it plays, until the reader scrolls themselves. Nothing is sent anywhere;
+// Nothing here opens or pauses on its own (FR-P0-02); the narrative is paged, one annotation
+// per page, and the medium turns the pages unless the reader has turned them. Nothing is sent anywhere;
 // the last position is kept in this browser only (AX-03).
 (function () {
   "use strict";
@@ -69,18 +69,26 @@
     }
   }
 
-  // ---- the narrative: every annotation in full, by section
+  // ---- the narrative: one annotation per page, in the issue's order (sections, then annotations)
+  const order = issue.sections.flatMap((s) => s.annotations.filter((id) => byId.has(id)).map((id) => ({ id, section: s.title })));
   function renderNarrative() {
-    for (const s of issue.sections) {
-      const h = document.createElement("h2");
-      h.className = "section-title";
-      h.textContent = s.title;
-      narrative.append(h);
-      for (const id of s.annotations) {
+    order.forEach(({ id, section }, k) => {
+      {
         const a = byId.get(id);
         const art = document.createElement("article");
         art.className = "annotation";
         art.id = a.id;
+        art.hidden = true;
+        art.setAttribute("aria-roledescription", "page");
+        art.setAttribute("aria-label", (k + 1) + " of " + order.length);
+        const eb = document.createElement("p");
+        eb.className = "section-title";
+        const sec = document.createElement("span");
+        sec.textContent = section;
+        const cnt = document.createElement("span");
+        cnt.textContent = (k + 1) + " / " + order.length;
+        eb.append(sec, cnt);
+        art.append(eb);
         const h3 = document.createElement("h3");
         const at = document.createElement("button");
         at.type = "button";
@@ -105,7 +113,7 @@
         }
         narrative.append(art);
       }
-    }
+    });
   }
   function renderRun(r) {
     let node = document.createTextNode(r.t);
@@ -145,36 +153,61 @@
       if (id) $(id).setAttribute("aria-current", "true");
       nowEl.textContent = cur && id ? "Now " + cur.time + " · " + cur.heading : "";
       currentId = id;
-      if (following && !media.paused) reveal();
     }
+    if (following) syncPage();
+    else if (id && order[page].id === id) following = true;    // the music has caught up with the reader's page
   }
 
-  // ---- the narrative follows the medium until the reader scrolls on their own;
-  // play, the scrubber, a marker or a time stamp resume following (user, 6 Dec; supersedes FR-P0-02's "scrolls nothing")
-  let following = true;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  function reveal() {
-    const behavior = reduced.matches ? "auto" : "smooth";
-    if (currentId) $(currentId).scrollIntoView({ behavior, block: "start" });
-    else if ((media.currentTime || 0) < (anns[0] ? anns[0].start : 0)) window.scrollTo({ top: 0, behavior });
+  // ---- pages. Playback turns them; the arrows, the arrow keys and a swipe turn them for reading only (the music
+  // goes on) and stop playback from turning them until play, the scrubber, a marker or a time stamp (user, 6 Dec)
+  let page = 0, following = true;
+  const prev = $("prev"), next = $("next");
+  function showPage(i) {
+    const was = page;
+    page = Math.max(0, Math.min(order.length - 1, i));
+    order.forEach(({ id }, k) => { $(id).hidden = k !== page; });
+    prev.disabled = page === 0;
+    next.disabled = page === order.length - 1;
+    if (page !== was && narrative.getBoundingClientRect().top < $("player").offsetHeight) window.scrollTo({ top: 0 });
   }
-  const stopFollowing = () => { following = false; };
-  window.addEventListener("wheel", stopFollowing, { passive: true });
-  window.addEventListener("touchmove", stopFollowing, { passive: true });
-  window.addEventListener("keydown", (e) => {
-    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key) ||
-        (e.key === " " && e.target === document.body)) stopFollowing();
+  function syncPage() {
+    const t = media.currentTime || 0;
+    if (currentId) { const k = order.findIndex((o) => o.id === currentId); if (k >= 0 && k !== page) showPage(k); }
+    else if (order.length && t < byId.get(order[0].id).start && page !== 0) showPage(0);
+  }
+  function turn(d) {
+    if (page + d < 0 || page + d >= order.length) return;
+    following = false;
+    showPage(page + d);
+  }
+  prev.addEventListener("click", () => turn(-1));
+  next.addEventListener("click", () => turn(1));
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || $("terms").open) return;
+    if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;   // the scrubber uses the arrows
+    if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
   });
+  let swipe = null;
+  $("pager").addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") swipe = { x: e.clientX, y: e.clientY }; });
+  $("pager").addEventListener("pointerup", (e) => {
+    if (!swipe) return;
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    swipe = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+  });
+  $("pager").addEventListener("pointercancel", () => { swipe = null; });
+  // the arrows stay level with the reading, just below the sticky player
+  new ResizeObserver(() => document.documentElement.style.setProperty("--player-h", $("player").offsetHeight + "px")).observe($("player"));
 
   function seekTo(t) {
     media.currentTime = t;
     following = true;
     update();
-    reveal();
   }
 
   play.addEventListener("click", () => {
-    if (media.paused) { following = true; media.play(); reveal(); } else media.pause();
+    if (media.paused) { following = true; media.play(); syncPage(); } else media.pause();
   });
   media.addEventListener("play", () => { play.textContent = "❚❚"; play.setAttribute("aria-label", "Pause"); });
   media.addEventListener("pause", () => { play.textContent = "▶"; play.setAttribute("aria-label", "Play"); save(); });
@@ -207,6 +240,7 @@
   window.addEventListener("resize", () => { layoutScrubber(); update(); });
 
   renderNarrative();
+  showPage(0);
   layoutScrubber();
   update();
 })();
