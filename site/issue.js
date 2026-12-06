@@ -1,5 +1,6 @@
 // The issue page (spec: research/asterism_poc_ui_spec.md, "The issue page").
-// Nothing here opens, scrolls or pauses on its own (FR-P0-02). Nothing is sent anywhere;
+// Nothing here opens or pauses on its own (FR-P0-02); the narrative follows the medium
+// while it plays, until the reader scrolls themselves. Nothing is sent anywhere;
 // the last position is kept in this browser only (AX-03).
 (function () {
   "use strict";
@@ -86,7 +87,7 @@
         at.className = "at";
         at.textContent = a.time;
         at.setAttribute("aria-label", "Play from " + a.time);
-        at.addEventListener("click", () => seekTo(a.start, true));
+        at.addEventListener("click", () => seekTo(a.start));
         const ht = document.createElement("span");
         ht.textContent = a.heading;
         h3.append(at, ht);
@@ -144,18 +145,37 @@
       if (id) $(id).setAttribute("aria-current", "true");
       nowEl.textContent = cur && id ? "Now " + cur.time + " · " + cur.heading : "";
       currentId = id;
-    }
-  }
-  function seekTo(t, reveal) {
-    media.currentTime = t;
-    update();
-    if (reveal) {
-      const a = anns.find((x) => x.start === t);
-      if (a) $(a.id).scrollIntoView({ behavior: "smooth", block: "start" });   // the reader's own act
+      if (following && !media.paused) reveal();
     }
   }
 
-  play.addEventListener("click", () => (media.paused ? media.play() : media.pause()));
+  // ---- the narrative follows the medium until the reader scrolls on their own;
+  // play, the scrubber, a marker or a time stamp resume following (user, 6 Dec; supersedes FR-P0-02's "scrolls nothing")
+  let following = true;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function reveal() {
+    const behavior = reduced.matches ? "auto" : "smooth";
+    if (currentId) $(currentId).scrollIntoView({ behavior, block: "start" });
+    else if ((media.currentTime || 0) < (anns[0] ? anns[0].start : 0)) window.scrollTo({ top: 0, behavior });
+  }
+  const stopFollowing = () => { following = false; };
+  window.addEventListener("wheel", stopFollowing, { passive: true });
+  window.addEventListener("touchmove", stopFollowing, { passive: true });
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End"].includes(e.key) ||
+        (e.key === " " && e.target === document.body)) stopFollowing();
+  });
+
+  function seekTo(t) {
+    media.currentTime = t;
+    following = true;
+    update();
+    reveal();
+  }
+
+  play.addEventListener("click", () => {
+    if (media.paused) { following = true; media.play(); reveal(); } else media.pause();
+  });
   media.addEventListener("play", () => { play.textContent = "❚❚"; play.setAttribute("aria-label", "Pause"); });
   media.addEventListener("pause", () => { play.textContent = "▶"; play.setAttribute("aria-label", "Play"); save(); });
   media.addEventListener("ended", () => { media.pause(); save(0); });       // stops at the end, never loops

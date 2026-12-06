@@ -10,7 +10,7 @@ Spec: `research/asterism_poc_ui_spec.md`. The records come from `../build_record
 2. Open `about:debugging#/runtime/this-firefox` and click **Load Temporary Add-on…**. Pick `asterism_poc/extension/manifest.json`.
 3. Open the sidebar with the toolbar button (✳), or with View › Sidebar › Asterism.
 4. Open the issue page. Until `asterism.dfunkt.art` resolves, serve it locally:
-   `cd asterism_poc/site && python3 -m http.server 8765`, then open `http://127.0.0.1:8765/`.
+   `python3 -I asterism_poc/serve.py` (it serves byte ranges, so seeking works; `http.server` does not), then open `http://127.0.0.1:8765/`.
    The extension treats that address as the issue.
 5. Click a reference in the narrative. It opens in a new tab, and the sidebar follows the tab.
 
