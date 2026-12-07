@@ -1,0 +1,33 @@
+/* The web's read-only page; fonts and colours come from ../issue.css */
+.web-head, .web-main, .foot { max-width: 760px; margin: 0 auto; padding-left: clamp(16px, 4vw, 40px); padding-right: clamp(16px, 4vw, 40px); }
+.web-head { padding-top: 28px; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.web-head h1 { margin: 4px 0 8px; }
+.lede { margin: 0 0 12px; font-size: 15px; line-height: 1.55; color: #222; }
+.toc { margin: 14px 0 6px; font-size: 13px; }
+.web-main section { margin-top: 30px; }
+.web-main h2 { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; border-bottom: 1px solid var(--rule); padding-bottom: 4px; margin: 0 0 6px; }
+.web-main h3 { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 400; margin: 18px 0 6px; }
+.hint { margin: 0 0 10px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.concept { padding: 12px 16px 14px; margin: 0 0 10px; border-radius: 6px; background: var(--card); scroll-margin-top: 16px; }
+.concept:target { outline: 2px solid var(--issue); }
+.concept-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.concept-head .shape { font-size: 16px; width: 18px; text-align: center; }
+.concept-head .name { font-weight: 700; font-size: 16px; }
+.concept-head .alt { font-size: 13px; color: var(--muted); }
+.badge { font-size: 11px; text-transform: uppercase; letter-spacing: .03em; border-radius: 3px; padding: 1px 6px; border: 1px solid var(--rule); color: var(--muted); }
+.badge.adopted { border-color: var(--issue); color: var(--issue); }
+.badge.proposed { border-style: dashed; }
+.concept .meta { margin: 6px 0 0; font-size: 13px; color: #333; line-height: 1.5; }
+.concept .history { margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.5; }
+.concept .history li::before, .link-row .history li::before { content: "↳ "; color: var(--muted); }
+.ties { margin: 6px 0 0; font-size: 13px; line-height: 1.6; }
+.ties .rel { font-style: italic; }
+.link-row { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 14px; line-height: 1.5; }
+.link-row .rel { font-style: italic; }
+.link-row .why { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.link-row .history { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.acts { padding-left: 22px; font-size: 14px; line-height: 1.55; }
+.acts li { margin-bottom: 8px; }
+.acts .act { text-transform: uppercase; font-size: 12px; letter-spacing: .03em; }
+.plain { list-style: none; padding: 0; font-size: 14px; }
+.placeholder { font-size: 12px; color: var(--muted); }

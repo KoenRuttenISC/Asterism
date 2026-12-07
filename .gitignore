@@ -4,3 +4,7 @@ site/video/
 host/media/
 host/.vercel/
 host/cyberfunk-1/
+host/web/
+host/fonts/
+host/records.js
+host/issue.css

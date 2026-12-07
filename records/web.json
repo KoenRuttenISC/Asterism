@@ -18,6 +18,7 @@
   },
   "title": "Demo web",
   "status": "demo web · not the pilot",
+  "url": "https://asterism.dfunkt.art/web/",
   "note": "A demonstration web for the proof of concept. Its curator is a labelled placeholder, not a real person. Not the pilot.",
   "stewards": [
     "dfunkt"
@@ -37,12 +38,9 @@
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l032",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l033",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l034",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l035",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l036",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l038",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l039",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l040",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l041",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l042",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l043",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l052",
@@ -53,6 +51,7 @@
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l058",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l059",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l060",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l071",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l074",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l075",

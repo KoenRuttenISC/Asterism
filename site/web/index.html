@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo web: vocabulary and log</title>
+  <meta name="description" content="The demo web of the Asterism proof of concept: its vocabulary, the links it holds and the log of signed acts. Read-only.">
+  <link rel="stylesheet" href="../issue.css">
+  <link rel="stylesheet" href="web.css">
+</head>
+<body>
+  <header class="web-head">
+    <p class="eyebrow">A web · read-only view · <span id="status"></span></p>
+    <h1 id="title">Demo web</h1>
+    <p class="lede" id="note"></p>
+  </header>
+  <main class="web-main">
+    <nav class="toc" aria-label="On this page">
+      <a href="#vocabulary">Vocabulary</a> · <a href="#links">Links in the web</a> · <a href="#log">Log</a> · <a href="#issues">Issues</a>
+    </nav>
+    <section id="vocabulary" aria-labelledby="h-voc">
+      <h2 id="h-voc">Vocabulary</h2>
+      <p class="hint">The terms this web holds. A term enters by selection: proposed from an issue, adopted by a curator. Each act is signed and kept.</p>
+      <div id="concepts"></div>
+    </section>
+    <section id="links" aria-labelledby="h-links">
+      <h2 id="h-links">Links in the web</h2>
+      <p class="hint">A link is in the web because a curator adopted it from an issue, or because the steward seeded it with a source. Every other link stays with the issue that made it.</p>
+      <div id="weblinks"></div>
+    </section>
+    <section id="log" aria-labelledby="h-log">
+      <h2 id="h-log">Log</h2>
+      <p class="hint">Every proposal and adoption, in order. The vocabulary above is derived from this log; nothing is changed without a trace.</p>
+      <ol id="acts" class="acts"></ol>
+    </section>
+    <section id="issues" aria-labelledby="h-issues">
+      <h2 id="h-issues">Issues</h2>
+      <ul id="issuelist" class="plain"></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <p>A proof of concept for Asterism and the LIN records. This page stores nothing about your reading and sends nothing anywhere. Like any web host, ours keeps standard request logs for a limited time.</p>
+  </footer>
+  <script src="../records.js"></script>
+  <script src="web.js"></script>
+</body>
+</html>

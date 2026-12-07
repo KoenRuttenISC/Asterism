@@ -971,7 +971,7 @@
     "hierarchical": false,
     "reason": null,
     "author": "dfunkt",
-    "layer": "web",
+    "layer": "issue",
     "source": "B1",
     "status": "approved",
     "kind": "meaning",
@@ -1070,7 +1070,7 @@
     "hierarchical": true,
     "reason": null,
     "author": "dfunkt",
-    "layer": "web",
+    "layer": "issue",
     "source": "B3",
     "status": "approved",
     "kind": "meaning",
@@ -1170,7 +1170,7 @@
     "hierarchical": false,
     "reason": null,
     "author": "dfunkt",
-    "layer": "web",
+    "layer": "issue",
     "source": "B6",
     "status": "approved",
     "kind": "meaning",
@@ -1658,7 +1658,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: song article, genre G-funk)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1691,7 +1693,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: song article)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1724,7 +1728,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "verified 5 Dec (Wikipedia, G-funk)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1757,7 +1763,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: album article)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1790,7 +1798,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: album article)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1823,7 +1833,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: album article)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1860,7 +1872,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a220",
       "exact": "Rather than ignoring the reality of recuperation, Cyberfunk uses the concepts of cultural recuperation and replication as sonic inspirations."
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1893,7 +1907,9 @@
     "kind": "meaning",
     "voice": "intent",
     "check": "the artist's own label: no reason required",
-    "anchor": null
+    "anchor": null,
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1920,7 +1936,7 @@
     "hierarchical": true,
     "reason": null,
     "author": "dfunkt",
-    "layer": "issue",
+    "layer": "web",
     "source": "K10",
     "status": "approved",
     "kind": "meaning",
@@ -1930,7 +1946,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a115",
       "exact": "Drawing directly from the sonic blueprint of George Clinton’s Parliament-Funkadelic"
-    }
+    },
+    "seeded": false,
+    "graduated": true
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -1967,7 +1985,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a000",
       "exact": "West Coast hip-hop pivoted from the confrontational political urgency of early gangsta rap"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2004,7 +2024,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a220",
       "exact": "DFUNKT's (an Amsterdam-based artist) introduction to G-Funk came through mixtapes and late-night radio. Listening in an attic-room in a Dutch suburb, he couldn't have been further removed from the realities of 1990s LA."
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2041,7 +2063,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a220",
       "exact": "it remains inside the same gravity well: DFUNKT states directly that even critical aesthetic work is liable to be absorbed as a consumable commodity"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2078,7 +2102,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a220",
       "exact": "The resulting codec jumps and skeletal spectral artifacts are then re-worked and arranged into compositional elements rather than noise"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2115,7 +2141,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a220",
       "exact": "Cyberfunk uses the concepts of cultural recuperation and replication as sonic inspirations."
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2152,7 +2180,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a220",
       "exact": "That move operates as détournement"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2189,7 +2219,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a100",
       "exact": "forced producers away from dense, multi-layered sample mosaics toward interpolation"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2222,7 +2254,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "verified 5 Dec ('Let Me Ride' samples 'Mothership Connection')",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2259,7 +2293,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a200",
       "exact": "a process Dick Hebdige analyzed as incorporation"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2296,7 +2332,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a000",
       "exact": "Tricia Rose The Hip Hop Wars argues that major-label consolidation favored marketable hedonism over systemic critique"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2329,7 +2367,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (the book's subject)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2362,7 +2402,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Chiang's figure)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2395,7 +2437,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (the paper names it)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2432,7 +2476,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a220",
       "exact": "By routing audio through Wetware—a custom-built processing tool—DFUNKT deliberately degrades his audio, an act that symbolizes the loss of context and meaning that inevitably occurs when situated expressions are exposed to commerce and replication"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2470,7 +2516,9 @@
       "type": "TextQuoteSelector",
       "annotation": "a130",
       "exact": "When models train recursively on synthetic outputs, minority registers and rare idioms erode first—a dynamic of model collapse"
-    }
+    },
+    "seeded": false,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2503,7 +2551,9 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (a ruling on an uncleared sample)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   },
   {
     "$type": "art.dfunkt.lin.link",
@@ -2536,6 +2586,8 @@
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (subtitle: The Law and Culture of Digital Sampling)",
-    "anchor": null
+    "anchor": null,
+    "seeded": true,
+    "graduated": false
   }
 ]

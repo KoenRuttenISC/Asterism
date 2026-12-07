@@ -9,4 +9,9 @@ rm -rf "$HERE/host/cyberfunk-1"
 mkdir -p "$HERE/host/cyberfunk-1"
 cp "$HERE/site/index.html" "$HERE/site/issue.css" "$HERE/site/issue.js" "$HERE/site/records.js" "$HERE/host/cyberfunk-1/"
 cp -R "$HERE/site/fonts" "$HERE/host/cyberfunk-1/fonts"
+# the web's read-only page at /web/; it reads ../records.js and ../issue.css, so those sit at the root too
+rm -rf "$HERE/host/web" "$HERE/host/fonts"
+cp -R "$HERE/site/web" "$HERE/host/web"
+cp "$HERE/site/records.js" "$HERE/site/issue.css" "$HERE/host/"
+cp -R "$HERE/site/fonts" "$HERE/host/fonts"
 cd "$HERE/host" && npx --yes vercel deploy --prod

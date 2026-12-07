@@ -343,7 +343,7 @@
         b.addEventListener("mouseleave", () => { if (!pinned) hideSoon(); });
         b.addEventListener("focus", () => reveal(e));
         b.addEventListener("blur", (ev) => { if (!pinned && !pop.contains(ev.relatedTarget)) hideSoon(); });
-        b.title = whereArgued(e);
+        b.title = statusText(e) + ".\n" + whereArgued(e);
         b.addEventListener("click", (ev) => { ev.stopPropagation(); openPassage(e); });
         tagsEl.append(b);
         tagOf.set(e, b);
@@ -355,14 +355,15 @@
     renderNav();
   }
   // One shape per unit (7 Dec), so the kinds read apart without colour: colour already marks the layer.
-  // work ○ circle · standard ⬢ hexagon · idea ◆ diamond · practice ▲ triangle · issue ■ square
+  // work ○ circle · standard □ square (outline; a hexagon read as a circle at small size, 7 Dec) · idea ◇ diamond ·
+  // practice △ triangle · issue ■ filled blue square
   function shape(kind, p, u, g) {
     const poly = (n, r, rot) => Array.from({ length: n }, (_, i) => {
       const a = rot + (2 * Math.PI * i) / n;
       return (p.x + Math.cos(a) * r).toFixed(2) + "," + (p.y + Math.sin(a) * r).toFixed(2);
     }).join(" ");
     const at = { class: "body", "vector-effect": "non-scaling-stroke" };
-    if (kind === "standard") return el("polygon", { ...at, points: poly(6, 10 * u, 0) }, g);
+    if (kind === "standard") return el("polygon", { ...at, points: poly(4, 9.5 * u, Math.PI / 4) }, g);
     if (kind === "idea") return el("polygon", { ...at, points: poly(4, 9 * u, -Math.PI / 2) }, g);
     if (kind === "practice") return el("polygon", { ...at, points: poly(3, 9.5 * u, -Math.PI / 2) }, g);
     return el("circle", { ...at, cx: p.x, cy: p.y, r: 6 * u }, g);
@@ -434,7 +435,11 @@
   const VOICE = { intent: "the artist's statement", interpretation: "the editor's reading", sourced: "sourced" };
   function statusText(e) {
     const l = e.l;
-    let s = e.layer === "web" ? `${R.web.title} · selected · ${l.author}` : `issue link · not in a web · ${l.author}`;
+    // why a line is red (in the web): seeded by the steward with a source, or graduated from an issue (7 Dec)
+    let s = e.layer !== "web" ? `issue link · not in a web · ${l.author}`
+      : l.graduated ? `${R.web.title} · proposed by ${l.author} from ${R.issue.title}, adopted by the demo curator (a placeholder)`
+      : l.seeded ? `${R.web.title} · seeded by the steward (${l.author}) from a source`
+      : `${R.web.title} · selected · ${l.author}`;
     if (l.voice) s += " · " + VOICE[l.voice];
     if (l.status && l.status !== "approved") s += " · candidate";
     return s;
@@ -494,7 +499,11 @@
     const w = works.get(id), c = concepts.get(id);
     if (c) {
       const k = document.createElement("span"); k.className = "kind " + c.kind; k.textContent = " · " + KIND_NAME[c.kind]; line.append(k);
-      line.append(" · " + (c.state === "adopted" ? "in the " + R.web.title.toLowerCase() + "'s vocabulary" : "proposed"));
+      const v = document.createElement("button");
+      v.type = "button"; v.className = "link";
+      v.textContent = c.state === "adopted" ? "in the " + R.web.title.toLowerCase() + "'s vocabulary" : "proposed";
+      v.addEventListener("click", () => navigate(webUrl("c-" + tail(c.uri))));
+      line.append(" · ", v);
     }
     if (w && w.credits) line.append(" · " + w.credits);
     if (w && w.status === "unavailable") line.append(" · unavailable");
@@ -674,7 +683,18 @@
   }).observe(stage);
 
   // ---------- data ----------
-  $("webname").textContent = R.web.status;
+  // the web's own page (vocabulary, links, log): on the issue's host, so the local dev server serves its own copy
+  function webUrl(frag) {
+    let base = R.web.url;
+    try { if (issueSeenAt) base = new URL(issueSeenAt).origin + "/web/"; } catch (e) { /* keep the live address */ }
+    return base + (frag ? "#" + frag : "");
+  }
+  {
+    const a = document.createElement("a");
+    a.href = R.web.url; a.textContent = R.web.status; a.title = "The web's vocabulary, links and log";
+    a.addEventListener("click", (ev) => { ev.preventDefault(); navigate(webUrl()); });
+    $("webname").append(a);
+  }
   // The issue page's view: the global layout, opened up to fill the panel. Each position is blended with its
   // rank among all positions, which spreads dense clusters evenly and keeps who sits next to whom.
   function issueLayout() {

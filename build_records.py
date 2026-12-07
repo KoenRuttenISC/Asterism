@@ -322,9 +322,18 @@ def main():
         voice = x.get("voice", "interpretation")
         if voice not in VOICES:
             problems.append(f"{x['id']}: unknown voice {voice!r}")
-        add_link(su, x["object"], x["relation"], x.get("reason"), "web" if voice == "sourced" else "issue",
-                 {"source": x["id"], "status": x["status"], "kind": "meaning", "voice": voice, "check": x.get("check"),
-                  "anchor": anchor_of(x)})
+        # In the web only by selection (7 Dec): a sourced attribution is seeded by the steward with its source;
+        # a reading made in the issue enters the web only by graduation (proposed, then adopted, signed acts).
+        g = x.get("graduation")
+        rec = add_link(su, x["object"], x["relation"], x.get("reason"), "web" if (voice == "sourced" or g) else "issue",
+                       {"source": x["id"], "status": x["status"], "kind": "meaning", "voice": voice, "check": x.get("check"),
+                        "anchor": anchor_of(x), "seeded": voice == "sourced", "graduated": bool(g)})
+        if g:
+            changes.append({**base("stateChange", f"{x['id']}-propose"), "subject": rec["uri"], "act": "propose",
+                            "by": HANDLE, "from": uri("collection", ISSUE_ID), "fromNote": g.get("proposedFrom"),
+                            "reason": g.get("proposalReason")})
+            changes.append({**base("stateChange", f"{x['id']}-adopt"), "did": CURATOR_DID, "subject": rec["uri"],
+                            "act": "adopt", "by": CURATOR, "placeholder": True, "reason": g.get("adoptionReason")})
         if x["status"] != "approved":
             problems.append(f"TODO approve or drop {x['id']}: {x['subject']} {x['relation']} {x['object']}")
         own_label = voice == "intent" and x["relation"] == "madeUnder"
@@ -347,6 +356,7 @@ def main():
                              for a in anns],
              "items": [{"link": l["uri"], "annotation": None} for l in links if l["layer"] == "issue"]}
     web = {**base("web", "demo"), "title": "Demo web", "status": "demo web · not the pilot",
+           "url": "https://asterism.dfunkt.art/web/",          # its read-only page: vocabulary, links, log
            "note": "A demonstration web for the proof of concept. Its curator is a labelled placeholder, not a real person. Not the pilot.",
            "stewards": [HANDLE], "curators": [{"did": CURATOR_DID, "name": CURATOR, "placeholder": True}],
            "selected": [l["uri"] for l in links if l["layer"] == "web"],
