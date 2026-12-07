@@ -8,3 +8,6 @@ host/web/
 host/fonts/
 host/records.js
 host/issue.css
+dist/
+host/about/
+host/asterism.xpi

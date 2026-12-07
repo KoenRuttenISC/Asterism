@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asterism: proof of concept</title>
+  <meta name="description" content="Asterism proof of concept: a zine issue read with a browser extension that maps the web of meaning around it.">
+  <link rel="stylesheet" href="../issue.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+<body>
+  <header class="about-head">
+    <p class="eyebrow">Proof of concept · December 2026</p>
+    <h1>Asterism</h1>
+    <p class="lede todo">[What Asterism is, in one or two sentences: the user's words.]</p>
+  </header>
+
+  <main class="about-main">
+    <section class="wide" aria-labelledby="h-flow">
+      <h2 id="h-flow">How meaning moves</h2>
+      <p class="hint">From a work to a shared term and back. Every step is a signed record; nothing is computed, ranked or inferred.
+        <span class="key"><span class="sw built"></span>built in this proof of concept</span>
+        <span class="key"><span class="sw spec"></span>specified, not built</span></p>
+      <ol class="flow">
+        <li class="stage built">
+          <span class="n">1</span><h3>Make</h3>
+          <p class="who">An artist</p>
+          <p>makes a work and labels it in their own words: what it is made under.</p>
+          <p class="rec">Work · the artist's label</p>
+          <p class="ex">dfunkt: Cyberfunk #1 is <em>cyberfunk</em>.</p>
+        </li>
+        <li class="stage built">
+          <span class="n">2</span><h3>Interpret</h3>
+          <p class="who">An editor</p>
+          <p>reads works together in an issue and connects them. The reason for each connection is the passage that argues it.</p>
+          <p class="rec">Issue · annotations · links anchored in passages</p>
+          <p class="ex">At 2:20 the issue names <em>cyberfunk</em> and argues why it revises G-funk.</p>
+        </li>
+        <li class="stage spec-tool">
+          <span class="n">3</span><h3>Propose</h3>
+          <p class="who">An editor or member</p>
+          <p>proposes a term or connection from the issue to a web.</p>
+          <p class="rec">A signed proposal, pointing to its passage</p>
+          <p class="ex">dfunkt proposes <em>cyberfunk</em> from 2:20.</p>
+          <p class="state">record built · tool specified</p>
+        </li>
+        <li class="stage spec-tool">
+          <span class="n">4</span><h3>Select</h3>
+          <p class="who">The web's curators</p>
+          <p>adopt it, with a reason, or fold it. A folded proposal is never erased.</p>
+          <p class="rec">A signed adoption or fold, in the web's log</p>
+          <p class="ex">The demo curator adopts it, as proposed.</p>
+          <p class="state">record built · tool specified</p>
+        </li>
+        <li class="stage built">
+          <span class="n">5</span><h3>Retain</h3>
+          <p class="who">The web</p>
+          <p>holds its vocabulary and connections, each with the history of how it got there.</p>
+          <p class="rec">The web's vocabulary, derived from its log</p>
+          <p class="ex"><a href="../web/#c-cyberfunk"><em>cyberfunk</em> in the demo web</a>.</p>
+        </li>
+        <li class="stage built">
+          <span class="n">6</span><h3>Pass on</h3>
+          <p class="who">Readers, and the next editors</p>
+          <p>meet the term wherever its works appear, follow it to the arguments behind it, and use it in new issues.</p>
+          <p class="rec">The sidebar on any page; new issues</p>
+          <p class="ex">From a review of <em>The Chronic</em>, a reader reaches G-funk, then <em>cyberfunk</em>, then the passage.</p>
+          <p class="state">reading built · new issues by others specified</p>
+        </li>
+      </ol>
+      <p class="loop" aria-label="The cycle repeats">↻ <strong>And back to 2:</strong> a new issue reinterprets what the web holds. Terms are argued over, revised, adopted elsewhere or folded. That cycle is how a scene renews its standards.</p>
+      <p class="gate spec"><strong>Who may act</strong> is set by each web: members join by card from someone already inside; curators are a role members can recall. <span class="state">specified</span></p>
+    </section>
+
+    <section aria-labelledby="h-try">
+      <h2 id="h-try">Try it in three steps</h2>
+      <ol class="steps">
+        <li>
+          <strong>Install the extension</strong> in Firefox on a desktop computer:
+          <a class="button" href="../asterism.xpi">Install Asterism (Firefox)</a>.
+          Firefox asks you to confirm. Then open the extensions menu (the puzzle piece in the toolbar) and pin
+          <em>Asterism</em>, so its ✳ button stays in reach.
+        </li>
+        <li>
+          <strong>Open the issue</strong>, <a href="../cyberfunk-1/">Cyberfunk #1</a>, click ✳ to open the sidebar,
+          and press play. The map fills in as the zine is read: each annotation brings in the works it cites and the
+          ideas it names, and the view follows.
+        </li>
+        <li>
+          <strong>Follow a connection.</strong> Click a node to see it with its neighbours; click empty map to go back.
+          Hover a line and click its label: the issue turns to the passage that argues that connection and marks it.
+          The web's name at the top of the sidebar leads to <a href="../web/">its vocabulary and log</a>, where you can see how
+          the term <em>cyberfunk</em> was proposed in the issue and adopted by the web.
+        </li>
+      </ol>
+      <p class="hint">Without the extension, <a href="../cyberfunk-1/">the issue</a> and <a href="../web/">the web's page</a>
+        work in any browser.</p>
+    </section>
+
+    <section aria-labelledby="h-built">
+      <h2 id="h-built">What is built, and what is specified</h2>
+      <div class="two">
+        <div>
+          <h3>Built and working</h3>
+          <ul>
+            <li>An issue: a track with its annotations, paged, following the music.</li>
+            <li>The sidebar: the web of meaning around any page it knows, with works, standards, ideas and practices.</li>
+            <li>Links whose reason is the passage that argues them, opened and marked in the issue.</li>
+            <li>One term and one link graduated from the issue into the web, each with its signed history.</li>
+            <li>The web's read-only page: its vocabulary, the links it holds and why, the log of acts.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Specified, not built</h3>
+          <ul>
+            <li>The tools to propose and adopt terms and links (here the acts are written into the records).</li>
+            <li>The board on which curators author links and issues.</li>
+            <li>Joining a web by card, and the curators' roles.</li>
+            <li>More than one web, and the bridges between them.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="hint">The demo web is a demonstration, not the pilot. Its curator is a labelled placeholder, not a real person.</p>
+    </section>
+
+    <section aria-labelledby="h-privacy">
+      <h2 id="h-privacy">Privacy</h2>
+      <p>The extension asks for two permissions: to know which tab you are on (to show the web around that page) and
+        to keep your path through pages for this browser session. It collects no data and sends nothing anywhere; there
+        are no analytics and no third-party requests. The pages store nothing about your reading. Like any web host, ours
+        keeps standard request logs for a limited time.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Asterism and the LIN records, a proof of concept by dfunkt. <a href="../cyberfunk-1/">The issue</a> ·
+      <a href="../web/">The web</a></p>
+  </footer>
+</body>
+</html>

@@ -4,9 +4,16 @@
   "cleanUrls": true,
   "trailingSlash": true,
   "redirects": [
-    { "source": "/", "destination": "/cyberfunk-1/", "permanent": false }
+    { "source": "/", "destination": "/about/", "permanent": false }
   ],
   "headers": [
+    {
+      "source": "/asterism.xpi",
+      "headers": [
+        { "key": "Content-Type", "value": "application/x-xpinstall" },
+        { "key": "Cache-Control", "value": "no-cache" }
+      ]
+    },
     {
       "source": "/media/(.*)",
       "headers": [

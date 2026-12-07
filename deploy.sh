@@ -14,4 +14,9 @@ rm -rf "$HERE/host/web" "$HERE/host/fonts"
 cp -R "$HERE/site/web" "$HERE/host/web"
 cp "$HERE/site/records.js" "$HERE/site/issue.css" "$HERE/host/"
 cp -R "$HERE/site/fonts" "$HERE/host/fonts"
+# the landing page at /about/ (the bare domain redirects there), and the newest signed extension
+rm -rf "$HERE/host/about"
+cp -R "$HERE/site/about" "$HERE/host/about"
+XPI="$(ls -t "$HERE"/dist/*.xpi 2>/dev/null | head -1 || true)"
+if [ -n "$XPI" ]; then cp "$XPI" "$HERE/host/asterism.xpi"; else echo "note: no signed .xpi in dist/; the install link will 404"; fi
 cd "$HERE/host" && npx --yes vercel deploy --prod

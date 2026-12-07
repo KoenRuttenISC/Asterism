@@ -106,7 +106,9 @@
     return [a.id, s];
   }));
   function revealed() {
-    if (reading.complete) return null;            // null: everything
+    // null: everything. The reveal follows the zine on the issue page only; a reader on any other page isn't
+    // reading the zine, so the web around that page is shown in full (the user, 7 Dec).
+    if (reading.complete || current !== ISSUE) return null;
     const s = new Set([TRACK]);
     for (const aid of [...reading.seen, annNow]) for (const u of annUnits.get(aid) || []) s.add(u);
     return s;

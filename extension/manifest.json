@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Asterism",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shows the web of signed, reasoned links around the page you are on, with an issue's own links on top. Proof of concept; records nothing about your reading.",
   "browser_specific_settings": {
     "gecko": {
