@@ -1576,74 +1576,6 @@
       ],
       "attribution": "required"
     },
-    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
-    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/the-chronic",
-    "relation": "descendsFrom",
-    "family": "lineage",
-    "hierarchical": true,
-    "reason": null,
-    "author": "dfunkt",
-    "layer": "issue",
-    "source": "C8",
-    "status": "candidate",
-    "kind": "meaning",
-    "voice": "intent",
-    "anchor": null
-  },
-  {
-    "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l054",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-06T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
-    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mp3-meaning-of-a-format",
-    "relation": "détourns",
-    "family": "stance",
-    "hierarchical": false,
-    "reason": null,
-    "author": "dfunkt",
-    "layer": "issue",
-    "source": "C9",
-    "status": "candidate",
-    "kind": "meaning",
-    "voice": "intent",
-    "anchor": {
-      "type": "TextQuoteSelector",
-      "annotation": "a220",
-      "exact": "That move operates as détournement"
-    }
-  },
-  {
-    "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l055",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-06T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
     "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mr-officer",
     "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/the-chronic",
     "relation": "droppedFrom",
@@ -1660,7 +1592,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l056",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l054",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1691,7 +1623,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l057",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l055",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1722,7 +1654,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l058",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l056",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1759,7 +1691,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l059",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l057",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1792,7 +1724,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l060",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l058",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1825,7 +1757,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l061",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l059",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1858,7 +1790,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l062",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l060",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1891,7 +1823,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l061",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1924,7 +1856,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l064",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l062",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1957,7 +1889,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l065",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1989,12 +1921,12 @@
     "anchor": {
       "type": "TextQuoteSelector",
       "annotation": "a220",
-      "exact": "Cyberfunk turns that degradation back into material."
+      "exact": "Rather than ignoring the reality of recuperation, Cyberfunk uses the concepts of cultural recuperation and replication as sonic inspirations."
     }
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l066",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l064",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2027,7 +1959,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l067",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l065",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2064,7 +1996,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l068",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l066",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2101,7 +2033,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l069",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l067",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2130,11 +2062,15 @@
     "kind": "meaning",
     "voice": "intent",
     "check": "the user, 7 Dec: an offshoot of G-funk, reconceptualized through replication and recuperation",
-    "anchor": null
+    "anchor": {
+      "type": "TextQuoteSelector",
+      "annotation": "a220",
+      "exact": "DFUNKT's (an Amsterdam-based artist) introduction to G-Funk came through mixtapes and late-night radio. Listening in an attic-room in a Dutch suburb, he couldn't have been further removed from the realities of 1990s LA."
+    }
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l070",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l068",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2171,7 +2107,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l071",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l069",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2203,12 +2139,12 @@
     "anchor": {
       "type": "TextQuoteSelector",
       "annotation": "a220",
-      "exact": "it exposes packet loss, codec jumps, and skeletal spectral artifacts as compositional elements rather than mere errors"
+      "exact": "The resulting codec jumps and skeletal spectral artifacts are then re-worked and arranged into compositional elements rather than noise"
     }
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l072",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l070",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2237,11 +2173,15 @@
     "kind": "meaning",
     "voice": "intent",
     "check": "the user, 7 Dec; the issue text is to name it",
-    "anchor": null
+    "anchor": {
+      "type": "TextQuoteSelector",
+      "annotation": "a220",
+      "exact": "Cyberfunk uses the concepts of cultural recuperation and replication as sonic inspirations."
+    }
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l073",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l071",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2278,7 +2218,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l074",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l072",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2315,7 +2255,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l075",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l073",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2348,7 +2288,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l076",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l074",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2385,7 +2325,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l077",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l075",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2422,7 +2362,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l078",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l076",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2455,7 +2395,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l079",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l077",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2488,7 +2428,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l080",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l078",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2521,7 +2461,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l081",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l079",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2539,9 +2479,9 @@
     },
     "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
     "object": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/lossy-compression",
-    "relation": "détourns",
-    "family": "stance",
-    "hierarchical": false,
+    "relation": "uses",
+    "family": "concept",
+    "hierarchical": true,
     "reason": null,
     "author": "dfunkt",
     "layer": "issue",
@@ -2553,12 +2493,12 @@
     "anchor": {
       "type": "TextQuoteSelector",
       "annotation": "a220",
-      "exact": "it exposes packet loss, codec jumps, and skeletal spectral artifacts as compositional elements"
+      "exact": "By routing audio through Wetware—a custom-built processing tool—DFUNKT deliberately degrades his audio, an act that symbolizes the loss of context and meaning that inevitably occurs when situated expressions are exposed to commerce and replication"
     }
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l082",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l080",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2591,7 +2531,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l083",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l081",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2624,7 +2564,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l084",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l082",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {

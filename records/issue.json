@@ -285,11 +285,12 @@
       "paragraphs": [
         [
           {
-            "t": "A lossy codec operates on a judgment call about human perception: it encodes a statistical model of an average listener and throws away whatever that model predicts the ear will not miss ("
+            "t": "A lossy codec operates on a judgment call about human perception: it encodes a statistical model of an average listener and throws away whatever that model predicts the ear will not miss (Jonathan Sterne, "
           },
           {
-            "t": "Jonathan Sterne, *MP3: The Meaning of a Format",
-            "work": "mp3-meaning-of-a-format"
+            "t": "MP3: The Meaning of a Format",
+            "work": "mp3-meaning-of-a-format",
+            "em": true
           },
           {
             "t": "). What survives is the typical; what gets excised is the irreducible detail—the room’s acoustics, the physical grain, the lived context."
@@ -385,35 +386,19 @@
       "paragraphs": [
         [
           {
-            "t": "Cyberfunk turns that degradation back into material. By routing audio through "
+            "t": "DFUNKT's (an Amsterdam-based artist) introduction to G-Funk came through mixtapes and late-night radio. Listening in an attic-room in a Dutch suburb, he couldn't have been further removed from the realities of 1990s LA. Rather than ignoring the reality of recuperation, Cyberfunk uses the concepts of cultural recuperation and replication as sonic inspirations. By routing audio through "
           },
           {
             "t": "Wetware",
             "work": "wetware"
           },
           {
-            "t": "—"
-          },
+            "t": "—a custom-built processing tool—DFUNKT deliberately degrades his audio, an act that symbolizes the loss of context and meaning that inevitably occurs when situated expressions are exposed to commerce and replication. The resulting codec jumps and skeletal spectral artifacts are then re-worked and arranged into compositional elements rather than noise, demonstrating how new meaning arises only through continued, critical engagement with both the original intent and inspirations and the dilution and neutralization of localized culture."
+          }
+        ],
+        [
           {
-            "t": "DFUNKT",
-            "em": true
-          },
-          {
-            "t": "’s own processing tool that pushes signals across early digital telephony lines—it exposes packet loss, codec jumps, and skeletal spectral artifacts as compositional elements rather than mere errors. That move operates as "
-          },
-          {
-            "t": "détournement",
-            "em": true
-          },
-          {
-            "t": ", yet it remains inside the same gravity well: "
-          },
-          {
-            "t": "DFUNKT",
-            "em": true
-          },
-          {
-            "t": " "
+            "t": "That move operates as détournement, yet it remains inside the same gravity well: DFUNKT "
           },
           {
             "t": "states directly",
@@ -425,7 +410,10 @@
         ]
       ],
       "concepts": [
+        "g-funk",
         "cyberfunk",
+        "recuperation",
+        "replication",
         "detournement"
       ]
     }
@@ -576,15 +564,15 @@
       "annotation": null
     },
     {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l054",
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l056",
       "annotation": null
     },
     {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l055",
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
       "annotation": null
     },
     {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l058",
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l064",
       "annotation": null
     },
     {
@@ -620,27 +608,19 @@
       "annotation": null
     },
     {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l073",
-      "annotation": null
-    },
-    {
       "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l074",
       "annotation": null
     },
     {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l076",
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l075",
       "annotation": null
     },
     {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l077",
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l079",
       "annotation": null
     },
     {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l081",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l082",
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l080",
       "annotation": null
     }
   ]
