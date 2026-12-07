@@ -1,0 +1,12 @@
+#!/bin/bash
+# Deploy the issue page to https://asterism.dfunkt.art/cyberfunk-1/ (Vercel project "asterism").
+# Copies site/ into host/cyberfunk-1/ without the local media: on its own host the page plays the
+# hosted files under /media/. host/cyberfunk-1/ is generated, so it is not in git.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
+python3 -I "$HERE/build_records.py"
+rm -rf "$HERE/host/cyberfunk-1"
+mkdir -p "$HERE/host/cyberfunk-1"
+cp "$HERE/site/index.html" "$HERE/site/issue.css" "$HERE/site/issue.js" "$HERE/site/records.js" "$HERE/host/cyberfunk-1/"
+cp -R "$HERE/site/fonts" "$HERE/host/cyberfunk-1/fonts"
+cd "$HERE/host" && npx --yes vercel deploy --prod

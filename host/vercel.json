@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "regions": ["arn1"],
   "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "/cyberfunk-1/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/media/(.*)",
