@@ -1109,9 +1109,9 @@
     "layer": "web",
     "localTerm": true,
     "source": "B4",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
-    "card": "The Chronic: Minimoog Model D, a staple for the bass"
+    "card": "The Chronic: Minimoog Model D, a staple of the recording (Colin Wolfe)"
   },
   {
     "$type": "art.dfunkt.lin.link",

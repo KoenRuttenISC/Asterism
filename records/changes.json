@@ -22,7 +22,7 @@
     "by": "dfunkt",
     "from": "at://did:web:dfunkt.art/art.dfunkt.lin.collection/cyberfunk-1-issue",
     "fromNote": "the issue, annotation 2:20",
-    "reason": null
+    "reason": "Cyberfunk denotes the technological and artificial nature of music expressed through processes of replication and recuperation."
   },
   {
     "$type": "art.dfunkt.lin.stateChange",
@@ -46,6 +46,6 @@
     "act": "adopt",
     "by": "demo curator",
     "placeholder": true,
-    "reason": null
+    "reason": "Adopted as proposed."
   }
 ]

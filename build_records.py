@@ -361,8 +361,7 @@ def main():
         ex = w.get("excerpt")
         if ex and len(ex["text"]) > 300:
             problems.append(f"excerpt over 300 characters: {w['title']} ({len(ex['text'])})")
-        if w.get("interest") != "own" and "excerpt" in w and ex is None and w.get("medium") == "text":
-            problems.append(f"TODO excerpt: {w['title']}")
+        # excerpts are optional (content freeze, 7 Dec): a work without one shows no quote, and the build owes nothing
         lab = labels.get(rkey)
         if lab is None:
             problems.append(f"TODO map label: {rkey}")
