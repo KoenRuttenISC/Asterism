@@ -17,10 +17,17 @@
     "attribution": "required"
   },
   "title": "Demo web",
-  "status": "demo web · one steward",
-  "note": "A demonstration web for the proof of concept, with one steward. Not the pilot.",
+  "status": "demo web · not the pilot",
+  "note": "A demonstration web for the proof of concept. Its curator is a labelled placeholder, not a real person. Not the pilot.",
   "stewards": [
     "dfunkt"
+  ],
+  "curators": [
+    {
+      "did": "did:web:dfunkt.art:demo-curator",
+      "name": "demo curator",
+      "placeholder": true
+    }
   ],
   "selected": [
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l028",
@@ -41,6 +48,31 @@
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l044",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l045",
     "at://did:web:dfunkt.art/art.dfunkt.lin.link/l056",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l057"
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l057",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l059",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l060",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l061",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l062",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l064",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l075",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l078",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l079",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l080",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l083",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l084"
+  ],
+  "vocabulary": [
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/g-funk",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/p-funk",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/gangsta-rap",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/cyberfunk",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/recuperation",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/lossy-compression",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/model-collapse",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/replication",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/detournement",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/sampling",
+    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/interpolation"
   ]
 }

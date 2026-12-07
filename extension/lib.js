@@ -21,6 +21,10 @@
   }
 
   const works = new Map(R.works.map((w) => [tail(w.uri), w]));
+  // Concepts (standards, ideas, practices) are nodes beside works, keyed "c:<id>" so the two never collide.
+  const concepts = new Map((R.concepts || []).map((c) => ["c:" + tail(c.uri), c]));
+  const isConcept = (id) => typeof id === "string" && id.startsWith("c:");
+  const nodeId = (u) => (u.includes(".concept/") ? "c:" + tail(u) : tail(u));
   const byUrl = new Map();
   for (const [id, w] of works) for (const s of w.sources || []) if (/^https?:/.test(s.url)) byUrl.set(norm(s.url), id);
   byUrl.set(norm(R.issue.url), ISSUE);
@@ -36,6 +40,7 @@
 
   function urlOf(id) {
     if (id === ISSUE) return R.issue.url;
+    if (isConcept(id)) { const c = concepts.get(id); return c && c.source ? urlOf(tail(c.source)) : null; }   // a concept opens its source
     const w = works.get(id);
     const s = w && (w.sources || []).find((s) => /^https?:/.test(s.url));
     return s ? s.url : null;
@@ -91,5 +96,5 @@
     return P;
   }
 
-  root.AsterismLib = { R, ISSUE, works, norm, match, urlOf, tail, layout };
+  root.AsterismLib = { R, ISSUE, works, concepts, isConcept, nodeId, norm, match, urlOf, tail, layout };
 })(typeof window !== "undefined" ? window : self);

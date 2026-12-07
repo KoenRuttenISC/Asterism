@@ -77,7 +77,7 @@
         const a = byId.get(id);
         const art = document.createElement("article");
         art.className = "annotation";
-        art.id = a.id;
+        art.id = "p-" + a.id;     // not the bare id: the address names the annotation (#a045) and must not scroll to it
         art.hidden = true;
         art.setAttribute("aria-roledescription", "page");
         art.setAttribute("aria-label", (k + 1) + " of " + order.length);
@@ -149,8 +149,8 @@
       m.classList.toggle("current", m.dataset.id === id);
     }
     if (id !== currentId) {
-      if (currentId) $(currentId).removeAttribute("aria-current");
-      if (id) $(id).setAttribute("aria-current", "true");
+      if (currentId) $("p-" + currentId).removeAttribute("aria-current");
+      if (id) $("p-" + id).setAttribute("aria-current", "true");
       nowEl.textContent = cur && id ? "Now " + cur.time + " · " + cur.heading : "";
       currentId = id;
     }
@@ -165,9 +165,15 @@
   function showPage(i) {
     const was = page;
     page = Math.max(0, Math.min(order.length - 1, i));
-    order.forEach(({ id }, k) => { $(id).hidden = k !== page; });
+    if (page !== was && typeof clearMarks === "function") clearMarks();   // a marked passage belongs to its page
+    order.forEach(({ id }, k) => { $("p-" + id).hidden = k !== page; });
     prev.disabled = page === 0;
     next.disabled = page === order.length - 1;
+    // the page's own address names the annotation on screen: the web panel reads it from the tab's URL and
+    // follows the narrative (no content script, nothing sent). A fragment navigation, not replaceState: Firefox
+    // reports it to extensions (tabs.onUpdated); location.replace adds no history entry. The hashchange it fires
+    // finds the page already shown and does nothing.
+    if (location.hash !== "#" + order[page].id) location.replace("#" + order[page].id);
     if (page !== was && narrative.getBoundingClientRect().top < $("player").offsetHeight) window.scrollTo({ top: 0 });
   }
   function syncPage() {
@@ -239,8 +245,63 @@
   $("terms-open").addEventListener("click", () => $("terms").showModal());
   window.addEventListener("resize", () => { layoutScrubber(); update(); });
 
+  // #<annotation id> opens that page for reading ("discussed in", from the web panel); the music stays where it is.
+  // #<annotation id>&l=<link> also marks the passage that argues that link: the link's reason is the zine's own text.
+  function fromHash() {
+    const [aid, ...rest] = location.hash.slice(1).split("&");
+    const k = order.findIndex((o) => o.id === aid);
+    if (k < 0) return k;
+    if (k !== page) { following = false; showPage(k); }
+    const lid = new URLSearchParams(rest.join("&")).get("l");
+    if (lid) {
+      const l = (R.links || []).find((x) => x.source === lid && x.anchor && x.anchor.annotation === aid);
+      if (l) { following = false; markPassage($("p-" + aid), l.anchor.exact); }
+      location.replace("#" + aid);        // keep the address to the annotation alone
+    }
+    return k;
+  }
+  // wrap the quoted words in <mark>, across the text nodes they span (a quote can cross a link or italics)
+  function markPassage(article, exact) {
+    clearMarks();
+    const nodes = [];
+    for (const p of article.querySelectorAll("p:not(.section-title)")) {
+      const w = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) nodes.push(w.currentNode);
+      nodes.push(null);                   // a paragraph break, as "\n" in the records' text
+    }
+    let text = "", at = [];
+    for (const n of nodes) { at.push(text.length); text += n ? n.data : "\n"; }
+    const i = text.indexOf(exact);
+    if (i < 0) return;
+    const j = i + exact.length;
+    let first = null;
+    nodes.forEach((n, idx) => {
+      if (!n) return;
+      const s = at[idx], e = s + n.data.length;
+      if (e <= i || s >= j) return;
+      let node = n;
+      if (i > s) node = node.splitText(i - s);
+      if (j < e) node.splitText(j - Math.max(i, s));
+      const m = document.createElement("mark");
+      m.className = "passage";
+      node.parentNode.replaceChild(m, node);
+      m.append(node);
+      first = first || m;
+    });
+    if (first) first.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+  function clearMarks() {
+    for (const m of narrative.querySelectorAll("mark.passage")) {
+      const p = m.parentNode;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+      p.normalize();
+    }
+  }
   renderNarrative();
-  showPage(0);
+  page = -1;                                   // nothing shown yet: the address may already name a page
+  if (fromHash() < 0) showPage(0);
   layoutScrubber();
   update();
+  window.addEventListener("hashchange", fromHash);
 })();

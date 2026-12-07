@@ -11,7 +11,7 @@
     <span class="brand">✳ The web</span>
     <span class="webname" id="webname"></span>
   </header>
-  <p class="here" id="here" aria-live="polite"></p>
+  <div class="here" id="here" aria-live="polite"></div>
 
   <div class="tools">
     <label class="overlay"><input type="checkbox" id="overlay" checked> Issue overlay</label>
@@ -35,6 +35,12 @@
     <span><i class="sw sw-web"></i>Web</span>
     <span><i class="sw sw-issue"></i>Issue</span>
     <span><i class="dot"></i>In the issue</span>
+  </div>
+  <div class="kinds" role="group" aria-label="Show on the map">
+    <button type="button" data-kind="work" aria-pressed="true"><b>○</b> Works</button>
+    <button type="button" data-kind="standard" aria-pressed="true"><b>⬡</b> Standards</button>
+    <button type="button" data-kind="idea" aria-pressed="true"><b>◇</b> Ideas</button>
+    <button type="button" data-kind="practice" aria-pressed="true"><b>△</b> Practices</button>
   </div>
   <nav class="nav" aria-label="Your path">
     <button type="button" id="nav-start">⏮ Start</button>

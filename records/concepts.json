@@ -1,0 +1,292 @@
+[
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/g-funk",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "standard",
+    "label": "G-funk",
+    "altLabels": [],
+    "origin": "established term",
+    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/g-funk-wikipedia",
+    "state": "adopted",
+    "mapLabel": "G-funk"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/p-funk",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "standard",
+    "label": "P-funk",
+    "altLabels": [
+      "Parliament-Funkadelic"
+    ],
+    "origin": "established term",
+    "source": null,
+    "state": "adopted",
+    "mapLabel": "P-funk"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/gangsta-rap",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "standard",
+    "label": "gangsta rap",
+    "altLabels": [],
+    "origin": "established term",
+    "source": null,
+    "state": "adopted",
+    "mapLabel": "gangsta rap"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/cyberfunk",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "standard",
+    "label": "cyberfunk",
+    "altLabels": [],
+    "origin": "coined by dfunkt; named in Cyberfunk #1 at 2:20",
+    "source": null,
+    "state": "adopted",
+    "mapLabel": "cyberfunk"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/recuperation",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "idea",
+    "label": "recuperation",
+    "altLabels": [
+      "incorporation"
+    ],
+    "origin": "established term (Situationist)",
+    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/recuperation-wikipedia",
+    "state": "adopted",
+    "mapLabel": "recuperation"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/lossy-compression",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "idea",
+    "label": "lossy compression",
+    "altLabels": [],
+    "origin": "established term",
+    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mp3-meaning-of-a-format",
+    "state": "adopted",
+    "mapLabel": "lossy compression"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/model-collapse",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "idea",
+    "label": "model collapse",
+    "altLabels": [],
+    "origin": "term from Shumailov et al. 2024",
+    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/model-collapse-nature",
+    "state": "adopted",
+    "mapLabel": "model collapse"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/replication",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "idea",
+    "label": "replication",
+    "altLabels": [],
+    "origin": "the commons paper's term; to be named in the issue text (the user)",
+    "source": null,
+    "state": "adopted",
+    "mapLabel": "replication"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/detournement",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "practice",
+    "label": "détournement",
+    "altLabels": [],
+    "origin": "established term (Debord and Wolman, 1956)",
+    "source": null,
+    "state": "adopted",
+    "mapLabel": "détournement"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/sampling",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "practice",
+    "label": "sampling",
+    "altLabels": [],
+    "origin": "established term",
+    "source": null,
+    "state": "adopted",
+    "mapLabel": "sampling"
+  },
+  {
+    "$type": "art.dfunkt.lin.concept",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/interpolation",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "kind": "practice",
+    "label": "interpolation",
+    "altLabels": [],
+    "origin": "established term (replaying a sampled part)",
+    "source": null,
+    "state": "adopted",
+    "mapLabel": "interpolation"
+  }
+]

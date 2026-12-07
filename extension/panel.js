@@ -2,7 +2,7 @@
 // Runs as the desktop sidebar, the Android popup, or (dev) a plain page: panel.html?url=...&path=a,b&at=1
 (function () {
   "use strict";
-  const { R, ISSUE, works, match, tail } = window.AsterismLib;
+  const { R, ISSUE, works, concepts, isConcept, nodeId, match, tail } = window.AsterismLib;
   // The issue's own address, or the one the reader actually opened it at (a dev server, before DNS is live).
   let issueSeenAt = null;
   const urlOf = (id) => (id === ISSUE && issueSeenAt) || window.AsterismLib.urlOf(id);
@@ -14,18 +14,41 @@
   const map = $("map"), tagsEl = $("tags"), pop = $("popover"), stage = $("stage"), hereEl = $("here");
 
   // ---------- the graph ----------
+  // The map draws meaning only (7 Dec): links that carry a judgement, and the links that tie works to standards,
+  // ideas and practices. Facts (partOf, describes, samples…) are information on a work's card, never lines.
   const STRUCT = new Set(["mentions", "annotates"]);
-  const edges = R.links.filter((l) => !STRUCT.has(l.relation))
-    .map((l) => ({ l, a: tail(l.subject), b: tail(l.object), layer: l.layer }));
+  const edges = R.links.filter((l) => !STRUCT.has(l.relation) && l.kind !== "fact")
+    .map((l) => ({ l, a: nodeId(l.subject), b: nodeId(l.object), layer: l.layer }));
+  const facts = new Map();                       // work -> [{ text, other }]
+  for (const l of R.links) if (l.kind === "fact" && l.card) {
+    for (const [w, o] of [[tail(l.subject), tail(l.object)], [tail(l.object), tail(l.subject)]]) {
+      if (!works.has(w)) continue;
+      if (!facts.has(w)) facts.set(w, []);
+      if (!facts.get(w).some((f) => f.text === l.card)) facts.get(w).push({ text: l.card, other: o });
+    }
+  }
+  // "Discussed in": the annotations whose text references a work (the bridge from the index to the argument)
+  const discussed = new Map();
+  for (const a of R.issue.annotations) for (const para of a.paragraphs) for (const r of para) if (r.work) {
+    if (!discussed.has(r.work)) discussed.set(r.work, []);
+    if (!discussed.get(r.work).includes(a)) discussed.get(r.work).push(a);
+  }
   const mentioned = new Set(R.links.filter((l) => l.relation === "mentions").map((l) => tail(l.object)));
   const boundary = new Set(mentioned);
   for (const e of edges) if (e.layer === "issue") { boundary.add(e.a); boundary.add(e.b); }
+  // and the concepts the issue's works are tied to, so the issue page shows its standards, ideas and practices
+  for (const e of edges) {
+    if (mentioned.has(e.a) && isConcept(e.b)) boundary.add(e.b);
+    if (mentioned.has(e.b) && isConcept(e.a)) boundary.add(e.a);
+  }
   const notes = new Map(R.issue.items.filter((i) => i.annotation).map((i) => [i.link, i.annotation]));
-  const label = (id) => (id === ISSUE ? R.issue.title + " · issue" : (works.get(id) || {}).mapLabel || id);
-  const title = (id) => (id === ISSUE ? R.issue.title : (works.get(id) || {}).title || id);
+  const nodeOf = (id) => works.get(id) || concepts.get(id) || {};
+  const label = (id) => (id === ISSUE ? R.issue.title + " · issue" : nodeOf(id).mapLabel || id);
+  const title = (id) => (id === ISSUE ? R.issue.title : nodeOf(id).title || nodeOf(id).label || id);
+  const KIND_NAME = { standard: "standard", idea: "idea", practice: "practice" };
 
-  // A stable layout: computed once, deterministically, over every work that can be shown (the issue page's view).
-  const ids = [...new Set([...boundary, ...edges.flatMap((e) => [e.a, e.b])])].filter((id) => works.has(id)).sort();
+  // A stable layout: computed once, deterministically, over every node that can be shown (the issue page's view).
+  const ids = [...new Set([...boundary, ...edges.flatMap((e) => [e.a, e.b])])].filter((id) => works.has(id) || concepts.has(id)).sort();
   const globalPos = window.AsterismLib.layout(ids, edges);
   {
     // turn the layout so its long axis runs vertically: the sidebar and the popup are taller than wide
@@ -72,36 +95,97 @@
   let fitW = null;              // view.w after the last fit: labels grow as the reader zooms in from it
   let justPanned = false;       // a pan that ends over a node is not a click on it
 
+  // The web fills in with the zine (7 Dec): each annotation reveals the works it references and the concepts it
+  // names; the view follows the annotation on screen. After every annotation has been seen, all of it is open.
+  let reading = { seen: [], complete: false };   // annotation ids, from storage.session (the background records them)
+  let annNow = null;                              // the annotation the issue tab shows (from its #id)
+  const TRACK = tail(R.issue.medium);
+  const annUnits = new Map(R.issue.annotations.map((a) => {
+    const s = new Set((a.concepts || []).map((c) => "c:" + c));
+    for (const para of a.paragraphs) for (const r of para) if (r.work) s.add(r.work);
+    return [a.id, s];
+  }));
+  function revealed() {
+    if (reading.complete) return null;            // null: everything
+    const s = new Set([TRACK]);
+    for (const aid of [...reading.seen, annNow]) for (const u of annUnits.get(aid) || []) s.add(u);
+    return s;
+  }
+  // The reader chooses which units the map shows. Here and the selection always stay.
+  const kinds = { work: true, standard: true, idea: true, practice: true };
+  const kindOf = (id) => (concepts.get(id) || {}).kind || "work";
+  function passes(id, rev) {
+    if (id === current || id === selected) return true;
+    return kinds[kindOf(id)] && (!rev || rev.has(id));
+  }
+
   function shownEdges() { return edges.filter((e) => e.layer === "web" || overlay); }
+  // Selecting a node isolates it (7 Dec): only it and its neighbours stay, on a ring around it.
+  // A click on empty map returns to the whole view.
+  const isolating = () => !!selected && selected !== current && selected !== ISSUE;
+  function neighboursOf(id, rev) {
+    const v = new Set([id]);
+    for (const e of shownEdges()) {
+      if (e.a === id && passes(e.b, rev)) v.add(e.b);
+      if (e.b === id && passes(e.a, rev)) v.add(e.a);
+    }
+    return v;
+  }
   function visibleNodes() {
     if (!current) return new Set();
-    if (current === ISSUE) return new Set([...boundary].filter((id) => pos.has(id)));
+    const rev = revealed();
+    if (isolating()) return neighboursOf(selected, rev);
+    if (current === ISSUE) return new Set([...boundary].filter((id) => pos.has(id) && passes(id, rev)));
     const v = new Set([current]);
     for (const e of shownEdges()) {
-      if (e.a === current) v.add(e.b);
-      if (e.b === current) v.add(e.a);
+      if (e.a === current && passes(e.b, rev)) v.add(e.b);
+      if (e.b === current && passes(e.a, rev)) v.add(e.a);
     }
     return v;
   }
 
   // ---------- view: fit, zoom, pan ----------
   function stageSize() { const r = stage.getBoundingClientRect(); return { W: r.width || 360, H: r.height || 400 }; }
-  function fit() {
-    const v = [...visibleNodes()];
-    if (current === ISSUE && pos.has(ISSUE)) v.push(ISSUE);      // the issue page itself is "here"
-    if (!v.length) { view = { x: -250, y: -250, w: 500 }; fitW = 500; return; }
+  // the view that frames a set of nodes, with room for labels (either side) and the edge markers
+  function viewFor(v, minSpan) {
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for (const id of v) { const p = pos.get(id); minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
+    for (const id of v) { const p = pos.get(id); if (!p) continue; minX = Math.min(minX, p.x); minY = Math.min(minY, p.y); maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y); }
+    if (minX === Infinity) return { x: -250, y: -250, w: 500 };
     const { W, H } = stageSize();
-    // padding in screen pixels: room for labels (placed on either side) and the edge markers
     const L = current === ISSUE ? 36 : 56, Rt = current === ISSUE ? 110 : 56, T = 34, B = 26;
-    const bw = Math.max(maxX - minX, 80), bh = Math.max(maxY - minY, 80);
+    const bw = Math.max(maxX - minX, minSpan || 80), bh = Math.max(maxY - minY, minSpan || 80);
     const w = Math.max(bw / (1 - (L + Rt) / W), (bh / (1 - (T + B) / H)) * (W / H));
     const u = w / W, h = (w * H) / W;
-    const x = minX - L * u - (w - (bw + (L + Rt) * u)) / 2;
-    const y = minY - T * u - (h - (bh + (T + B) * u)) / 2;
-    view = { x, y, w };
-    fitW = w;
+    return { x: (minX + maxX) / 2 - bw / 2 - L * u - (w - (bw + (L + Rt) * u)) / 2,
+             y: (minY + maxY) / 2 - bh / 2 - T * u - (h - (bh + (T + B) * u)) / 2, w };
+  }
+  function fit() {
+    const v = [...visibleNodes()];
+    if (current === ISSUE && pos.has(ISSUE) && !isolating()) v.push(ISSUE);   // the issue page itself is "here"
+    view = viewFor(v);
+    fitW = view.w;
+  }
+  // On the issue page the view follows the narrative: it frames the annotation on screen, easing there.
+  let anim = null;
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  function focusNow(animate) {
+    if (current !== ISSUE || !annNow || isolating()) return false;   // a selection holds the view until released
+    const vis = visibleNodes();
+    const f = [...(annUnits.get(annNow) || [])].filter((id) => vis.has(id));
+    if (!f.length) return false;
+    const target = viewFor(f, 260);
+    fitW = target.w;
+    cancelAnimationFrame(anim);
+    if (!animate || !view || reducedMotion.matches) { view = target; render(); return true; }
+    const from = { ...view }, t0 = performance.now(), D = 600;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / D), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      view = { x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, w: from.w + (target.w - from.w) * e };
+      render();
+      if (k < 1) anim = requestAnimationFrame(step);
+    };
+    anim = requestAnimationFrame(step);
+    return true;
   }
   function zoom(f, cx, cy) {
     const { W, H } = stageSize();
@@ -147,6 +231,8 @@
     const selEdges = !sel ? [] : shownEdges().filter((e) => (e.a === sel || e.b === sel) && vis.has(e.a) && vis.has(e.b));
     const near = new Set(selEdges.map((e) => (e.a === sel ? e.b : e.a)));
     const focusing = selEdges.length > 0;
+    const nowSet = current === ISSUE && annNow ? annUnits.get(annNow) || null : null;
+    map.classList.toggle("narrative", !!nowSet);
     const tagOf = new Map();
     const reveal = (e) => { cancelHide(); if (!pinned && tagOf.has(e)) showPopover(e, tagOf.get(e)); };
     const gE = el("g", {}, map);
@@ -155,8 +241,11 @@
       const p = pos.get(e.a), q = pos.get(e.b);
       const d = Math.hypot(q.x - p.x, q.y - p.y) || 1, ux = (q.x - p.x) / d, uy = (q.y - p.y) / d;
       const hot = selEdges.includes(e);
+      // on the issue page, lines are graded by the narrative: within the annotation on screen, to it, or neither
+      const ends = nowSet ? (nowSet.has(e.a) ? 1 : 0) + (nowSet.has(e.b) ? 1 : 0) : 0;
+      const narr = nowSet ? (ends === 2 ? " now" : ends === 1 ? " near-now" : "") : "";
       const line = el("line", { x1: p.x + ux * R0, y1: p.y + uy * R0, x2: q.x - ux * (R0 + 2 * u), y2: q.y - uy * (R0 + 2 * u),
-        class: `edge ${e.layer}${e.l.localTerm ? " local" : ""}${focusing ? (hot ? " hot" : " dim") : ""}`, "vector-effect": "non-scaling-stroke" }, gE);
+        class: `edge ${e.layer}${e.l.localTerm ? " local" : ""}${narr}${focusing ? (hot ? " hot" : " dim") : ""}`, "vector-effect": "non-scaling-stroke" }, gE);
       if (e.l.hierarchical || e.l.localTerm) line.setAttribute("marker-end", `url(#${e.layer === "web" ? "arw" : "ari"})`);
     }
     for (const e of selEdges) {        // wide invisible lines: the hover target for each highlighted link
@@ -164,7 +253,7 @@
       const hit = el("line", { x1: p.x, y1: p.y, x2: q.x, y2: q.y, class: "hit", "vector-effect": "non-scaling-stroke" }, gE);
       hit.addEventListener("mouseenter", () => reveal(e));
       hit.addEventListener("mouseleave", () => { if (!pinned) hideSoon(); });
-      hit.addEventListener("click", (ev) => { ev.stopPropagation(); if (justPanned) return; pinned = e; showPopover(e, tagOf.get(e)); });
+      hit.addEventListener("click", (ev) => { ev.stopPropagation(); if (justPanned) return; openPassage(e); });
     }
 
     // the reader's path (black), and an edge marker where it leaves the frame
@@ -177,7 +266,8 @@
       }
     }
     const prev = pn.length > 1 ? pn[pn.length - 2] : null;
-    if (prev && current && !vis.has(prev) && !(prev === ISSUE && isOnScreen(ISSUE))) edgeMarker(prev);
+    if (prev && current && pos.has(current) && pos.has(prev) && vis.has(current) && !vis.has(prev)
+        && !(prev === ISSUE && isOnScreen(ISSUE))) edgeMarker(prev);
 
     // nodes
     const gN = el("g", {}, map);
@@ -202,17 +292,19 @@
       return g;
     };
     for (const id of vis) {
-      const p = pos.get(id), w = works.get(id);
-      const g = nodeGroup(id, `node${w && w.status === "unavailable" ? " unavailable" : ""}`);
-      el("circle", { cx: p.x, cy: p.y, r: 6 * u, class: "body", "vector-effect": "non-scaling-stroke" }, g);
-      if (showDots && boundary.has(id)) el("circle", { cx: p.x + 7 * u, cy: p.y - 7 * u, r: 3 * u, class: "member-dot" }, g);
+      const p = pos.get(id), w = works.get(id), c = concepts.get(id);
+      const cls = c ? ` concept ${c.kind}${c.state === "proposed" ? " proposed" : ""}` : (w && w.status === "unavailable" ? " unavailable" : "");
+      const now = current === ISSUE && annNow && (annUnits.get(annNow) || new Set()).has(id);
+      const g = nodeGroup(id, "node" + cls + (now ? " now" : ""));
+      shape(c ? c.kind : "work", p, u, g);
+      if (showDots && !c && boundary.has(id)) el("circle", { cx: p.x + 7 * u, cy: p.y - 7 * u, r: 3 * u, class: "member-dot" }, g);
       if (id === current) el("circle", { cx: p.x, cy: p.y, r: 15 * u, class: "ring", "vector-effect": "non-scaling-stroke" }, g);
-      const t = el("text", { class: "label" + (id === current ? " is-current" : ""), "font-size": fpx * u }, g);
+      const t = el("text", { class: "label" + (id === current ? " is-current" : "") + (c ? " concept-label " + c.kind : ""), "font-size": fpx * u }, g);
       t.textContent = label(id) + (id === current ? " · here" : "");
       labels.push({ id, t, p });
     }
     // the issue node: never drawn with its mentions; shown as "here" on the issue page, and as the start of the path
-    if (current === ISSUE || (path.nodes[0] === ISSUE && isOnScreen(ISSUE))) {
+    if ((current === ISSUE && !isolating()) || (current !== ISSUE && path.nodes[0] === ISSUE && isOnScreen(ISSUE))) {
       const p = pos.get(ISSUE);
       const g = nodeGroup(ISSUE, "node issue-node");
       el("rect", { x: p.x - 8 * u, y: p.y - 8 * u, width: 16 * u, height: 16 * u, class: "body" }, g);
@@ -251,7 +343,8 @@
         b.addEventListener("mouseleave", () => { if (!pinned) hideSoon(); });
         b.addEventListener("focus", () => reveal(e));
         b.addEventListener("blur", (ev) => { if (!pinned && !pop.contains(ev.relatedTarget)) hideSoon(); });
-        b.addEventListener("click", (ev) => { ev.stopPropagation(); pinned = pinned === e ? null : e; pinned ? showPopover(e, b) : hidePopover(); });
+        b.title = whereArgued(e);
+        b.addEventListener("click", (ev) => { ev.stopPropagation(); openPassage(e); });
         tagsEl.append(b);
         tagOf.set(e, b);
         const li = document.createElement("li");
@@ -261,29 +354,49 @@
     renderHere();
     renderNav();
   }
+  // One shape per unit (7 Dec), so the kinds read apart without colour: colour already marks the layer.
+  // work ○ circle · standard ⬢ hexagon · idea ◆ diamond · practice ▲ triangle · issue ■ square
+  function shape(kind, p, u, g) {
+    const poly = (n, r, rot) => Array.from({ length: n }, (_, i) => {
+      const a = rot + (2 * Math.PI * i) / n;
+      return (p.x + Math.cos(a) * r).toFixed(2) + "," + (p.y + Math.sin(a) * r).toFixed(2);
+    }).join(" ");
+    const at = { class: "body", "vector-effect": "non-scaling-stroke" };
+    if (kind === "standard") return el("polygon", { ...at, points: poly(6, 10 * u, 0) }, g);
+    if (kind === "idea") return el("polygon", { ...at, points: poly(4, 9 * u, -Math.PI / 2) }, g);
+    if (kind === "practice") return el("polygon", { ...at, points: poly(3, 9.5 * u, -Math.PI / 2) }, g);
+    return el("circle", { ...at, cx: p.x, cy: p.y, r: 6 * u }, g);
+  }
+
   // Each label takes the first spot around its node that overlaps no node and no label already placed.
   // "Here" and the selected node always get one; a label with no free spot is left out (its node keeps a
   // tooltip) and comes back as the reader zooms in and the nodes move apart.
   function placeLabels(labels, u, fpx) {
     const { W, H } = stageSize();
-    const boxes = labels.map(({ p }) => { const s = toScreen(p); return { x0: s.x - 9, y0: s.y - 9, x1: s.x + 9, y1: s.y + 9 }; });
+    const boxes = labels.map(({ id, p }) => {          // concept shapes are larger than a work's circle
+      const s = toScreen(p), r = concepts.has(id) ? 12 : 9;
+      return { x0: s.x - r, y0: s.y - r, x1: s.x + r, y1: s.y + r };
+    });
     const near = new Set();
     if (selected) for (const e of shownEdges()) { if (e.a === selected) near.add(e.b); if (e.b === selected) near.add(e.a); }
-    const rank = (id) => (id === current ? 0 : id === selected ? 1 : near.has(id) ? 2 : 3);
+    // here, the selection and its neighbours first; then concepts (the map's hubs), then the remaining works
+    const rank = (id) => (id === current ? 0 : id === selected ? 1 : near.has(id) ? 2 : concepts.has(id) ? 2.5 : 3);
     labels.sort((a, b) => rank(a.id) - rank(b.id));
     const free = (r) => r.x0 >= 2 && r.y0 >= 2 && r.x1 <= W - 2 && r.y1 <= H - 2 &&
       !boxes.some((b) => r.x0 < b.x1 && r.x1 > b.x0 && r.y0 < b.y1 && r.y1 > b.y0);
     for (const L of labels) {
       const s = toScreen(L.p), w = L.t.getComputedTextLength() / u, h = fpx;
+      const o = concepts.has(L.id) ? 14 : 11;            // clear of the node's own shape
       // top-left corners of the candidate boxes: right, left, above, below, then the diagonals
-      const spots = [[11, -h / 2], [-11 - w, -h / 2], [-w / 2, -h - 10], [-w / 2, 10],
-        [9, -h - 6], [9, 6], [-9 - w, -h - 6], [-9 - w, 6]];
+      const spots = [[o, -h / 2], [-o - w, -h / 2], [-w / 2, -h - o + 1], [-w / 2, o - 1],
+        [o - 2, -h - o + 5], [o - 2, o - 5], [-o + 2 - w, -h - o + 5], [-o + 2 - w, o - 5]];
       let best = null;
       for (const [dx, dy] of spots) {
         const r = { x0: s.x + dx - 2, y0: s.y + dy - 1, x1: s.x + dx + w + 2, y1: s.y + dy + h + 1 };
         if (free(r)) { best = r; break; }
       }
-      if (!best && rank(L.id) <= 1) {
+      const c = concepts.get(L.id);
+      if (!best && (rank(L.id) <= 1 || (c && c.kind === "standard"))) {   // standards always keep their name
         const dx = s.x + 11 + w <= W ? 11 : -11 - w;
         best = { x0: s.x + dx - 2, y0: s.y - h / 2 - 1, x1: s.x + dx + w + 2, y1: s.y + h / 2 + 1 };
       }
@@ -316,90 +429,49 @@
     const pp = pos.get(prevId), cp = pos.get(current);
     el("line", { x1: cp.x, y1: cp.y, x2: pp.x, y2: pp.y, class: "path", "vector-effect": "non-scaling-stroke", opacity: 0.5 }, map.querySelector("g"));
   }
+  // Who speaks (7 Dec): the artist on their own work (intent), the editor on others' work (interpretation),
+  // or a sourced attribution. Interpretation and intent are labelled apart.
+  const VOICE = { intent: "the artist's statement", interpretation: "the editor's reading", sourced: "sourced" };
   function statusText(e) {
     const l = e.l;
-    let s = e.layer === "web" ? `${R.web.title} · selected · ${l.author}` : `issue link · not in a web · ${l.author} (editor)`;
+    let s = e.layer === "web" ? `${R.web.title} · selected · ${l.author}` : `issue link · not in a web · ${l.author}`;
+    if (l.voice) s += " · " + VOICE[l.voice];
     if (l.status && l.status !== "approved") s += " · candidate";
     return s;
   }
+  // what a tag does and says: the passage that argues the link (its reason, 7 Dec), a source, or the artist's label
+  const annById = new Map(R.issue.annotations.map((a) => [a.id, a]));
+  function whereArgued(e) {
+    const an = e.l.anchor && annById.get(e.l.anchor.annotation);
+    if (an) return `Argued in ${R.issue.title} at ${an.time}, "${an.heading.toLowerCase()}". Opens the passage.`;
+    if (e.l.voice === "sourced") return "Sourced: " + (e.l.check || "source not given") + ". Opens the source.";
+    if (e.l.voice === "intent" && e.l.relation === "madeUnder") return "The artist's own label.";
+    return "No passage in the issue argues this link yet.";
+  }
   function describe(e) {
-    return `${title(e.a)} ${e.l.relation} ${title(e.b)}. ${statusText(e)}.` + (e.l.reason ? " " + e.l.reason : " No reason written yet.");
+    return `${title(e.a)} ${e.l.relation} ${title(e.b)}. ${statusText(e)}. ${whereArgued(e)}`;
+  }
+  // A tag click goes to the reason itself: the zine's passage, marked on the issue page; a sourced link opens its source.
+  function openPassage(e) {
+    if (e.l.anchor) return openAnnotation(e.l.anchor.annotation, e.l.source);
+    if (e.l.voice === "sourced") open(works.has(e.a) ? e.a : e.b);
   }
 
-  // ---------- popover ----------
+  // ---------- tags: shown one at a time, no card (7 Dec: the card covered nodes and added nothing) ----------
   function showPopover(e, anchor) {
     if (!anchor) return;
     tagsEl.querySelectorAll(".tag.shown").forEach((t) => t.classList.remove("shown"));
     anchor.classList.add("shown");
-    const l = e.l;
-    pop.className = "popover " + e.layer;
-    pop.innerHTML = "";
-    const chips = document.createElement("div");
-    chips.className = "chips";
-    const c = document.createElement("span");
-    c.className = "chip" + (e.layer === "issue" ? " issue" : "");
-    c.textContent = l.relation;
-    chips.append(c);
-    if (l.localTerm) { const lc = document.createElement("span"); lc.className = "chip local"; lc.textContent = "local term"; chips.append(lc); }
-    const ends = document.createElement("div");
-    ends.className = "ends";
-    ends.append(endButton(e.a), document.createTextNode(" → "), endButton(e.b));
-    const st = document.createElement("div");
-    st.className = "status";
-    st.textContent = statusText(e);
-    const rs = document.createElement("div");
-    rs.className = "reason" + (l.reason ? "" : " missing");
-    rs.textContent = l.reason || "No reason written yet.";
-    pop.append(chips, ends, st, rs);
-    const note = notes.get(l.uri);
-    if (note) {
-      const n = document.createElement("div");
-      n.className = "note";
-      const b = document.createElement("b");
-      b.textContent = `Annotation · ${R.issue.editor}, editor of ${R.issue.title}`;
-      n.append(b, document.createTextNode(note));
-      pop.append(n);
-    }
-    const terms = document.createElement("details");
-    const sum = document.createElement("summary");
-    sum.textContent = "Terms";
-    const tt = l.terms || {};
-    terms.append(sum, document.createTextNode(
-      `Allowed with attribution: ${(tt.allows || []).join(", ")}. AI training: ${tt.aiTraining || "unspecified"}.`));
-    pop.append(terms);
-    if (pinned) {
-      const x = document.createElement("button");
-      x.className = "close"; x.type = "button"; x.setAttribute("aria-label", "Close"); x.textContent = "×";
-      x.addEventListener("click", () => { pinned = null; hidePopover(); });
-      pop.append(x);
-    }
-    pop.hidden = false;
-    const { W, H } = stageSize();
-    const ax = parseFloat(anchor.style.left), ay = parseFloat(anchor.style.top);
-    const pw = pop.offsetWidth, ph = pop.offsetHeight;
-    pop.style.left = Math.min(Math.max(ax - pw / 2, 6), W - pw - 6) + "px";
-    pop.style.top = (ay + 16 + ph < H ? ay + 16 : Math.max(ay - 16 - ph, 6)) + "px";
-  }
-  function endButton(id) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = title(id);
-    b.addEventListener("click", () => open(id));
-    return b;
   }
   function hidePopover() {
     cancelHide();
     pop.hidden = true;
     tagsEl.querySelectorAll(".tag.shown").forEach((t) => t.classList.remove("shown"));
   }
-  // the card stays while the pointer (or focus) travels from the tag onto it, so its links can be used
+  // a tag stays a moment after the pointer leaves its link, so it can be reached and clicked
   let hideTimer = null;
   function cancelHide() { clearTimeout(hideTimer); hideTimer = null; }
-  function hideSoon() { cancelHide(); hideTimer = setTimeout(hidePopover, 300); }
-  pop.addEventListener("mouseenter", cancelHide);
-  pop.addEventListener("mouseleave", () => { if (!pinned) hideSoon(); });
-  pop.addEventListener("focusin", cancelHide);
-  pop.addEventListener("focusout", (ev) => { if (!pinned && !pop.contains(ev.relatedTarget)) hideSoon(); });
+  function hideSoon() { cancelHide(); hideTimer = setTimeout(hidePopover, 400); }
 
   // ---------- header line and navigation ----------
   function renderHere() {
@@ -407,20 +479,79 @@
     if (current === ISSUE && (!selected || selected === ISSUE)) {
       hereEl.append("On the issue page: the works ");
       const s = document.createElement("strong"); s.textContent = R.issue.title; hereEl.append(s);
-      hereEl.append(" mentions, with the web's links between them and the issue's own links on top.");
+      hereEl.append(" mentions and the standards, ideas and practices they're tied to, with the web's links and the issue's own on top.");
+      const n = R.issue.annotations.length, k = new Set([...reading.seen, annNow].filter(Boolean)).size;
+      const p = document.createElement("div"); p.className = "progress";
+      p.textContent = reading.complete ? "All " + n + " annotations read: the whole web is open to explore."
+        : "The web fills in as the issue is read: " + k + " of " + n + " annotations so far.";
+      hereEl.append(p);
       return;
     }
     const id = selected || current;
     if (!id) { hereEl.textContent = "Not in the records."; return; }
-    const s = document.createElement("strong"); s.textContent = title(id); hereEl.append(s);
-    const w = works.get(id);
-    if (w && w.credits) hereEl.append(" · " + w.credits);
-    if (w && w.status === "unavailable") hereEl.append(" · unavailable");
-    if (overlay && boundary.has(id)) { const m = document.createElement("span"); m.className = "member"; m.textContent = " · ● in " + R.issue.title; hereEl.append(m); }
-    if (id !== current && urlOf(id)) {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = "Open"; b.addEventListener("click", () => open(id));
-      hereEl.append(b);
+    const line = document.createElement("div");
+    const s = document.createElement("strong"); s.textContent = title(id); line.append(s);
+    const w = works.get(id), c = concepts.get(id);
+    if (c) {
+      const k = document.createElement("span"); k.className = "kind " + c.kind; k.textContent = " · " + KIND_NAME[c.kind]; line.append(k);
+      line.append(" · " + (c.state === "adopted" ? "in the " + R.web.title.toLowerCase() + "'s vocabulary" : "proposed"));
     }
+    if (w && w.credits) line.append(" · " + w.credits);
+    if (w && w.status === "unavailable") line.append(" · unavailable");
+    if (overlay && !c && boundary.has(id)) { const m = document.createElement("span"); m.className = "member"; m.textContent = " · ● in " + R.issue.title; line.append(m); }
+    if (id !== current && urlOf(id)) {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = c ? "Open source" : "Open"; b.addEventListener("click", () => open(id));
+      line.append(b);
+    }
+    hereEl.append(line);
+    const list = (cls, items) => {
+      if (!items.length) return;
+      const ul = document.createElement("ul"); ul.className = "card-list " + cls;
+      for (const it of items) { const li = document.createElement("li"); li.append(...it); ul.append(li); }
+      hereEl.append(ul);
+    };
+    if (c) {
+      // the concept's history: signed acts, oldest first (the graduation track)
+      const acts = (R.changes || []).filter((x) => x.subject === c.uri);
+      const hist = [];
+      if (c.origin) hist.push(["Origin: " + c.origin]);
+      for (const a of acts) {
+        const who = a.placeholder ? a.by + " (a placeholder, not a real person)" : a.by;
+        hist.push([(a.act === "propose" ? "Proposed by " + who + (a.fromNote ? ", from " + a.fromNote : "")
+          : a.act === "adopt" ? "Adopted by " + who : a.act + " by " + who) + ". ",
+          Object.assign(document.createElement("span"), { className: a.reason ? "" : "missing", textContent: a.reason || "No reason written yet." })]);
+      }
+      list("history", hist);
+    }
+    if (w) {
+      // facts are not lines on the map, so each one leads to the work at its other end
+      list("facts", (facts.get(id) || []).map((f) => {
+        if (!urlOf(f.other)) return [f.text];
+        const b = document.createElement("button"); b.type = "button"; b.className = "link"; b.textContent = f.text;
+        b.title = "Open " + title(f.other);
+        b.addEventListener("click", () => open(f.other));
+        return [b];
+      }));
+      // "discussed in": from the index to the argument
+      list("discussed", (discussed.get(id) || []).map((a) => {
+        const b = document.createElement("button"); b.type = "button"; b.className = "link";
+        b.textContent = R.issue.title + " · " + a.time + " " + a.heading.toLowerCase();
+        b.addEventListener("click", () => openAnnotation(a.id));
+        return ["Discussed in ", b];
+      }));
+    }
+  }
+  // Opening an annotation: the issue page shows that page (it reads the #id). On the issue page itself the
+  // same tab turns the page; from anywhere else the issue opens in this tab, as any other node does.
+  // lid (optional): a link whose passage the page then marks (#a115&l=K10)
+  async function openAnnotation(aid, lid) {
+    const frag = "#" + aid + (lid ? "&l=" + encodeURIComponent(lid) : "");
+    const base = (urlOf(ISSUE) || R.issue.url).split("#")[0];
+    if (!EXT) { navigate(base + frag); return; }
+    try {   // the issue's own tab if it is open (only its fragment changes, so the page turns without reloading)
+      const t = (await browser.tabs.query({ currentWindow: true })).find((x) => match(x.url) === ISSUE);
+      await browser.tabs.update(t ? t.id : tabId, { url: (t ? t.url.split("#")[0] : base) + frag, active: true });
+    } catch (e) { console.error("Asterism: could not open the annotation", e); }
   }
   function renderNav() {
     const n = path.nodes.length, at = path.at;
@@ -432,21 +563,50 @@
   }
   async function go(i) {
     if (i < 0 || i >= path.nodes.length) return;
-    path.at = i;
-    if (EXT) await browser.storage.session.set({ path });
-    navigate(urlOf(path.nodes[i]));
+    const url = urlOf(path.nodes[i]);
+    if (!url) return;
+    // a fresh object: the path may have arrived through a storage event, whose payload need not be writable
+    path = { nodes: [...path.nodes], at: i };
+    renderNav();
+    try { if (EXT) await browser.storage.session.set({ path }); }
+    catch (e) { console.error("Asterism: could not save the path", e); }
+    navigate(url, true);
   }
   function open(id) { const u = urlOf(id); if (u) navigate(u); }
-  async function navigate(url) {
+  // Moving along the path (reuse) switches to the page's tab if it is already open: references open in
+  // new tabs, so Back to the issue should return to the issue's own tab, not open a second one.
+  async function navigate(url, reuse) {
     if (!url) return;
-    // from the issue page, a work opens in a new tab and the issue stays (as its references do)
-    if (EXT) { await (current === ISSUE ? browser.tabs.create({ url }) : browser.tabs.update(tabId, { url })); return; }
-    params.set("url", url); history.replaceState(null, "", "?" + params); load();   // dev
+    if (!EXT) { params.set("url", url); history.replaceState(null, "", "?" + params); load(); return; }   // dev
+    try {
+      if (reuse) {
+        const want = match(url);
+        const open = (await browser.tabs.query({ currentWindow: true })).find((t) => want && match(t.url) === want);
+        if (open) { await browser.tabs.update(open.id, { active: true }); return; }
+      }
+      // from the issue page, a work opens in a new tab and the issue stays (as its references do)
+      await (current === ISSUE ? browser.tabs.create({ url }) : browser.tabs.update(tabId, { url }));
+    } catch (e) { console.error("Asterism: could not open " + url, e); }
   }
-  function select(id) { selected = id; pinned = null; hidePopover(); render(); }
+  function select(id) {
+    const was = isolating();
+    selected = id; pinned = null; hidePopover();
+    if (!was && !isolating()) { render(); return; }
+    relayout();
+    if (!isolating() && focusNow(false)) return;             // back to the narrative's view on the issue page
+    fit(); render();
+  }
 
   // ---------- input ----------
   $("overlay").addEventListener("change", (ev) => { overlay = ev.target.checked; pinned = null; hidePopover(); relayout(); fit(); render(); });
+  // the unit filters: the shapes double as the legend
+  for (const b of document.querySelectorAll(".kinds button")) b.addEventListener("click", () => {
+    const k = b.dataset.kind;
+    kinds[k] = !kinds[k];
+    b.setAttribute("aria-pressed", String(kinds[k]));
+    pinned = null; hidePopover(); relayout();
+    if (current === ISSUE ? !focusNow(true) : true) { fit(); render(); }
+  });
   $("zoom-in").addEventListener("click", () => zoom(1.4));
   $("zoom-out").addEventListener("click", () => zoom(1 / 1.4));
   $("fit").addEventListener("click", () => { fit(); render(); });
@@ -455,7 +615,11 @@
   $("nav-fwd").addEventListener("click", () => go(path.at + 1));
   $("nav-end").addEventListener("click", () => go(path.nodes.length - 1));
   document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { pinned = null; hidePopover(); } });
-  map.addEventListener("click", () => { pinned = null; hidePopover(); });
+  // a click on empty map (not the end of a pan) returns from a selection to the whole view
+  map.addEventListener("click", () => {
+    hidePopover();
+    if (!justPanned && isolating()) select(current);
+  });
   map.addEventListener("wheel", (ev) => {
     ev.preventDefault();
     const r = stage.getBoundingClientRect(), p = toWorld(ev.clientX - r.left, ev.clientY - r.top);
@@ -506,7 +670,7 @@
     const { W, H } = stageSize(), key = Math.round(W) + "x" + Math.round(H);
     if (key === lastStage) return;
     lastStage = key;
-    if (current) { relayout(); fit(); render(); }
+    if (current) { relayout(); fit(); if (!focusNow(false)) render(); }
   }).observe(stage);
 
   // ---------- data ----------
@@ -532,6 +696,11 @@
   }
   function relayout() {
     if (!current) { pos = globalPos; return; }
+    if (isolating()) {                                       // the selection at the centre, its neighbours around it
+      pos = localLayout(selected, [...visibleNodes()]);
+      if (current === ISSUE && !pos.has(ISSUE)) pos.set(ISSUE, { x: -520, y: -520 });   // off frame
+      return;
+    }
     if (current === ISSUE) { pos = issueLayout(); return; }
     const neighbours = [...visibleNodes()];
     pos = localLayout(current, neighbours);
@@ -543,31 +712,36 @@
       pos.set(id, { x: Math.cos(a) * 520, y: Math.sin(a) * 520 });
     }
   }
-  function setCurrent(id) {
-    const changed = id !== current;
+  function setCurrent(id, ann) {
+    const changed = id !== current, annChanged = ann !== annNow;
     current = id;
+    annNow = id === ISSUE ? ann : null;
     relayout();
     if (changed) { selected = id; pinned = null; hidePopover(); fit(); }
+    if (current === ISSUE && (changed || annChanged) && focusNow(!changed)) return;
     render();
   }
+  const annOf = (url) => { try { const h = new URL(url).hash.slice(1).split("&")[0]; return annUnits.has(h) ? h : null; } catch (e) { return null; } };
   async function load() {
     if (EXT) {
       const [tab] = await browser.tabs.query({ active: true, currentWindow: true });
       tabId = tab ? tab.id : null;
-      const v = await browser.storage.session.get("path");
+      const v = await browser.storage.session.get(["path", "reading"]);
       path = v.path || { nodes: [], at: -1 };
+      reading = v.reading || { seen: [], complete: false };
       const id = tab ? match(tab.url) : null;
-      if (id === ISSUE) issueSeenAt = tab.url;     // in memory only: tab URLs are never stored (NFR-P0-02)
-      setCurrent(id);
+      if (id === ISSUE) issueSeenAt = tab.url.split("#")[0];   // in memory only: tab URLs are never stored (NFR-P0-02)
+      setCurrent(id, id === ISSUE ? annOf(tab.url) : null);
     } else {
       const url = params.get("url") || R.issue.url;
       const id = match(url);
+      reading = { seen: (params.get("seen") || "").split(",").filter(Boolean), complete: params.get("complete") === "1" };   // dev
       const given = (params.get("path") || "").split(",").filter(Boolean);
       path = given.length ? { nodes: given, at: given.length - 1 } : { nodes: id ? [id] : [], at: id ? 0 : -1 };
       if (id && path.nodes[path.at] !== id) { path.nodes = path.nodes.slice(0, path.at + 1).concat(id); path.at++; }
       params.set("path", path.nodes.join(","));
       history.replaceState(null, "", "?" + params);
-      setCurrent(id);
+      setCurrent(id, id === ISSUE ? annOf(url) : null);
       if (params.get("sel")) select(params.get("sel"));   // dev only: preselect a node, for screenshots
       const tag = params.get("tag");                      // dev only: open a tag's popover, for screenshots
       if (tag) { const b = [...tagsEl.querySelectorAll(".tag")].find((x) => x.textContent === tag); if (b) b.click(); }
@@ -576,7 +750,16 @@
   if (EXT) {
     browser.tabs.onActivated.addListener(load);
     browser.tabs.onUpdated.addListener((id, info) => { if (info.url && id === tabId) load(); });
-    browser.storage.onChanged.addListener((ch, area) => { if (area === "session" && ch.path) { path = ch.path.newValue; render(); } });
+    browser.storage.onChanged.addListener((ch, area) => {
+      if (area !== "session") return;
+      if (ch.path) path = ch.path.newValue;
+      if (ch.reading) {                                  // a new annotation seen: it may reveal more of the web
+        reading = ch.reading.newValue || { seen: [], complete: false };
+        if (current) relayout();
+        if (focusNow(true)) return;
+      }
+      render();
+    });
   }
   load();
 })();

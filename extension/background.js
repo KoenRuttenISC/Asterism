@@ -22,8 +22,27 @@
     await browser.storage.session.set({ [KEY]: p });
   }
 
+  // The web fills in as the zine is read (7 Dec): the issue page names its current annotation in its own
+  // address (#a0045). Kept: annotation ids only, in storage.session; never the URL. All seen = complete.
+  const { R, ISSUE } = window.AsterismLib;
+  const ANN = new Set(R.issue.annotations.map((a) => a.id));
+  async function seen(url) {
+    if (match(url) !== ISSUE) return;
+    let aid = null;
+    try { aid = new URL(url).hash.slice(1).split("&")[0]; } catch (e) { return; }
+    if (!ANN.has(aid)) return;
+    const v = await browser.storage.session.get("reading");
+    const r = v.reading || { seen: [], complete: false };
+    if (r.seen.includes(aid)) return;
+    r.seen.push(aid);
+    r.complete = r.complete || r.seen.length === ANN.size;
+    await browser.storage.session.set({ reading: r });
+  }
+
   browser.tabs.onUpdated.addListener((tabId, info, tab) => {
-    if (info.url && tab.active) visit(info.url);
+    if (!info.url) return;
+    seen(info.url);
+    if (tab.active) visit(info.url);
   });
   browser.tabs.onActivated.addListener(async ({ tabId }) => {
     const tab = await browser.tabs.get(tabId);

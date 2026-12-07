@@ -146,6 +146,11 @@
             "t": " demonstrate that recuperation did not require sanitizing the content—only severing it from institutional culpability. By abstracting violence into a self-contained lifestyle fantasy rather than an indictment of state power, G-Funk allowed mainstream suburban audiences to consume vicarious danger as safe escapism without confronting societal complicity."
           }
         ]
+      ],
+      "concepts": [
+        "g-funk",
+        "gangsta-rap",
+        "recuperation"
       ]
     },
     {
@@ -178,6 +183,10 @@
             "t": " argue that the turn toward warm grooves and hedonistic themes provided a sonic sanctuary, offering a traumatized population a refuge from state surveillance and street-level grief."
           }
         ]
+      ],
+      "concepts": [
+        "g-funk",
+        "recuperation"
       ]
     },
     {
@@ -210,6 +219,10 @@
             "t": " demonstrate how these legal pressures forced producers away from dense, multi-layered sample mosaics toward interpolation: hiring live session musicians to replay foundational grooves, bypassing master-use royalties while only paying publishing fees."
           }
         ]
+      ],
+      "concepts": [
+        "g-funk",
+        "interpolation"
       ]
     },
     {
@@ -255,6 +268,10 @@
             "t": "—to craft piercing high-pitched leads and heavy, sustained sub-bass designed to project from custom trunk speaker enclosures along Crenshaw Boulevard."
           }
         ]
+      ],
+      "concepts": [
+        "g-funk",
+        "p-funk"
       ]
     },
     {
@@ -278,7 +295,8 @@
             "t": "). What survives is the typical; what gets excised is the irreducible detail—the room’s acoustics, the physical grain, the lived context."
           }
         ]
-      ]
+      ],
+      "concepts": []
     },
     {
       "id": "a130",
@@ -316,6 +334,10 @@
             "t": ": pass speech through enough cycles of recording and playback in a space, and the intelligible voice dissolves into the resonant frequencies of the room itself. Repeated transmission converges on the medium rather than the source."
           }
         ]
+      ],
+      "concepts": [
+        "lossy-compression",
+        "model-collapse"
       ]
     },
     {
@@ -347,6 +369,9 @@
             "t": " diagnoses this exact bargain, where degraded copies gain circulation speed and reach precisely by shedding fidelity, context, and historical weight."
           }
         ]
+      ],
+      "concepts": [
+        "recuperation"
       ]
     },
     {
@@ -398,6 +423,10 @@
             "t": " that even critical aesthetic work is liable to be absorbed as a consumable commodity."
           }
         ]
+      ],
+      "concepts": [
+        "cyberfunk",
+        "detournement"
       ]
     }
   ],
@@ -552,6 +581,66 @@
     },
     {
       "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l055",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l058",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l065",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l066",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l067",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l068",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l069",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l070",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l071",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l072",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l073",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l074",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l076",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l077",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l081",
+      "annotation": null
+    },
+    {
+      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l082",
       "annotation": null
     }
   ]

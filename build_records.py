@@ -5,10 +5,12 @@ Reads
   research/asterism_poc_texts/parents.md     section titles and which annotations they hold
   source/catalog.json                        works the annotations reference, keyed by URL
   source/extra_works.json                    works no annotation references directly
-  source/work_links.json                     work-to-work links (candidates until the user approves them)
+  source/work_links.json                     work-to-work links (candidates until the user approves them);
+                                             kind 'fact' = information on a work's card, 'meaning' = drawn, reason owed
+  source/concepts.json                       standards, ideas and practices, and the links that tie works to them
   source/map_labels.json                     short labels for the map
 Writes
-  records/works.json, links.json, issue.json, web.json
+  records/works.json, concepts.json, links.json, changes.json, issue.json, web.json
   site/records.js and extension/records.js   the same records as a script, so pages open from disk
 Prints every problem: ERROR lines fail the build; TODO lines are content still owed.
 
@@ -24,6 +26,9 @@ OUT = ROOT / "records"
 
 DID = "did:web:dfunkt.art"          # placeholder DID on the user's own domain (decided 2 Dec)
 HANDLE = "dfunkt"
+# The second signer the graduation demo needs (decided 7 Dec): a labelled placeholder, never a real person.
+CURATOR_DID = "did:web:dfunkt.art:demo-curator"
+CURATOR = "demo curator"
 NSID = "art.dfunkt.lin"             # draft Lexicon namespace, placeholder
 CREATED = "2026-12-06T00:00:00Z"
 TERMS = {
@@ -52,9 +57,14 @@ RELATION_FAMILY = {
     # local terms (outside the taxonomy; flagged in the records and on the map)
     "cites": "commentary", "madeWith": "material", "droppedFrom": "circumstance",
     "interpolates": "material", "parallels": "judgment",
+    # links that tie works and concepts together (7 Dec: standard, practice, idea, work)
+    "madeUnder": "concept", "revises": "concept", "engages": "concept", "uses": "concept",
+    "discusses": "concept", "broader": "concept",
 }
 LOCAL_TERMS = {"cites", "madeWith", "droppedFrom", "interpolates", "parallels"}
-HIERARCHICAL = {"partOf", "versionOf", "descendsFrom"}
+HIERARCHICAL = {"partOf", "versionOf", "descendsFrom", "madeUnder", "revises", "engages", "uses", "discusses", "broader"}
+CONCEPT_KINDS = {"standard", "idea", "practice"}
+VOICES = {"intent", "interpretation", "sourced"}
 STRUCTURAL = {"mentions", "annotates"}   # the issue's own links; need no reason
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)")
@@ -138,6 +148,7 @@ def main():
     cat = json.loads((SRC / "catalog.json").read_text())
     extra = json.loads((SRC / "extra_works.json").read_text())["works"]
     wl = json.loads((SRC / "work_links.json").read_text())["links"]
+    cj = json.loads((SRC / "concepts.json").read_text())
     labels = json.loads((SRC / "map_labels.json").read_text())["labels"]
 
     works = {}
@@ -191,21 +202,77 @@ def main():
         if "section" not in a:
             problems.append(f"annotation {a['time']} is in no section")
 
+    # ---- concepts: standards, ideas, practices ----
+    concepts = {}
+    for c in cj["concepts"]:
+        if c["kind"] not in CONCEPT_KINDS:
+            problems.append(f"concept {c['id']}: unknown kind {c['kind']!r}")
+        if c["id"] in works:
+            problems.append(f"concept {c['id']} has the same id as a work")
+        rec = {**base("concept", c["id"]), "kind": c["kind"], "label": c["label"], "altLabels": c.get("altLabels", []),
+               "origin": c.get("origin"), "source": uri("work", c["source"]) if c.get("source") else None,
+               "state": c.get("web", "adopted"), "mapLabel": c["label"]}
+        if c.get("source") and c["source"] not in works:
+            problems.append(f"concept {c['id']}: unknown source {c['source']!r}")
+        if len(c["label"]) > 18:       # a concept's name is the concept: a little more room than a work's label
+            problems.append(f"concept label over 18 characters: {c['label']!r}")
+        concepts[c["id"]] = rec
+
+    def ref(rkey):
+        if rkey in works:
+            return uri("work", rkey)
+        if rkey in concepts:
+            return uri("concept", rkey)
+        return None
+
+    # ---- the graduation history: signed acts, append-only; a concept's state follows from them ----
+    changes = []
+    for c in cj["concepts"]:
+        g = c.get("graduation")
+        if not g:
+            continue
+        cu = concepts[c["id"]]["uri"]
+        changes.append({**base("stateChange", f"{c['id']}-propose"), "subject": cu, "act": "propose",
+                        "by": HANDLE, "from": uri("collection", ISSUE_ID), "fromNote": g.get("proposedFrom"),
+                        "reason": g.get("proposalReason")})
+        if g.get("adoptedBy"):
+            changes.append({**base("stateChange", f"{c['id']}-adopt"), "did": CURATOR_DID, "subject": cu,
+                            "act": "adopt", "by": CURATOR, "placeholder": True, "reason": g.get("adoptionReason")})
+            concepts[c["id"]]["state"] = "adopted"
+            if not g.get("adoptionReason"):
+                problems.append(f"TODO adoption reason (the demo curator's, the user's copy): {c['id']}")
+
     # ---- links ----
     links = []
     issue_uri = uri("collection", ISSUE_ID)
 
+    # A link's reason is the passage of the zine that argues it (7 Dec): a W3C Web Annotation TextQuoteSelector
+    # into one annotation (its id plus the exact words). The quote must still be in the text.
+    ann_text = {a["id"]: "\n".join("".join(r["t"] for r in p) for p in a["paragraphs"]) for a in anns}
+
+    def anchor_of(x):
+        an = x.get("anchor")
+        if not an:
+            return None
+        if an.get("annotation") not in ann_text:
+            problems.append(f"{x['id']}: anchor names an unknown annotation {an.get('annotation')!r}")
+            return None
+        if an.get("exact") not in ann_text[an["annotation"]]:
+            problems.append(f"{x['id']}: anchored passage no longer in {an['annotation']}: {an.get('exact')!r}")
+            return None
+        return {"type": "TextQuoteSelector", "annotation": an["annotation"], "exact": an["exact"]}
+
     def add_link(subject_uri, object_id, relation, reason, layer, extra_fields=None):
         n = len(links) + 1
-        rec = {**base("link", f"l{n:03d}"), "subject": subject_uri, "object": uri("work", object_id),
+        rec = {**base("link", f"l{n:03d}"), "subject": subject_uri, "object": ref(object_id),
                "relation": relation, "family": RELATION_FAMILY.get(relation),
                "hierarchical": relation in HIERARCHICAL, "reason": reason, "author": HANDLE, "layer": layer}
         if relation in LOCAL_TERMS:
             rec["localTerm"] = True
         if relation not in RELATION_FAMILY:
             problems.append(f"unknown relation {relation!r}")
-        if object_id not in works:
-            problems.append(f"link to unknown work {object_id!r}")
+        if rec["object"] is None:
+            problems.append(f"link to unknown work or concept {object_id!r}")
         if extra_fields:
             rec.update(extra_fields)
         links.append(rec)
@@ -228,23 +295,61 @@ def main():
             continue
         if x["layer"] not in ("web", "issue"):
             problems.append(f"{x['id']}: layer must be web or issue")
-        add_link(uri("work", x["subject"]), x["object"], x["relation"], x.get("reason"), x["layer"],
-                 {"source": x["id"], "status": x["status"]})
+        kind = x.get("kind", "meaning")
+        if kind not in ("fact", "meaning"):
+            problems.append(f"{x['id']}: kind must be fact or meaning")
+        extra_fields = {"source": x["id"], "status": x["status"], "kind": kind}
+        if kind == "fact":
+            extra_fields["card"] = x.get("card")
+        else:
+            extra_fields["voice"] = x.get("voice", "interpretation")
+            extra_fields["anchor"] = anchor_of(x)
+        add_link(uri("work", x["subject"]), x["object"], x["relation"], x.get("reason"), x["layer"], extra_fields)
         if x["status"] != "approved":
             problems.append(f"TODO approve or drop {x['id']}: {x['subject']} {x['relation']} {x['object']} ({x.get('check', '')})")
-        if not x.get("reason"):
-            problems.append(f"TODO reason {x['id']}: {x['subject']} {x['relation']} {x['object']}")
+        # the reason is the zine's own passage (7 Dec); facts need a source, not a reason
+        if kind == "meaning" and not x.get("anchor") and not x.get("reason"):
+            problems.append(f"TODO passage {x['id']}: {x['subject']} {x['relation']} {x['object']} (no passage in the issue argues it)")
+
+    # links that tie works and concepts: sourced attributions are web links; readings and the artist's own
+    # statements come from the issue. A reason is owed only by interpretations (7 Dec).
+    for x in cj["links"]:
+        su = ref(x["subject"])
+        if su is None:
+            problems.append(f"{x['id']}: unknown subject {x['subject']!r}")
+            continue
+        voice = x.get("voice", "interpretation")
+        if voice not in VOICES:
+            problems.append(f"{x['id']}: unknown voice {voice!r}")
+        add_link(su, x["object"], x["relation"], x.get("reason"), "web" if voice == "sourced" else "issue",
+                 {"source": x["id"], "status": x["status"], "kind": "meaning", "voice": voice, "check": x.get("check"),
+                  "anchor": anchor_of(x)})
+        if x["status"] != "approved":
+            problems.append(f"TODO approve or drop {x['id']}: {x['subject']} {x['relation']} {x['object']}")
+        own_label = voice == "intent" and x["relation"] == "madeUnder"
+        if voice != "sourced" and not own_label and not x.get("anchor") and not x.get("reason"):
+            problems.append(f"TODO passage {x['id']}: {x['subject']} {x['relation']} {x['object']} (no passage in the issue argues it)")
+
+    # ---- which concepts each annotation names: the editor's own words (label or altLabel, whole words,
+    # case ignored), never inferred. The web panel reveals them as the zine reaches that annotation (7 Dec).
+    for a in anns:
+        text = " ".join(r["t"] for para in a["paragraphs"] for r in para)
+        a["concepts"] = [cid for cid, c in concepts.items()
+                         if any(re.search(r"(?<![\w-])" + re.escape(lab) + r"(?![\w-])", text, re.I)
+                                for lab in [c["label"], *c["altLabels"]])]
 
     # ---- the issue and the demo web ----
     issue = {**base("collection", ISSUE_ID), "title": "Cyberfunk #1", "editor": HANDLE, "kind": "issue",
              "url": ISSUE_URL, "medium": uri("work", TRACK_ID), "timing": "timed",
              "sections": sections,
-             "annotations": [{k: a[k] for k in ("id", "section", "time", "start", "end", "heading", "hear", "paragraphs")}
+             "annotations": [{k: a[k] for k in ("id", "section", "time", "start", "end", "heading", "hear", "paragraphs", "concepts")}
                              for a in anns],
              "items": [{"link": l["uri"], "annotation": None} for l in links if l["layer"] == "issue"]}
-    web = {**base("web", "demo"), "title": "Demo web", "status": "demo web · one steward",
-           "note": "A demonstration web for the proof of concept, with one steward. Not the pilot.",
-           "stewards": [HANDLE], "selected": [l["uri"] for l in links if l["layer"] == "web"]}
+    web = {**base("web", "demo"), "title": "Demo web", "status": "demo web · not the pilot",
+           "note": "A demonstration web for the proof of concept. Its curator is a labelled placeholder, not a real person. Not the pilot.",
+           "stewards": [HANDLE], "curators": [{"did": CURATOR_DID, "name": CURATOR, "placeholder": True}],
+           "selected": [l["uri"] for l in links if l["layer"] == "web"],
+           "vocabulary": [c["uri"] for c in concepts.values() if c["state"] == "adopted"]}
 
     # ---- checks ----
     for w in works.values():
@@ -272,10 +377,13 @@ def main():
     OUT.mkdir(exist_ok=True)
     dump = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
     (OUT / "works.json").write_text(dump(list(works.values())))
+    (OUT / "concepts.json").write_text(dump(list(concepts.values())))
     (OUT / "links.json").write_text(dump(links))
+    (OUT / "changes.json").write_text(dump(changes))
     (OUT / "issue.json").write_text(dump(issue))
     (OUT / "web.json").write_text(dump(web))
-    bundle = {"works": list(works.values()), "links": links, "issue": issue, "web": web, "editor": HANDLE}
+    bundle = {"works": list(works.values()), "concepts": list(concepts.values()), "links": links,
+              "changes": changes, "issue": issue, "web": web, "editor": HANDLE}
     js = ("// generated by build_records.py from records/*.json; do not edit\nwindow.LIN_RECORDS = "
           + json.dumps(bundle, ensure_ascii=False) + ";\n")
     (ROOT / "site" / "records.js").write_text(js)
@@ -284,8 +392,9 @@ def main():
         (ext / "records.js").write_text(js)
 
     n_web = sum(1 for l in links if l["layer"] == "web")
-    print(f"{len(works)} works, {len(links)} links ({n_web} web, {len(links) - n_web} issue), "
-          f"{len(anns)} annotations in {len(sections)} sections")
+    n_fact = sum(1 for l in links if l.get("kind") == "fact")
+    print(f"{len(works)} works, {len(concepts)} concepts, {len(links)} links ({n_web} web, {len(links) - n_web} issue; "
+          f"{n_fact} facts shown on cards), {len(changes)} graduation acts, {len(anns)} annotations in {len(sections)} sections")
     todo = [p for p in problems if p.startswith("TODO")]
     errors = [p for p in problems if not p.startswith("TODO")]
     for p in errors:

@@ -18,6 +18,19 @@ a { color: var(--issue); }
 .here strong { color: var(--ink); }
 .here .member { color: var(--issue); }
 .here button { border: 1px solid #cfcfc8; background: #fff; border-radius: 4px; font-size: 11px; padding: 1px 6px; margin-left: 4px; }
+.here .kind { font-family: var(--mono); font-size: 11px; }
+.here .card-list { list-style: none; margin: 4px 0 0; padding: 0; max-height: 7.5em; overflow-y: auto; }
+.here .card-list li { padding-left: 12px; text-indent: -12px; line-height: 1.45; }
+.here .card-list.facts li::before { content: "· "; }
+.here .card-list.history li::before { content: "↳ "; }
+.here .card-list .missing { color: #6b6b66; font-style: italic; }
+.here button.link { border: 0; background: none; padding: 0; margin: 0; color: var(--issue); text-decoration: underline; font-size: 12px; text-align: left; }
+.here .progress { margin-top: 4px; font-family: var(--mono); font-size: 10.5px; color: var(--issue); text-transform: uppercase; }
+.kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 6px 14px 0; }
+.kinds button { border: 1px solid #cfcfc8; background: #fff; border-radius: 4px; font-size: 11px; padding: 4px 2px; min-height: 30px; white-space: nowrap; }
+.kinds button b { font-weight: 400; }
+.kinds button[aria-pressed="false"] { background: transparent; color: #8a8a84; text-decoration: line-through; }
+#map .node.now .body { stroke: var(--issue); stroke-width: 2.6; }
 
 .tools { display: flex; justify-content: space-between; align-items: center; margin: 8px 14px 0; }
 .overlay { display: flex; align-items: center; gap: 6px; color: var(--issue); font-size: 12px; min-height: 32px; }
@@ -35,6 +48,11 @@ a { color: var(--issue); }
 #map .node.selected circle.body { stroke-width: 2.2; }
 #map .node rect.body { fill: var(--issue); }
 #map .label.issue-label { fill: var(--issue); }
+#map .node.concept .body { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; }
+#map .node.concept.proposed .body { stroke-dasharray: 3 2; }
+#map .node.concept.selected .body { stroke-width: 2.6; }
+#map .label.concept-label { font-style: italic; }
+#map .label.concept-label.standard { font-weight: 600; font-style: normal; text-transform: uppercase; letter-spacing: .03em; }
 #map .node:focus { outline: none; }
 #map .node:focus-visible circle.body, #map .node:focus-visible rect.body { stroke: var(--issue); stroke-width: 3; }
 #map .edge.web { stroke: var(--web); stroke-width: 1.5; }
@@ -54,6 +72,11 @@ a { color: var(--issue); }
 .tag { opacity: 0; pointer-events: none; }                 /* revealed one at a time: hover, focus or pin */
 .tag.shown, .tag:focus { opacity: 1; pointer-events: auto; }
 #map .edge.dim { opacity: .18; }
+/* the issue page: lines graded by the narrative (the annotation on screen, links to it, the rest) */
+#map.narrative .edge { opacity: .2; }
+#map.narrative .edge.near-now { opacity: .55; }
+#map.narrative .edge.now, #map.narrative .edge.hot { opacity: 1; }
+#map.narrative .edge.dim { opacity: .12; }
 #map .edge.hot.web { stroke: rgba(224, 58, 58, .85); stroke-width: 2; }
 #map .edge.hot.issue { stroke-width: 2.2; }
 #map .hit { stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer; }

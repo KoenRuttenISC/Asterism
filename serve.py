@@ -63,6 +63,7 @@ class RangeHandler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-cache")   # dev: a plain reload always picks up edited files
         super().end_headers()
 
 
