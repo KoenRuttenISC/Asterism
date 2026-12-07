@@ -59,10 +59,11 @@ RELATION_FAMILY = {
     "interpolates": "material", "parallels": "judgment",
     # links that tie works and concepts together (7 Dec: standard, practice, idea, work)
     "madeUnder": "concept", "revises": "concept", "engages": "concept", "uses": "concept",
-    "discusses": "concept", "broader": "concept",
+    "discusses": "concept", "broader": "concept", "resultsFrom": "concept",
 }
-LOCAL_TERMS = {"cites", "madeWith", "droppedFrom", "interpolates", "parallels"}
-HIERARCHICAL = {"partOf", "versionOf", "descendsFrom", "madeUnder", "revises", "engages", "uses", "discusses", "broader"}
+LOCAL_TERMS = {"cites", "madeWith", "droppedFrom", "interpolates", "parallels", "resultsFrom"}
+HIERARCHICAL = {"partOf", "versionOf", "descendsFrom", "madeUnder", "revises", "engages", "uses", "discusses", "broader",
+                "resultsFrom"}
 CONCEPT_KINDS = {"standard", "idea", "practice"}
 VOICES = {"intent", "interpretation", "sourced"}
 STRUCTURAL = {"mentions", "annotates"}   # the issue's own links; need no reason

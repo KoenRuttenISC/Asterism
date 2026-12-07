@@ -755,7 +755,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "A1",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "track on The Chronic"
   },
@@ -786,7 +786,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "A2",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "track on The Chronic"
   },
@@ -817,7 +817,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "A3",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "The Chronic: reviewed in Pitchfork"
   },
@@ -848,44 +848,13 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "A4",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "The Chronic: written about in Rolling Stone"
   },
   {
     "$type": "art.dfunkt.lin.link",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l032",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-06T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/creative-license",
-    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/grand-upright",
-    "relation": "describes",
-    "family": "commentary",
-    "hierarchical": false,
-    "reason": null,
-    "author": "dfunkt",
-    "layer": "web",
-    "source": "A5",
-    "status": "candidate",
-    "kind": "fact",
-    "card": "Grand Upright: discussed in Creative License"
-  },
-  {
-    "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l033",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -910,13 +879,13 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "A6",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "The Chronic: in Wikipedia's G-funk article"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l034",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l033",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -947,7 +916,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l035",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l034",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -979,7 +948,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l036",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l035",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1004,7 +973,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "B1",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1015,7 +984,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l037",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l036",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1040,13 +1009,13 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "B2",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "Let Me Ride: samples and interpolates 'Mothership Connection (Star Child)'"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l038",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l037",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1072,13 +1041,13 @@
     "layer": "issue",
     "localTerm": true,
     "source": "B2b",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": null
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l039",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l038",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1103,7 +1072,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "B3",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1114,7 +1083,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l040",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l039",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1142,11 +1111,11 @@
     "source": "B4",
     "status": "candidate",
     "kind": "fact",
-    "card": "The Chronic: made with a Minimoog Model D"
+    "card": "The Chronic: Minimoog Model D, a staple for the bass"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l041",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l040",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1172,13 +1141,13 @@
     "layer": "web",
     "localTerm": true,
     "source": "B5",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "Cyberfunk #1: made with Wetware"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l042",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l041",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1203,7 +1172,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "B6",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1214,38 +1183,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l043",
-    "did": "did:web:dfunkt.art",
-    "createdAt": "2026-12-06T00:00:00Z",
-    "terms": {
-      "version": "lin-default-draft-1",
-      "aiTraining": "reserved",
-      "allows": [
-        "read",
-        "link",
-        "quote",
-        "index",
-        "archive",
-        "research"
-      ],
-      "attribution": "required"
-    },
-    "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.work/quinn-nuthin-but-a-g-thang",
-    "object": "at://did:web:dfunkt.art/art.dfunkt.lin.work/the-chronic",
-    "relation": "describes",
-    "family": "commentary",
-    "hierarchical": false,
-    "reason": null,
-    "author": "dfunkt",
-    "layer": "web",
-    "source": "B7",
-    "status": "candidate",
-    "kind": "fact",
-    "card": "The Chronic: discussed in Quinn"
-  },
-  {
-    "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l044",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l042",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1270,13 +1208,13 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "B8",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "AmeriKKKa's Most Wanted: discussed in Race Rebels, ch. 8"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l045",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l043",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1301,13 +1239,13 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "B9",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "Doggystyle: discussed in hooks"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l046",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l044",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1332,7 +1270,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "C1",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1343,7 +1281,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l047",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l045",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1368,7 +1306,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "C2",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1379,7 +1317,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l048",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l046",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1405,7 +1343,7 @@
     "layer": "issue",
     "localTerm": true,
     "source": "C3",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1416,7 +1354,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l049",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l047",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1441,7 +1379,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "C4",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1452,7 +1390,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l050",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l048",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1477,7 +1415,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "C5",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1488,7 +1426,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l051",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l049",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1513,7 +1451,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "C6",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1524,7 +1462,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l052",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l050",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1549,7 +1487,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "C7",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1560,7 +1498,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l053",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l051",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1586,13 +1524,13 @@
     "layer": "issue",
     "localTerm": true,
     "source": "D1",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "Mr. Officer: recorded for The Chronic, dropped, unreleased (Pitchfork, Rolling Stone)"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l054",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l052",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1617,13 +1555,13 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "D2",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "source for D1"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l055",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l053",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1648,13 +1586,13 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "D3",
-    "status": "candidate",
+    "status": "approved",
     "kind": "fact",
     "card": "source for D1"
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l056",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l054",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1680,7 +1618,7 @@
     "layer": "issue",
     "localTerm": true,
     "source": "E1",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "anchor": {
@@ -1691,7 +1629,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l057",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l055",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1716,7 +1654,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K1",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: song article, genre G-funk)",
@@ -1724,7 +1662,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l058",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l056",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1749,7 +1687,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K2",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: song article)",
@@ -1757,7 +1695,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l059",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l057",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1782,7 +1720,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K3",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "verified 5 Dec (Wikipedia, G-funk)",
@@ -1790,7 +1728,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l060",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l058",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1815,7 +1753,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K4",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: album article)",
@@ -1823,7 +1761,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l061",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l059",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1848,7 +1786,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K5",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: album article)",
@@ -1856,7 +1794,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l062",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l060",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1881,7 +1819,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K6",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Wikipedia: album article)",
@@ -1889,7 +1827,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l061",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1914,7 +1852,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K7",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "intent",
     "check": "the artist's own label: no reason required",
@@ -1926,7 +1864,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l064",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l062",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1951,7 +1889,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K8",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "intent",
     "check": "the artist's own label: no reason required",
@@ -1959,7 +1897,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l065",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -1984,7 +1922,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K10",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "check": "the user's reading 1:15 ('re-engineered funk for Los Angeles')",
@@ -1996,7 +1934,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l066",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l064",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2021,7 +1959,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K11",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "check": "the user's reading 0:00 (from political urgency to escapism)",
@@ -2033,7 +1971,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l067",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l065",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2058,7 +1996,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K12",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "intent",
     "check": "the user, 7 Dec: an offshoot of G-funk, reconceptualized through replication and recuperation",
@@ -2070,7 +2008,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l068",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l066",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2095,7 +2033,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K13",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "intent",
     "check": "the user's annotation 2:20 and 7 Dec",
@@ -2107,7 +2045,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l069",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l067",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2132,7 +2070,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K14",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "intent",
     "check": "the user's annotation 2:20 (packet loss, codec jumps)",
@@ -2144,7 +2082,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l070",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l068",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2169,7 +2107,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K15",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "intent",
     "check": "the user, 7 Dec; the issue text is to name it",
@@ -2181,7 +2119,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l071",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l069",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2206,7 +2144,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K16",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "intent",
     "check": "the user's annotation 2:20 ('That move operates as détournement')",
@@ -2218,7 +2156,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l072",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l070",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2243,7 +2181,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K17",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "check": "the user's reading 1:00 (replaying instead of clearing samples after Grand Upright)",
@@ -2255,7 +2193,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l073",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l071",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2280,7 +2218,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K18",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "verified 5 Dec ('Let Me Ride' samples 'Mothership Connection')",
@@ -2288,7 +2226,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l074",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l072",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2313,7 +2251,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K20",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "check": "the user's reading 2:00 (Hebdige's incorporation read as recuperation); replaces C3, which pointed at the Wikipedia article",
@@ -2325,7 +2263,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l075",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l073",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2350,7 +2288,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K21",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
     "check": "the user's reading 0:00 (Rose does not use the word)",
@@ -2362,7 +2300,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l076",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l074",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2387,7 +2325,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K22",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (the book's subject)",
@@ -2395,7 +2333,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l077",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l075",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2420,7 +2358,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K23",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (Chiang's figure)",
@@ -2428,7 +2366,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l078",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l076",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2453,7 +2391,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K24",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (the paper names it)",
@@ -2461,7 +2399,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l079",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l077",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2486,7 +2424,7 @@
     "author": "dfunkt",
     "layer": "issue",
     "source": "K25",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "intent",
     "check": "the user's annotation 2:20; replaces C9's object (Sterne's book) with the idea, if the user prefers",
@@ -2498,7 +2436,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l080",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l078",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2516,22 +2454,27 @@
     },
     "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/model-collapse",
     "object": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/replication",
-    "relation": "broader",
+    "relation": "resultsFrom",
     "family": "concept",
     "hierarchical": true,
     "reason": null,
     "author": "dfunkt",
     "layer": "issue",
+    "localTerm": true,
     "source": "K28",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "interpretation",
-    "check": "the user's reading 1:30 (recursive training as replication's effect). Lossy compression is deliberately NOT under replication: it is the mechanism the issue uses to explain both replication (1:30) and recuperation (2:00)",
-    "anchor": null
+    "check": "the user, 7 Dec: replication feeding on its own output causes model collapse (Shumailov et al.; the commons paper). Causal, so resultsFrom, not broader. Lossy compression is deliberately NOT under replication: it is the mechanism the issue uses to explain both replication (1:30) and recuperation (2:00)",
+    "anchor": {
+      "type": "TextQuoteSelector",
+      "annotation": "a130",
+      "exact": "When models train recursively on synthetic outputs, minority registers and rare idioms erode first—a dynamic of model collapse"
+    }
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l081",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l079",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2556,7 +2499,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K26",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (a ruling on an uncleared sample)",
@@ -2564,7 +2507,7 @@
   },
   {
     "$type": "art.dfunkt.lin.link",
-    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l082",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l080",
     "did": "did:web:dfunkt.art",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
@@ -2589,7 +2532,7 @@
     "author": "dfunkt",
     "layer": "web",
     "source": "K27",
-    "status": "candidate",
+    "status": "approved",
     "kind": "meaning",
     "voice": "sourced",
     "check": "fact (subtitle: The Law and Culture of Digital Sampling)",
