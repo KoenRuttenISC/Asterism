@@ -215,6 +215,21 @@
   play.addEventListener("click", () => {
     if (media.paused) { following = true; media.play(); syncPage(); } else media.pause();
   });
+  // Playing from the start is a new reading: the address says so for a moment (#a000&replay), and the web panel
+  // draws the map anew as the zine is read again (the user, 8 Dec). The media decides, not the button: after the
+  // end, play rewinds to 0:00 by itself, and a seek back to the start while playing counts too. Paging back to
+  // the first annotation does not reset it.
+  let lastReplay = 0;
+  function newReading(fromPlayback) {
+    if (!order.length || Date.now() - lastReplay < 2000) return;
+    lastReplay = Date.now();
+    if (fromPlayback) syncPage();       // on opening, the page the address named stays (a passage link lands there)
+    const id = order[Math.max(page, 0)].id;
+    location.replace("#" + id + "&replay");
+    setTimeout(() => location.replace("#" + order[Math.max(page, 0)].id), 400);
+  }
+  media.addEventListener("playing", () => { if ((media.currentTime || 0) < 1) newReading(true); });
+  media.addEventListener("seeked", () => { if (!media.paused && (media.currentTime || 0) < 1) newReading(true); });
   media.addEventListener("play", () => { play.textContent = "❚❚"; play.setAttribute("aria-label", "Pause"); });
   media.addEventListener("pause", () => { play.textContent = "▶"; play.setAttribute("aria-label", "Play"); save(); });
   media.addEventListener("ended", () => { media.pause(); save(0); });       // stops at the end, never loops
@@ -251,6 +266,7 @@
     const [aid, ...rest] = location.hash.slice(1).split("&");
     const k = order.findIndex((o) => o.id === aid);
     if (k < 0) return k;
+    if (rest.includes("replay")) return k;   // our own signal to the web panel, not a request to turn the page
     if (k !== page) { following = false; showPage(k); }
     const lid = new URLSearchParams(rest.join("&")).get("l");
     if (lid) {
@@ -304,4 +320,7 @@
   layoutScrubber();
   update();
   window.addEventListener("hashchange", fromHash);
+  // opening or reloading the issue is a new reading too (the user, 8 Dec): the map starts from the page shown.
+  // After a moment, so a passage the address marked (#a115&l=K10) is handled first.
+  setTimeout(() => newReading(false), 300);
 })();

@@ -28,9 +28,16 @@
   const ANN = new Set(R.issue.annotations.map((a) => a.id));
   async function seen(url) {
     if (match(url) !== ISSUE) return;
-    let aid = null;
-    try { aid = new URL(url).hash.slice(1).split("&")[0]; } catch (e) { return; }
+    let aid = null, replay = false;
+    try {
+      const [first, ...rest] = new URL(url).hash.slice(1).split("&");
+      aid = first; replay = rest.includes("replay");
+    } catch (e) { return; }
     if (!ANN.has(aid)) return;
+    if (replay) {   // the issue was played from the start: a new reading, so the map is drawn anew (8 Dec)
+      await browser.storage.session.set({ reading: { seen: [aid], complete: false } });
+      return;
+    }
     const v = await browser.storage.session.get("reading");
     const r = v.reading || { seen: [], complete: false };
     if (r.seen.includes(aid)) return;

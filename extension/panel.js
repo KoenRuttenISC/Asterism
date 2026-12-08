@@ -410,6 +410,7 @@
     }
   }
   function isOnScreen(id) {
+    if (!pos.has(id)) return false;     // not in this layout (the issue, seen from another page): never on screen
     const s = toScreen(pos.get(id)), { W, H } = stageSize();
     return s.x > 0 && s.y > 0 && s.x < W && s.y < H;
   }
