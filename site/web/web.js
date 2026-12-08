@@ -30,22 +30,27 @@
   const from = (note) => (note || "").replace(/^the issue/, R.issue.title);
   function actLine(a) {
     const who = a.placeholder ? a.by + " (a placeholder, not a real person)" : a.by;
-    const head = a.act === "propose" ? "Proposed by " + who + (a.fromNote ? ", from " + from(a.fromNote) : "")
-      : a.act === "adopt" ? "Adopted by " + who : a.act + " by " + who;
-    if (a.reason) return [head + ". ", el("span", null, a.reason)];
-    // a proposal gives the passage that argues it as its reason: its own (a concept), or its link's
+    // the record's fixed terms in their own colours (as in the panel), apart from the free text that follows
+    const key = a.act === "propose" ? "proposed" : a.act === "adopt" ? "adopted" : "act";
+    const label = a.act === "propose" ? "Proposed by" : a.act === "adopt" ? "Adopted by" : a.act + " by";
+    const head = [el("span", { class: "kw kw-" + key }, label),
+      " " + who + (a.act === "propose" && a.fromNote ? ", from " + from(a.fromNote) : "") + ". ",
+      el("span", { class: "kw kw-motivation" }, "Motivation"), " "];
+    if (a.reason) return [...head, el("span", null, a.reason)];
+    // a proposal's motivation is the passage that argues it: its own (a concept), or its link's
     if (a.passage) {
       const an = annById.get(a.passage.annotation);
-      if (an) return [head + ". The reason is the passage that names it: ",
-        el("a", { href: ISSUE + "#" + an.id + "&l=" + encodeURIComponent(a.passage.link) }, "at " + an.time), "."];
+      if (an) return [...head, el("a", { href: ISSUE + "#" + an.id + "&l=" + encodeURIComponent(a.passage.link),
+        title: "The passage at " + an.time }, "link")];
     }
-    const l = R.links.find((x) => x.uri === a.subject), pl = l && a.act === "propose" && passageLink(l);
-    return pl ? [head + ". The reason is the passage that argues it: ", pl, "."] : [head + ". ", el("span", { class: "placeholder" }, "No reason given.")];
+    const l = R.links.find((x) => x.uri === a.subject), pl = l && a.act === "propose" && passageLink(l, "link");
+    return pl ? [...head, pl] : [...head, el("span", { class: "placeholder" }, "none given")];
   }
-  function passageLink(l) {
+  function passageLink(l, text) {
     const an = l.anchor && annById.get(l.anchor.annotation);
     if (!an) return null;
-    return el("a", { href: ISSUE + "#" + an.id + "&l=" + encodeURIComponent(l.source) }, "argued at " + an.time);
+    return el("a", { href: ISSUE + "#" + an.id + "&l=" + encodeURIComponent(l.source), title: "The passage at " + an.time },
+      text || "argued at " + an.time);
   }
 
   $("title").textContent = R.web.title;
@@ -66,10 +71,11 @@
         c.altLabels && c.altLabels.length ? el("span", { class: "alt" }, "also: " + c.altLabels.join(", ")) : null,
         el("span", { class: "badge " + c.state }, c.state === "adopted" ? "in the vocabulary" : "proposed"));
       box.append(head);
-      const meta = el("p", { class: "meta" }, "Origin: " + (c.origin || "not given"));
+      const meta = el("p", { class: "meta" }, el("span", { class: "kw kw-origin" }, "Origin"), " " + (c.origin || "not given"));
       if (c.source) meta.append(" · source: ", nameOf(c.source));
       box.append(meta);
-      if (c.definition) box.append(el("p", { class: "meta" }, "Definition, signed by " + c.definition.by + ": ", el("span", null, c.definition.text)));
+      if (c.definition) box.append(el("p", { class: "meta" }, el("span", { class: "kw kw-definition" }, "Definition"),
+        " signed by " + c.definition.by + ": ", el("span", null, c.definition.text)));
       const acts = (R.changes || []).filter((a) => a.subject === c.uri);
       if (acts.length) box.append(el("ul", { class: "history" }, ...acts.map((a) => el("li", null, ...actLine(a)))));
       const ties = drawn.filter((l) => l.subject === c.uri || l.object === c.uri);

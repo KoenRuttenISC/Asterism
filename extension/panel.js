@@ -526,20 +526,26 @@
       // the concept's history: signed acts, oldest first (the graduation track)
       const acts = (R.changes || []).filter((x) => x.subject === c.uri);
       const hist = [];
-      if (c.origin) hist.push(["Origin: " + c.origin]);
-      if (c.definition) hist.push(["Definition, signed by " + c.definition.by + ": " + c.definition.text]);
+      // the fixed terms of the record (origin, definition, proposed by, adopted by) in their own colours,
+      // so they read apart from the free text that follows
+      const kw = (key, text) => Object.assign(document.createElement("span"), { className: "kw kw-" + key, textContent: text });
+      if (c.origin) hist.push([kw("origin", "Origin"), " " + c.origin]);
+      if (c.definition) hist.push([kw("definition", "Definition"), " signed by " + c.definition.by + ": " + c.definition.text]);
       for (const a of acts) {
         const who = a.placeholder ? a.by + " (a placeholder, not a real person)" : a.by;
-        const head = (a.act === "propose" ? "Proposed by " + who + (a.fromNote ? ", from " + a.fromNote : "")
-          : a.act === "adopt" ? "Adopted by " + who : a.act + " by " + who) + ". ";
-        if (!a.reason && a.passage) {   // the reason is the passage that names it (7 Dec)
+        const key = a.act === "propose" ? "proposed" : a.act === "adopt" ? "adopted" : "act";
+        const label = a.act === "propose" ? "Proposed by" : a.act === "adopt" ? "Adopted by" : a.act + " by";
+        const head = [kw(key, label), " " + who + (a.act === "propose" && a.fromNote ? ", from " + a.fromNote : "") + ". ",
+          kw("motivation", "Motivation"), " "];
+        if (!a.reason && a.passage) {   // the motivation is the passage that names it (7 Dec): a link to it
           const b = document.createElement("button");
-          b.type = "button"; b.className = "link"; b.textContent = "the passage that names it";
+          b.type = "button"; b.className = "link"; b.textContent = "link";
+          b.title = "Open the passage in the issue";
           b.addEventListener("click", () => openAnnotation(a.passage.annotation, a.passage.link));
-          hist.push([head + "The reason is ", b, "."]);
+          hist.push([...head, b]);
           continue;
         }
-        hist.push([head, Object.assign(document.createElement("span"), { className: a.reason ? "" : "missing", textContent: a.reason || "No reason written yet." })]);
+        hist.push([...head, Object.assign(document.createElement("span"), { className: a.reason ? "" : "missing", textContent: a.reason || "none given" })]);
       }
       list("history", hist);
     }

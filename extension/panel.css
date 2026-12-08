@@ -25,6 +25,14 @@ a { color: var(--issue); }
 .here .card-list.facts li::before { content: "· "; }
 .here .card-list.history li::before { content: "↳ "; }
 .here .card-list .missing { color: #6b6b66; font-style: italic; }
+/* the record's fixed terms, each in its own colour: proposed in the issue's blue, adopted in the web's red */
+.kw { font-weight: 600; }
+.kw-origin { color: #7a5a12; }
+.kw-definition { color: #6a3fa0; }
+.kw-proposed { color: var(--issue); }
+.kw-adopted { color: var(--web-ink); }
+.kw-act { color: var(--muted); }
+.kw-motivation { color: #1d6b63; }
 .here button.link { border: 0; background: none; padding: 0; margin: 0; color: var(--issue); text-decoration: underline; font-size: 12px; text-align: left; }
 .here .progress { margin-top: 4px; font-family: var(--mono); font-size: 10.5px; color: var(--issue); text-transform: uppercase; }
 .kinds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 6px 14px 0; }
