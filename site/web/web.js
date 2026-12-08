@@ -33,7 +33,12 @@
     const head = a.act === "propose" ? "Proposed by " + who + (a.fromNote ? ", from " + from(a.fromNote) : "")
       : a.act === "adopt" ? "Adopted by " + who : a.act + " by " + who;
     if (a.reason) return [head + ". ", el("span", null, a.reason)];
-    // a link proposed from an issue gives the passage that argues it as its reason
+    // a proposal gives the passage that argues it as its reason: its own (a concept), or its link's
+    if (a.passage) {
+      const an = annById.get(a.passage.annotation);
+      if (an) return [head + ". The reason is the passage that names it: ",
+        el("a", { href: ISSUE + "#" + an.id + "&l=" + encodeURIComponent(a.passage.link) }, "at " + an.time), "."];
+    }
     const l = R.links.find((x) => x.uri === a.subject), pl = l && a.act === "propose" && passageLink(l);
     return pl ? [head + ". The reason is the passage that argues it: ", pl, "."] : [head + ". ", el("span", { class: "placeholder" }, "No reason given.")];
   }
@@ -64,6 +69,7 @@
       const meta = el("p", { class: "meta" }, "Origin: " + (c.origin || "not given"));
       if (c.source) meta.append(" · source: ", nameOf(c.source));
       box.append(meta);
+      if (c.definition) box.append(el("p", { class: "meta" }, "Definition, signed by " + c.definition.by + ": ", el("span", null, c.definition.text)));
       const acts = (R.changes || []).filter((a) => a.subject === c.uri);
       if (acts.length) box.append(el("ul", { class: "history" }, ...acts.map((a) => el("li", null, ...actLine(a)))));
       const ties = drawn.filter((l) => l.subject === c.uri || l.object === c.uri);

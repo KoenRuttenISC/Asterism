@@ -103,7 +103,12 @@
     "origin": "coined by dfunkt; named in Cyberfunk #1 at 2:20",
     "source": null,
     "state": "adopted",
-    "mapLabel": "cyberfunk"
+    "mapLabel": "cyberfunk",
+    "definition": {
+      "text": "Cyberfunk denotes the technological and artificial nature of music expressed through processes of replication and recuperation.",
+      "by": "dfunkt",
+      "did": "did:web:dfunkt.art"
+    }
   },
   {
     "$type": "art.dfunkt.lin.concept",

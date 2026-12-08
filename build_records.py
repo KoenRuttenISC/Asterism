@@ -29,6 +29,21 @@ HANDLE = "dfunkt"
 # The second signer the graduation demo needs (decided 7 Dec): a labelled placeholder, never a real person.
 CURATOR_DID = "did:web:dfunkt.art:demo-curator"
 CURATOR = "demo curator"
+# The proposer (8 Dec): any member, the coiner too, once others use the term; independence lies in the uses,
+# not in the proposer. The demo member is a labelled placeholder, never a real person; with the steward and the
+# curator, the demo has three signers.
+MEMBER_DID = "did:web:dfunkt.art:demo-member"
+MEMBER = "demo member"
+SIGNERS = {HANDLE: DID, CURATOR: CURATOR_DID, MEMBER: MEMBER_DID}
+
+
+def proposal(g, author, what, problems):
+    """The signer of a proposal: a member of the web (8 Dec). The coiner or author may propose too, once others
+    use the term; the demo web sets no threshold, so uses are not checked here."""
+    by = g.get("proposedBy", MEMBER)
+    if by not in SIGNERS:
+        problems.append(f"{what}: unknown proposer {by!r}")
+    return {"did": SIGNERS.get(by, MEMBER_DID), "by": by, "placeholder": by != HANDLE}
 NSID = "art.dfunkt.lin"             # draft Lexicon namespace, placeholder
 CREATED = "2026-12-06T00:00:00Z"
 TERMS = {
@@ -213,6 +228,9 @@ def main():
         rec = {**base("concept", c["id"]), "kind": c["kind"], "label": c["label"], "altLabels": c.get("altLabels", []),
                "origin": c.get("origin"), "source": uri("work", c["source"]) if c.get("source") else None,
                "state": c.get("web", "adopted"), "mapLabel": c["label"]}
+        if c.get("definition"):     # a signed version of the definition (7 Dec), by whoever wrote it
+            d = c["definition"]
+            rec["definition"] = {"text": d["text"], "by": d["by"], "did": SIGNERS.get(d["by"], DID)}
         if c.get("source") and c["source"] not in works:
             problems.append(f"concept {c['id']}: unknown source {c['source']!r}")
         if len(c["label"]) > 18:       # a concept's name is the concept: a little more room than a work's label
@@ -233,9 +251,18 @@ def main():
         if not g:
             continue
         cu = concepts[c["id"]]["uri"]
-        changes.append({**base("stateChange", f"{c['id']}-propose"), "subject": cu, "act": "propose",
-                        "by": HANDLE, "from": uri("collection", ISSUE_ID), "fromNote": g.get("proposedFrom"),
-                        "reason": g.get("proposalReason")})
+        act = {**base("stateChange", f"{c['id']}-propose"), "subject": cu, "act": "propose",
+               **proposal(g, c.get("coinedBy"), c["id"], problems),
+               "from": uri("collection", ISSUE_ID), "fromNote": g.get("proposedFrom"), "reason": g.get("proposalReason")}
+        if g.get("passageOf"):      # the reason is the passage that names it: the anchor of that link (7 Dec)
+            src = next((x for x in cj["links"] if x["id"] == g["passageOf"]), None)
+            if not (src and src.get("anchor")):
+                problems.append(f"{c['id']}: proposal passage {g['passageOf']!r} has no anchor")
+            else:
+                act["passage"] = {"annotation": src["anchor"]["annotation"], "exact": src["anchor"]["exact"], "link": src["id"]}
+        if not (act["reason"] or act.get("passage")):
+            problems.append(f"{c['id']}: proposal has neither a passage nor a reason")
+        changes.append(act)
         if g.get("adoptedBy"):
             changes.append({**base("stateChange", f"{c['id']}-adopt"), "did": CURATOR_DID, "subject": cu,
                             "act": "adopt", "by": CURATOR, "placeholder": True, "reason": g.get("adoptionReason")})
@@ -330,7 +357,7 @@ def main():
                         "anchor": anchor_of(x), "seeded": voice == "sourced", "graduated": bool(g)})
         if g:
             changes.append({**base("stateChange", f"{x['id']}-propose"), "subject": rec["uri"], "act": "propose",
-                            "by": HANDLE, "from": uri("collection", ISSUE_ID), "fromNote": g.get("proposedFrom"),
+                            **proposal(g, HANDLE, x["id"], problems), "from": uri("collection", ISSUE_ID), "fromNote": g.get("proposedFrom"),
                             "reason": g.get("proposalReason")})
             changes.append({**base("stateChange", f"{x['id']}-adopt"), "did": CURATOR_DID, "subject": rec["uri"],
                             "act": "adopt", "by": CURATOR, "placeholder": True, "reason": g.get("adoptionReason")})
@@ -357,8 +384,9 @@ def main():
              "items": [{"link": l["uri"], "annotation": None} for l in links if l["layer"] == "issue"]}
     web = {**base("web", "demo"), "title": "Demo web", "status": "demo web · not the pilot",
            "url": "https://asterism.dfunkt.art/web/",          # its read-only page: vocabulary, links, log
-           "note": "A demonstration web for the proof of concept. Its curator is a labelled placeholder, not a real person. Not the pilot.",
+           "note": "A demonstration web for the proof of concept. Its member and its curator are labelled placeholders, not real people. Not the pilot.",
            "stewards": [HANDLE], "curators": [{"did": CURATOR_DID, "name": CURATOR, "placeholder": True}],
+           "members": [{"did": MEMBER_DID, "name": MEMBER, "placeholder": True}],
            "selected": [l["uri"] for l in links if l["layer"] == "web"],
            "vocabulary": [c["uri"] for c in concepts.values() if c["state"] == "adopted"]}
 

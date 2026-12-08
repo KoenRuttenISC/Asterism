@@ -2,7 +2,7 @@
   {
     "$type": "art.dfunkt.lin.stateChange",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.stateChange/cyberfunk-propose",
-    "did": "did:web:dfunkt.art",
+    "did": "did:web:dfunkt.art:demo-member",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
@@ -19,10 +19,16 @@
     },
     "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/cyberfunk",
     "act": "propose",
-    "by": "dfunkt",
+    "by": "demo member",
+    "placeholder": true,
     "from": "at://did:web:dfunkt.art/art.dfunkt.lin.collection/cyberfunk-1-issue",
     "fromNote": "the issue, annotation 2:20",
-    "reason": "Cyberfunk denotes the technological and artificial nature of music expressed through processes of replication and recuperation."
+    "reason": null,
+    "passage": {
+      "annotation": "a220",
+      "exact": "Rather than ignoring the reality of recuperation, Cyberfunk uses the concepts of cultural recuperation and replication as sonic inspirations.",
+      "link": "K7"
+    }
   },
   {
     "$type": "art.dfunkt.lin.stateChange",
@@ -51,7 +57,7 @@
   {
     "$type": "art.dfunkt.lin.stateChange",
     "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.stateChange/K10-propose",
-    "did": "did:web:dfunkt.art",
+    "did": "did:web:dfunkt.art:demo-member",
     "createdAt": "2026-12-06T00:00:00Z",
     "terms": {
       "version": "lin-default-draft-1",
@@ -68,7 +74,8 @@
     },
     "subject": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
     "act": "propose",
-    "by": "dfunkt",
+    "by": "demo member",
+    "placeholder": true,
     "from": "at://did:web:dfunkt.art/art.dfunkt.lin.collection/cyberfunk-1-issue",
     "fromNote": "the issue, annotation 1:15",
     "reason": null

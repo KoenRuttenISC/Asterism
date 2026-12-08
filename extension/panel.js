@@ -435,11 +435,12 @@
   // Who speaks (7 Dec): the artist on their own work (intent), the editor on others' work (interpretation),
   // or a sourced attribution. Interpretation and intent are labelled apart.
   const VOICE = { intent: "the artist's statement", interpretation: "the editor's reading", sourced: "sourced" };
+  const proposerOf = (l) => ((R.changes || []).find((a) => a.subject === l.uri && a.act === "propose") || {}).by || "a member";
   function statusText(e) {
     const l = e.l;
     // why a line is red (in the web): seeded by the steward with a source, or graduated from an issue (7 Dec)
     let s = e.layer !== "web" ? `issue link · not in a web · ${l.author}`
-      : l.graduated ? `${R.web.title} · proposed by ${l.author} from ${R.issue.title}, adopted by the demo curator (a placeholder)`
+      : l.graduated ? `${R.web.title} · ${l.author}'s reading in ${R.issue.title}, proposed by ${proposerOf(l)}, adopted by the demo curator (placeholders)`
       : l.seeded ? `${R.web.title} · seeded by the steward (${l.author}) from a source`
       : `${R.web.title} · selected · ${l.author}`;
     if (l.voice) s += " · " + VOICE[l.voice];
@@ -526,11 +527,19 @@
       const acts = (R.changes || []).filter((x) => x.subject === c.uri);
       const hist = [];
       if (c.origin) hist.push(["Origin: " + c.origin]);
+      if (c.definition) hist.push(["Definition, signed by " + c.definition.by + ": " + c.definition.text]);
       for (const a of acts) {
         const who = a.placeholder ? a.by + " (a placeholder, not a real person)" : a.by;
-        hist.push([(a.act === "propose" ? "Proposed by " + who + (a.fromNote ? ", from " + a.fromNote : "")
-          : a.act === "adopt" ? "Adopted by " + who : a.act + " by " + who) + ". ",
-          Object.assign(document.createElement("span"), { className: a.reason ? "" : "missing", textContent: a.reason || "No reason written yet." })]);
+        const head = (a.act === "propose" ? "Proposed by " + who + (a.fromNote ? ", from " + a.fromNote : "")
+          : a.act === "adopt" ? "Adopted by " + who : a.act + " by " + who) + ". ";
+        if (!a.reason && a.passage) {   // the reason is the passage that names it (7 Dec)
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "link"; b.textContent = "the passage that names it";
+          b.addEventListener("click", () => openAnnotation(a.passage.annotation, a.passage.link));
+          hist.push([head + "The reason is ", b, "."]);
+          continue;
+        }
+        hist.push([head, Object.assign(document.createElement("span"), { className: a.reason ? "" : "missing", textContent: a.reason || "No reason written yet." })]);
       }
       list("history", hist);
     }

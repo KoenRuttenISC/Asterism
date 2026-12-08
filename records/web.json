@@ -19,7 +19,7 @@
   "title": "Demo web",
   "status": "demo web · not the pilot",
   "url": "https://asterism.dfunkt.art/web/",
-  "note": "A demonstration web for the proof of concept. Its curator is a labelled placeholder, not a real person. Not the pilot.",
+  "note": "A demonstration web for the proof of concept. Its member and its curator are labelled placeholders, not real people. Not the pilot.",
   "stewards": [
     "dfunkt"
   ],
@@ -27,6 +27,13 @@
     {
       "did": "did:web:dfunkt.art:demo-curator",
       "name": "demo curator",
+      "placeholder": true
+    }
+  ],
+  "members": [
+    {
+      "did": "did:web:dfunkt.art:demo-member",
+      "name": "demo member",
       "placeholder": true
     }
   ],
