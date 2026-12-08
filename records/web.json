@@ -17,66 +17,12 @@
     "attribution": "required"
   },
   "title": "Demo web",
-  "status": "demo web · not the pilot",
   "url": "https://asterism.dfunkt.art/web/",
-  "note": "A demonstration web for the proof of concept. Its member and its curator are labelled placeholders, not real people. Not the pilot.",
+  "description": "A demonstration web for the proof of concept. Its member and its curator are labelled placeholders, not real people. Not the pilot.",
   "stewards": [
-    "dfunkt"
+    "did:web:dfunkt.art"
   ],
   "curators": [
-    {
-      "did": "did:web:dfunkt.art:demo-curator",
-      "name": "demo curator",
-      "placeholder": true
-    }
-  ],
-  "members": [
-    {
-      "did": "did:web:dfunkt.art:demo-member",
-      "name": "demo member",
-      "placeholder": true
-    }
-  ],
-  "selected": [
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l028",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l029",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l030",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l031",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l032",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l033",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l034",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l036",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l039",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l040",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l042",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l043",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l052",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l053",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l055",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l056",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l057",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l058",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l059",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l060",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l063",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l071",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l074",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l075",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l076",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l079",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.link/l080"
-  ],
-  "vocabulary": [
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/g-funk",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/p-funk",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/gangsta-rap",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/cyberfunk",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/recuperation",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/lossy-compression",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/model-collapse",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/replication",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/detournement",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/sampling",
-    "at://did:web:dfunkt.art/art.dfunkt.lin.concept/interpolation"
+    "did:web:dfunkt.art:demo-curator"
   ]
 }

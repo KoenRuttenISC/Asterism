@@ -19,11 +19,7 @@
     },
     "kind": "standard",
     "label": "G-funk",
-    "altLabels": [],
-    "origin": "established term",
-    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/g-funk-wikipedia",
-    "state": "adopted",
-    "mapLabel": "G-funk"
+    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/g-funk-wikipedia"
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -47,11 +43,7 @@
     "label": "P-funk",
     "altLabels": [
       "Parliament-Funkadelic"
-    ],
-    "origin": "established term",
-    "source": null,
-    "state": "adopted",
-    "mapLabel": "P-funk"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -72,12 +64,7 @@
       "attribution": "required"
     },
     "kind": "standard",
-    "label": "gangsta rap",
-    "altLabels": [],
-    "origin": "established term",
-    "source": null,
-    "state": "adopted",
-    "mapLabel": "gangsta rap"
+    "label": "gangsta rap"
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -99,15 +86,11 @@
     },
     "kind": "standard",
     "label": "cyberfunk",
-    "altLabels": [],
-    "origin": "coined by dfunkt; named in Cyberfunk #1 at 2:20",
-    "source": null,
-    "state": "adopted",
-    "mapLabel": "cyberfunk",
-    "definition": {
-      "text": "Cyberfunk denotes the technological and artificial nature of music expressed through processes of replication and recuperation.",
-      "by": "dfunkt",
-      "did": "did:web:dfunkt.art"
+    "coinedIn": {
+      "type": "TextQuoteSelector",
+      "source": "at://did:web:dfunkt.art/art.dfunkt.lin.collection/cyberfunk-1-issue",
+      "annotation": "a220",
+      "exact": "Rather than ignoring the reality of recuperation, Cyberfunk uses the concepts of cultural recuperation and replication as sonic inspirations."
     }
   },
   {
@@ -133,10 +116,7 @@
     "altLabels": [
       "incorporation"
     ],
-    "origin": "established term (Situationist)",
-    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/recuperation-wikipedia",
-    "state": "adopted",
-    "mapLabel": "recuperation"
+    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/recuperation-wikipedia"
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -158,11 +138,7 @@
     },
     "kind": "idea",
     "label": "lossy compression",
-    "altLabels": [],
-    "origin": "established term",
-    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mp3-meaning-of-a-format",
-    "state": "adopted",
-    "mapLabel": "lossy compression"
+    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/mp3-meaning-of-a-format"
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -184,11 +160,7 @@
     },
     "kind": "idea",
     "label": "model collapse",
-    "altLabels": [],
-    "origin": "term from Shumailov et al. 2024",
-    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/model-collapse-nature",
-    "state": "adopted",
-    "mapLabel": "model collapse"
+    "source": "at://did:web:dfunkt.art/art.dfunkt.lin.work/model-collapse-nature"
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -209,12 +181,7 @@
       "attribution": "required"
     },
     "kind": "idea",
-    "label": "replication",
-    "altLabels": [],
-    "origin": "the commons paper's term; named in Cyberfunk #1 at 2:20",
-    "source": null,
-    "state": "adopted",
-    "mapLabel": "replication"
+    "label": "replication"
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -235,12 +202,7 @@
       "attribution": "required"
     },
     "kind": "practice",
-    "label": "détournement",
-    "altLabels": [],
-    "origin": "established term (Debord and Wolman, 1956)",
-    "source": null,
-    "state": "adopted",
-    "mapLabel": "détournement"
+    "label": "détournement"
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -261,12 +223,7 @@
       "attribution": "required"
     },
     "kind": "practice",
-    "label": "sampling",
-    "altLabels": [],
-    "origin": "established term",
-    "source": null,
-    "state": "adopted",
-    "mapLabel": "sampling"
+    "label": "sampling"
   },
   {
     "$type": "art.dfunkt.lin.concept",
@@ -287,11 +244,6 @@
       "attribution": "required"
     },
     "kind": "practice",
-    "label": "interpolation",
-    "altLabels": [],
-    "origin": "established term (replaying a sampled part)",
-    "source": null,
-    "state": "adopted",
-    "mapLabel": "interpolation"
+    "label": "interpolation"
   }
 ]

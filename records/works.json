@@ -21,7 +21,6 @@
     "kind": "track",
     "medium": "sound",
     "credits": "dfunkt",
-    "date": null,
     "sources": [
       {
         "url": "https://asterism.dfunkt.art/media/cyberfunk1-visualizer-720p.mp4",
@@ -35,10 +34,7 @@
         "playable": true,
         "duration": 163.4
       }
-    ],
-    "author": "dfunkt",
-    "interest": "own",
-    "mapLabel": "Cyberfunk #1"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -69,10 +65,7 @@
         "type": "audio/wav",
         "playable": true
       }
-    ],
-    "author": "dfunkt",
-    "interest": "own",
-    "mapLabel": "Wetware Bounce"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -96,18 +89,13 @@
     "kind": "tool",
     "medium": "software",
     "credits": "dfunkt",
-    "date": null,
-    "pausesPlayer": true,
     "sources": [
       {
         "url": "https://dfunkt.art/wetware",
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "author": "dfunkt",
-    "interest": "own",
-    "mapLabel": "Wetware"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -131,18 +119,13 @@
     "kind": "article",
     "medium": "text",
     "credits": "dfunkt",
-    "date": null,
-    "body": "Every counter-culture eventually faces the gravity of the market: raw expressions of protest and systemic dissent are sanded down, smoothed into a luxurious aesthetic, and sold back to us as harmless commodities.\n\ndfunkt is no exception; it utilizes high-end design and commercial framing to turn critique into a consumable object. At the same time, it uses pop culture and technological imagery to force a physical confrontation rather than offering a comfortable escape.",
     "sources": [
       {
         "url": "https://dfunkt.art/",
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "author": "dfunkt",
-    "interest": "own",
-    "mapLabel": "The bargain"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -173,9 +156,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": null,
-    "mapLabel": "AmeriKKKa's"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -206,9 +187,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": null,
-    "mapLabel": "The Chronic"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -232,19 +211,13 @@
     "kind": "article",
     "medium": "text",
     "credits": "Wikipedia contributors",
-    "date": null,
     "sources": [
       {
         "url": "https://en.wikipedia.org/wiki/Recuperation_(politics)",
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "In the sociological sense, recuperation is the process by which politically radical ideas and images are twisted, co-opted…",
-      "from": "https://en.wikipedia.org/wiki/Recuperation_(politics)"
-    },
-    "mapLabel": "Recup. (wiki)"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -275,12 +248,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "How hip hop shapes our conversations about race — and how race influences our consideration of hip hop",
-      "from": "https://www.hachettebookgroup.com/titles/tricia-rose/the-hip-hop-wars/9780465008971/"
-    },
-    "mapLabel": "Hip Hop Wars"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -304,16 +272,13 @@
     "kind": "article",
     "medium": "text",
     "credits": "Rolling Stone",
-    "date": null,
     "sources": [
       {
         "url": "https://www.rollingstone.com/feature/dr-dres-the-chronic-10-things-you-didnt-know-119366/",
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": null,
-    "mapLabel": "Rolling Stone"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -337,19 +302,13 @@
     "kind": "review",
     "medium": "text",
     "credits": "Pitchfork",
-    "date": null,
     "sources": [
       {
         "url": "https://pitchfork.com/reviews/albums/dr-dre-the-chronic/",
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "The original version of Chronic track, “The Day the Niggaz Took Over,” called “Mr. Officer,” imagined a vengeful Dre switching places with King and rising up in a way he couldn’t.",
-      "from": "https://pitchfork.com/reviews/albums/dr-dre-the-chronic/"
-    },
-    "mapLabel": "Pitchfork"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -380,12 +339,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "\"Nuthin' but a 'G' Thang\" is a song by American rapper and producer Dr. Dre featuring fellow American rapper Snoop Dogg,…",
-      "from": "https://en.wikipedia.org/wiki/Nuthin%27_but_a_%27G%27_Thang"
-    },
-    "mapLabel": "Nuthin'"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -416,12 +370,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "\"Let Me Ride\" is a song by American rapper and producer Dr. Dre, released in August 1993 by Death Row, Interscope and…",
-      "from": "https://en.wikipedia.org/wiki/Let_Me_Ride"
-    },
-    "mapLabel": "Let Me Ride"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -452,12 +401,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "For the past several months white mainstream media has been calling me to hear my views on gangsta rap. Whether major television networks, or small independent radio shows, they seek me out for the black and feminist \"take\" on the issue.",
-      "from": "http://challengingmalesupremacy.org/wp-content/uploads/2015/04/Misogyny-gangsta-rap-and-The-Piano-bell-hooks.pdf"
-    },
-    "mapLabel": "hooks"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -488,12 +432,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "In the late 1980s, gangsta rap music emerged in urban America, giving voice to—and making money for—a social group widely…",
-      "from": "https://cup.columbia.edu/book/nuthin-but-a-g-thang/9780231124096"
-    },
-    "mapLabel": "Quinn"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -524,12 +463,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "Race Rebels: Culture, Politics, and the Black Working Class is a 1994 non-fiction book by American writer Robin D. G. Kelley.",
-      "from": "https://en.wikipedia.org/wiki/Race_Rebels"
-    },
-    "mapLabel": "Race Rebels"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -560,12 +494,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "In Spaces of Conflict, Sounds of Solidarity, Gaye Theresa Johnson examines interracial anti-racist alliances, divisions among…",
-      "from": "https://ucpress.edu/books/spaces-of-conflict-sounds-of-solidarity/paper"
-    },
-    "mapLabel": "Spaces (Johnson)"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -596,12 +525,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "Grand Upright Music, Ltd v. Warner Bros. Records Inc., 780 F. Supp. 182 (S.D.N.Y. 1991), was a copyright case heard by…",
-      "from": "https://en.wikipedia.org/wiki/Grand_Upright_Music,_Ltd._v._Warner_Bros._Records_Inc."
-    },
-    "mapLabel": "Grand Upright"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -632,12 +556,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "How did the Depression-era folk-song collector Alan Lomax end up with a songwriting credit on Jay-Z’s song “Takeover”?",
-      "from": "https://www.dukeupress.edu/creative-license"
-    },
-    "mapLabel": "Creative License"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -668,12 +587,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "Mothership Connection is the fourth album by the American funk band Parliament, released on December 15, 1975,…",
-      "from": "https://en.wikipedia.org/wiki/Mothership_Connection"
-    },
-    "mapLabel": "Mothership"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -697,19 +611,13 @@
     "kind": "article",
     "medium": "text",
     "credits": "Smithsonian National Museum of African American History and Culture",
-    "date": null,
     "sources": [
       {
         "url": "https://nmaahc.si.edu/lowriders",
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "The image of lowriders coasting down L.A.'s Crenshaw Boulevard and bouncing in rhythmic unison to the bass-driven music of gangsta rap would become synonymous with the stylized presentation of west coast, urban hip hop culture.",
-      "from": "https://nmaahc.si.edu/lowriders"
-    },
-    "mapLabel": "Lowriders"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -740,12 +648,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "A new edition of Mike Davis’s visionary work on Los Angeles and the transformation of the modern city.",
-      "from": "https://www.versobooks.com/products/1320-city-of-quartz"
-    },
-    "mapLabel": "City of Quartz"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -776,12 +679,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "Soon, for the first time in 35 years, you will be a able to walk into a shop and buy a brand-new Minimoog.",
-      "from": "https://www.soundonsound.com/reviews/moog-minimoog-model-d"
-    },
-    "mapLabel": "Minimoog"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -812,12 +710,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "MP3: The Meaning of a Format recounts the hundred-year history of the world's most common format for recorded audio.",
-      "from": "https://www.dukeupress.edu/mp3"
-    },
-    "mapLabel": "MP3"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -848,9 +741,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": null,
-    "mapLabel": "Blurry JPEG"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -881,9 +772,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": null,
-    "mapLabel": "Shumailov 2024"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -914,12 +803,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "I Am Sitting in a Room is a sound art piece by the American composer and sound artist Alvin Lucier composed in 1969.",
-      "from": "https://en.wikipedia.org/wiki/I_Am_Sitting_in_a_Room"
-    },
-    "mapLabel": "Lucier"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -950,9 +834,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": null,
-    "mapLabel": "Subculture"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -983,12 +865,7 @@
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "The poor image is a copy in motion. Its quality is bad, its resolution substandard. As it accelerates, it deteriorates.",
-      "from": "https://www.e-flux.com/journal/10/61362/in-defense-of-the-poor-image/"
-    },
-    "mapLabel": "Poor Image"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -1012,19 +889,13 @@
     "kind": "article",
     "medium": "text",
     "credits": "Wikipedia contributors",
-    "date": null,
     "sources": [
       {
         "url": "https://en.wikipedia.org/wiki/G-funk",
         "addedBy": "dfunkt",
         "status": "available"
       }
-    ],
-    "excerpt": {
-      "text": "G-funk, short for gangsta funk, is a sub-genre of gangsta rap that emerged from the West Coast scene in the early 1990s.",
-      "from": "https://en.wikipedia.org/wiki/G-funk"
-    },
-    "mapLabel": "G-funk (wiki)"
+    ]
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -1048,11 +919,7 @@
     "kind": "track",
     "medium": "sound",
     "credits": "Dr. Dre",
-    "date": null,
-    "status": "unavailable",
-    "note": "Dropped from The Chronic and never released (Pitchfork, Rolling Stone).",
-    "sources": [],
-    "mapLabel": "Mr. Officer"
+    "status": "unavailable"
   },
   {
     "$type": "art.dfunkt.lin.work",
@@ -1077,8 +944,6 @@
     "medium": "sound",
     "credits": "Snoop Doggy Dogg",
     "date": "1993",
-    "status": "available",
-    "sources": [],
-    "mapLabel": "Doggystyle"
+    "status": "available"
   }
 ]

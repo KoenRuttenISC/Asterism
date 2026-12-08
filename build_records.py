@@ -10,8 +10,11 @@ Reads
   source/concepts.json                       standards, ideas and practices, and the links that tie works to them
   source/map_labels.json                     short labels for the map
 Writes
-  records/works.json, concepts.json, links.json, changes.json, issue.json, web.json
-  site/records.js and extension/records.js   the same records as a script, so pages open from disk
+  records/works.json, concepts.json, definitions.json, links.json, changes.json, admissions.json, issue.json, web.json
+                                             the records as the protocol has them: only the fields of
+                                             research/lin_records_spec.md, checked here
+  site/records.js and extension/records.js   the client's bundle: each record with the state computed from the acts
+                                             (in the web, proposed) and the proof of concept's display data beside it
 Prints every problem: ERROR lines fail the build; TODO lines are content still owed.
 
 Run:  python3 -I asterism_poc/build_records.py
@@ -80,6 +83,41 @@ LOCAL_TERMS = {"cites", "madeWith", "droppedFrom", "interpolates", "parallels", 
 HIERARCHICAL = {"partOf", "versionOf", "descendsFrom", "madeUnder", "revises", "engages", "uses", "discusses", "broader",
                 "resultsFrom"}
 CONCEPT_KINDS = {"standard", "idea", "practice"}
+WEB_RKEY = "demo"
+
+# The core record set (research/lin_records_spec.md, 8 Dec). Records carry only these fields; everything else the
+# client shows is computed from the records (state) or is display data the proof of concept keeps beside them.
+COMMON = {"$type", "uri", "did", "createdAt", "terms", "supersedes"}
+SPEC = {   # type: (required, optional)
+    "work": ({"title", "kind", "medium"}, {"credits", "date", "sources", "ids", "status"}),
+    "concept": ({"label", "kind"}, {"altLabels", "coinedIn", "source"}),
+    "definition": ({"concept", "text"}, {"anchor"}),
+    "link": ({"subject", "object", "relation"}, {"voice", "anchor", "reason", "citation"}),
+    "collection": ({"title", "kind", "annotations"}, {"medium", "timing", "url", "sections"}),
+    "web": ({"title", "stewards"}, {"description", "url", "curators", "pact", "edge", "forkOf"}),
+    "admission": ({"web", "member", "vouchedBy"}, set()),
+    "stateChange": ({"web", "subject", "act"}, {"passage", "from", "definition", "reason"}),
+}
+ACTS = {"propose", "adopt", "fold", "seed", "supersede", "hideFromEdge", "delist", "revokeAdmission"}
+ANNOTATION_FIELDS = ("id", "start", "heading", "hear", "section", "paragraphs")
+
+
+def split(rec):
+    """A record as the protocol has it, and the rest: computed state and display data for the client."""
+    kind = rec["$type"].rsplit(".", 1)[1]
+    req, opt = SPEC[kind]
+    keep = COMMON | req | opt
+    out = {k: v for k, v in rec.items() if k in keep and v not in (None, [], {})}
+    if kind == "stateChange" and "passage" in out:      # the passage is a selector; the link id is the client's
+        out["passage"] = {k: v for k, v in out["passage"].items() if k != "link"}
+    if kind == "collection":
+        out["annotations"] = [{k: a[k] for k in ANNOTATION_FIELDS if a.get(k) is not None} for a in out["annotations"]]
+    for k in req:
+        if k not in out:
+            problems.append(f"{rec['uri']}: {kind} lacks required field {k!r}")
+    if kind == "stateChange" and rec["act"] not in ACTS:
+        problems.append(f"{rec['uri']}: unknown act {rec['act']!r}")
+    return out
 VOICES = {"intent", "interpretation", "sourced"}
 STRUCTURAL = {"mentions", "annotates"}   # the issue's own links; need no reason
 
@@ -218,8 +256,17 @@ def main():
         if "section" not in a:
             problems.append(f"annotation {a['time']} is in no section")
 
+    issue_uri = uri("collection", ISSUE_ID)
+    web_uri = uri("web", WEB_RKEY)
+    cj_links = {x["id"]: x for x in cj["links"]}
+
+    def selector(an):
+        """A passage of the issue: a TextQuoteSelector scoped to one annotation (spec, Selectors)."""
+        return {"type": "TextQuoteSelector", "source": issue_uri, "annotation": an["annotation"], "exact": an["exact"]}
+
     # ---- concepts: standards, ideas, practices ----
     concepts = {}
+    definitions = []
     for c in cj["concepts"]:
         if c["kind"] not in CONCEPT_KINDS:
             problems.append(f"concept {c['id']}: unknown kind {c['kind']!r}")
@@ -228,9 +275,15 @@ def main():
         rec = {**base("concept", c["id"]), "kind": c["kind"], "label": c["label"], "altLabels": c.get("altLabels", []),
                "origin": c.get("origin"), "source": uri("work", c["source"]) if c.get("source") else None,
                "state": c.get("web", "adopted"), "mapLabel": c["label"]}
-        if c.get("definition"):     # a signed version of the definition (7 Dec), by whoever wrote it
+        g = c.get("graduation") or {}
+        if g.get("passageOf") in cj_links and cj_links[g["passageOf"]].get("anchor"):
+            rec["coinedIn"] = selector(cj_links[g["passageOf"]]["anchor"])
+        if c.get("definition"):     # a signed version of the definition (7 Dec): its own record, by whoever wrote it
             d = c["definition"]
-            rec["definition"] = {"text": d["text"], "by": d["by"], "did": SIGNERS.get(d["by"], DID)}
+            drec = {**base("definition", f"{c['id']}-{d['by']}"), "did": SIGNERS.get(d["by"], DID),
+                    "concept": rec["uri"], "text": d["text"]}
+            definitions.append(drec)
+            rec["definition"] = {"uri": drec["uri"], "text": d["text"], "by": d["by"], "did": drec["did"]}
         if c.get("source") and c["source"] not in works:
             problems.append(f"concept {c['id']}: unknown source {c['source']!r}")
         if len(c["label"]) > 18:       # a concept's name is the concept: a little more room than a work's label
@@ -251,28 +304,28 @@ def main():
         if not g:
             continue
         cu = concepts[c["id"]]["uri"]
-        act = {**base("stateChange", f"{c['id']}-propose"), "subject": cu, "act": "propose",
+        act = {**base("stateChange", f"{c['id']}-propose"), "web": web_uri, "subject": cu, "act": "propose",
                **proposal(g, c.get("coinedBy"), c["id"], problems),
-               "from": uri("collection", ISSUE_ID), "fromNote": g.get("proposedFrom"), "reason": g.get("proposalReason")}
+               "from": issue_uri, "fromNote": g.get("proposedFrom"), "reason": g.get("proposalReason")}
         if g.get("passageOf"):      # the reason is the passage that names it: the anchor of that link (7 Dec)
-            src = next((x for x in cj["links"] if x["id"] == g["passageOf"]), None)
+            src = cj_links.get(g["passageOf"])
             if not (src and src.get("anchor")):
                 problems.append(f"{c['id']}: proposal passage {g['passageOf']!r} has no anchor")
             else:
-                act["passage"] = {"annotation": src["anchor"]["annotation"], "exact": src["anchor"]["exact"], "link": src["id"]}
+                act["passage"] = {**selector(src["anchor"]), "link": src["id"]}
         if not (act["reason"] or act.get("passage")):
             problems.append(f"{c['id']}: proposal has neither a passage nor a reason")
         changes.append(act)
         if g.get("adoptedBy"):
-            changes.append({**base("stateChange", f"{c['id']}-adopt"), "did": CURATOR_DID, "subject": cu,
-                            "act": "adopt", "by": CURATOR, "placeholder": True, "reason": g.get("adoptionReason")})
-            concepts[c["id"]]["state"] = "adopted"
+            d = concepts[c["id"]].get("definition")
+            changes.append({**base("stateChange", f"{c['id']}-adopt"), "did": CURATOR_DID, "web": web_uri, "subject": cu,
+                            "act": "adopt", "by": CURATOR, "placeholder": True, "reason": g.get("adoptionReason"),
+                            "definition": d["uri"] if d else None})
             if not g.get("adoptionReason"):
                 problems.append(f"TODO adoption reason (the demo curator's, the user's copy): {c['id']}")
 
     # ---- links ----
     links = []
-    issue_uri = uri("collection", ISSUE_ID)
 
     # A link's reason is the passage of the zine that argues it (7 Dec): a W3C Web Annotation TextQuoteSelector
     # into one annotation (its id plus the exact words). The quote must still be in the text.
@@ -288,7 +341,7 @@ def main():
         if an.get("exact") not in ann_text[an["annotation"]]:
             problems.append(f"{x['id']}: anchored passage no longer in {an['annotation']}: {an.get('exact')!r}")
             return None
-        return {"type": "TextQuoteSelector", "annotation": an["annotation"], "exact": an["exact"]}
+        return selector(an)
 
     def add_link(subject_uri, object_id, relation, reason, layer, extra_fields=None):
         n = len(links) + 1
@@ -306,8 +359,9 @@ def main():
         links.append(rec)
         return rec
 
-    # the issue annotates its medium and mentions every work it references, in order of first reference
-    add_link(issue_uri, TRACK_ID, "annotates", None, "issue")
+    # the issue annotates its medium and mentions every work it references, in order of first reference.
+    # Computed from the issue itself (spec: "An issue's mentions"), so these are the client's, not records.
+    add_link(issue_uri, TRACK_ID, "annotates", None, "issue", {"derived": True})
     seen = []
     for a in anns:
         for para in a["paragraphs"]:
@@ -315,7 +369,7 @@ def main():
                 if r.get("work") and r["work"] not in seen:
                     seen.append(r["work"])
     for wid in seen:
-        add_link(issue_uri, wid, "mentions", None, "issue")
+        add_link(issue_uri, wid, "mentions", None, "issue", {"derived": True})
 
     for x in wl:
         if x["subject"] not in works:
@@ -356,10 +410,10 @@ def main():
                        {"source": x["id"], "status": x["status"], "kind": "meaning", "voice": voice, "check": x.get("check"),
                         "anchor": anchor_of(x), "seeded": voice == "sourced", "graduated": bool(g)})
         if g:
-            changes.append({**base("stateChange", f"{x['id']}-propose"), "subject": rec["uri"], "act": "propose",
-                            **proposal(g, HANDLE, x["id"], problems), "from": uri("collection", ISSUE_ID), "fromNote": g.get("proposedFrom"),
+            changes.append({**base("stateChange", f"{x['id']}-propose"), "web": web_uri, "subject": rec["uri"], "act": "propose",
+                            **proposal(g, HANDLE, x["id"], problems), "from": issue_uri, "fromNote": g.get("proposedFrom"),
                             "reason": g.get("proposalReason")})
-            changes.append({**base("stateChange", f"{x['id']}-adopt"), "did": CURATOR_DID, "subject": rec["uri"],
+            changes.append({**base("stateChange", f"{x['id']}-adopt"), "did": CURATOR_DID, "web": web_uri, "subject": rec["uri"],
                             "act": "adopt", "by": CURATOR, "placeholder": True, "reason": g.get("adoptionReason")})
         if x["status"] != "approved":
             problems.append(f"TODO approve or drop {x['id']}: {x['subject']} {x['relation']} {x['object']}")
@@ -375,20 +429,50 @@ def main():
                          if any(re.search(r"(?<![\w-])" + re.escape(lab) + r"(?![\w-])", text, re.I)
                                 for lab in [c["label"], *c["altLabels"]])]
 
+    # ---- seeds (8 Dec): whatever is in the web without graduating was put there by the steward, with its source.
+    # A signed act, so "in the web" is computed from acts alone and never declared.
+    seeds = []
+    for c in cj["concepts"]:
+        if not c.get("graduation") and c.get("web", "adopted") == "adopted":
+            seeds.append({**base("stateChange", f"{c['id']}-seed"), "web": web_uri, "subject": concepts[c["id"]]["uri"],
+                          "act": "seed", "by": HANDLE, "reason": c.get("origin") or "an established term"})
+    for l in links:
+        if l["layer"] == "web" and not l.get("graduated"):
+            seeds.append({**base("stateChange", f"{l.get('source', l['uri'].rsplit('/', 1)[1])}-seed"), "web": web_uri,
+                          "subject": l["uri"], "act": "seed", "by": HANDLE,
+                          "reason": l.get("check") or l.get("card") or "seeded from a source"})
+
+    # ---- state, computed from the acts (spec: "Computed, never stored"), checked against what the sources declare
+    acts = changes + seeds
+    held = {a["subject"] for a in acts if a["web"] == web_uri and a["act"] in ("adopt", "seed")}
+    proposed = {a["subject"] for a in acts if a["web"] == web_uri and a["act"] == "propose"}
+    for l in links:
+        layer = "web" if l["uri"] in held else "issue"
+        if layer != l["layer"]:
+            problems.append(f"{l['uri']}: sources say {l['layer']}, acts say {layer}")
+        l["layer"] = layer
+        l["seeded"] = l["layer"] == "web" and not l.get("graduated")
+    for c in concepts.values():
+        c["state"] = "adopted" if c["uri"] in held else "proposed" if c["uri"] in proposed else "none"
+
     # ---- the issue and the demo web ----
-    issue = {**base("collection", ISSUE_ID), "title": "Cyberfunk #1", "editor": HANDLE, "kind": "issue",
+    issue ={**base("collection", ISSUE_ID), "title": "Cyberfunk #1", "editor": HANDLE, "kind": "issue",
              "url": ISSUE_URL, "medium": uri("work", TRACK_ID), "timing": "timed",
              "sections": sections,
              "annotations": [{k: a[k] for k in ("id", "section", "time", "start", "end", "heading", "hear", "paragraphs", "concepts")}
                              for a in anns],
              "items": [{"link": l["uri"], "annotation": None} for l in links if l["layer"] == "issue"]}
-    web = {**base("web", "demo"), "title": "Demo web", "status": "demo web · not the pilot",
+    web = {**base("web", WEB_RKEY), "title": "Demo web", "status": "demo web · not the pilot",
            "url": "https://asterism.dfunkt.art/web/",          # its read-only page: vocabulary, links, log
-           "note": "A demonstration web for the proof of concept. Its member and its curator are labelled placeholders, not real people. Not the pilot.",
-           "stewards": [HANDLE], "curators": [{"did": CURATOR_DID, "name": CURATOR, "placeholder": True}],
+           "description": "A demonstration web for the proof of concept. Its member and its curator are labelled placeholders, not real people. Not the pilot.",
+           "stewards": [DID], "curators": [CURATOR_DID],
            "members": [{"did": MEMBER_DID, "name": MEMBER, "placeholder": True}],
            "selected": [l["uri"] for l in links if l["layer"] == "web"],
            "vocabulary": [c["uri"] for c in concepts.values() if c["state"] == "adopted"]}
+    web["note"] = web["description"]
+    # admission by card (spec, Admission): the steward admits; the steward's card vouches
+    admissions = [{**base("admission", rk), "web": web_uri, "member": d, "vouchedBy": DID}
+                  for rk, d in (("demo-member", MEMBER_DID), ("demo-curator", CURATOR_DID))]
 
     # ---- checks ----
     for w in works.values():
@@ -412,17 +496,22 @@ def main():
         if w["uri"] not in linked:
             problems.append(f"TODO unconnected work: {w['title']}")
 
+    # ---- write: the records as the protocol has them (only the spec's fields, checked), and the client's bundle
+    # (each record with its computed state and the proof of concept's display data beside it)
     OUT.mkdir(exist_ok=True)
     dump = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
-    (OUT / "works.json").write_text(dump(list(works.values())))
-    (OUT / "concepts.json").write_text(dump(list(concepts.values())))
-    (OUT / "links.json").write_text(dump(links))
-    (OUT / "changes.json").write_text(dump(changes))
-    (OUT / "issue.json").write_text(dump(issue))
-    (OUT / "web.json").write_text(dump(web))
+    (OUT / "works.json").write_text(dump([split(w) for w in works.values()]))
+    (OUT / "concepts.json").write_text(dump([split(c) for c in concepts.values()]))
+    (OUT / "definitions.json").write_text(dump([split(d) for d in definitions]))
+    (OUT / "links.json").write_text(dump([split(l) for l in links if not l.get("derived")]))
+    (OUT / "changes.json").write_text(dump([split(a) for a in acts]))
+    (OUT / "admissions.json").write_text(dump([split(a) for a in admissions]))
+    (OUT / "issue.json").write_text(dump(split(issue)))
+    (OUT / "web.json").write_text(dump(split(web)))
     bundle = {"works": list(works.values()), "concepts": list(concepts.values()), "links": links,
-              "changes": changes, "issue": issue, "web": web, "editor": HANDLE}
-    js = ("// generated by build_records.py from records/*.json; do not edit\nwindow.LIN_RECORDS = "
+              "changes": changes, "seeds": seeds, "issue": issue, "web": web, "editor": HANDLE}
+    js = ("// generated by build_records.py: the records in records/*.json, with the state a client computes from\n"
+          "// them and the proof of concept's display data beside each one; do not edit\nwindow.LIN_RECORDS = "
           + json.dumps(bundle, ensure_ascii=False) + ";\n")
     (ROOT / "site" / "records.js").write_text(js)
     ext = ROOT / "extension"
@@ -432,7 +521,8 @@ def main():
     n_web = sum(1 for l in links if l["layer"] == "web")
     n_fact = sum(1 for l in links if l.get("kind") == "fact")
     print(f"{len(works)} works, {len(concepts)} concepts, {len(links)} links ({n_web} web, {len(links) - n_web} issue; "
-          f"{n_fact} facts shown on cards), {len(changes)} graduation acts, {len(anns)} annotations in {len(sections)} sections")
+          f"{n_fact} facts shown on cards), {len(changes)} graduation acts, {len(seeds)} seeds, {len(definitions)} definitions, "
+          f"{len(admissions)} admissions, {len(anns)} annotations in {len(sections)} sections")
     todo = [p for p in problems if p.startswith("TODO")]
     errors = [p for p in problems if not p.startswith("TODO")]
     for p in errors:

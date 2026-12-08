@@ -17,7 +17,6 @@
     "attribution": "required"
   },
   "title": "Cyberfunk #1",
-  "editor": "dfunkt",
   "kind": "issue",
   "url": "https://asterism.dfunkt.art/cyberfunk-1",
   "medium": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1",
@@ -45,12 +44,9 @@
   "annotations": [
     {
       "id": "a000",
-      "section": "G-FUNK",
-      "time": "0:00",
       "start": 0,
-      "end": 45,
       "heading": "G-FUNK AND RECUPERATION",
-      "hear": null,
+      "section": "G-FUNK",
       "paragraphs": [
         [
           {
@@ -146,21 +142,13 @@
             "t": " demonstrate that recuperation did not require sanitizing the content—only severing it from institutional culpability. By abstracting violence into a self-contained lifestyle fantasy rather than an indictment of state power, G-Funk allowed mainstream suburban audiences to consume vicarious danger as safe escapism without confronting societal complicity."
           }
         ]
-      ],
-      "concepts": [
-        "g-funk",
-        "gangsta-rap",
-        "recuperation"
       ]
     },
     {
       "id": "a045",
-      "section": "G-FUNK",
-      "time": "0:45",
       "start": 45,
-      "end": 60,
       "heading": "G-FUNK AS SONIC SANCTUARY",
-      "hear": null,
+      "section": "G-FUNK",
       "paragraphs": [
         [
           {
@@ -183,20 +171,13 @@
             "t": " argue that the turn toward warm grooves and hedonistic themes provided a sonic sanctuary, offering a traumatized population a refuge from state surveillance and street-level grief."
           }
         ]
-      ],
-      "concepts": [
-        "g-funk",
-        "recuperation"
       ]
     },
     {
       "id": "a100",
-      "section": "G-FUNK",
-      "time": "1:00",
       "start": 60,
-      "end": 75,
       "heading": "G-FUNK: SONIC LINEAGE AND EXTERNAL INFLUENCES",
-      "hear": null,
+      "section": "G-FUNK",
       "paragraphs": [
         [
           {
@@ -219,20 +200,13 @@
             "t": " demonstrate how these legal pressures forced producers away from dense, multi-layered sample mosaics toward interpolation: hiring live session musicians to replay foundational grooves, bypassing master-use royalties while only paying publishing fees."
           }
         ]
-      ],
-      "concepts": [
-        "g-funk",
-        "interpolation"
       ]
     },
     {
       "id": "a115",
-      "section": "G-FUNK",
-      "time": "1:15",
       "start": 75,
-      "end": 82,
       "heading": "G-FUNK: A LOCAL PHENOMENON",
-      "hear": null,
+      "section": "G-FUNK",
       "paragraphs": [
         [
           {
@@ -268,20 +242,14 @@
             "t": "—to craft both piercing airy leads and growling basses designed to project from custom trunk speaker enclosures along Crenshaw Boulevard."
           }
         ]
-      ],
-      "concepts": [
-        "g-funk",
-        "p-funk"
       ]
     },
     {
       "id": "a122",
-      "section": "DIGITIZATION",
-      "time": "1:22",
       "start": 82,
-      "end": 90,
       "heading": "DIGITIZATION: THE LOSS OF SOUND (I)",
       "hear": "stutter",
+      "section": "DIGITIZATION",
       "paragraphs": [
         [
           {
@@ -296,17 +264,13 @@
             "t": "). What survives is the typical; what gets excised is the irreducible detail—the room’s acoustics, the physical grain, the lived context."
           }
         ]
-      ],
-      "concepts": []
+      ]
     },
     {
       "id": "a130",
-      "section": "DIGITIZATION",
-      "time": "1:30",
       "start": 90,
-      "end": 120,
       "heading": "DIGITIZATION: REPRODUCTION AND COLLAPSE",
-      "hear": null,
+      "section": "DIGITIZATION",
       "paragraphs": [
         [
           {
@@ -335,20 +299,13 @@
             "t": ": pass speech through enough cycles of recording and playback in a space, and the intelligible voice dissolves into the resonant frequencies of the room itself. Repeated transmission converges on the medium rather than the source."
           }
         ]
-      ],
-      "concepts": [
-        "lossy-compression",
-        "model-collapse"
       ]
     },
     {
       "id": "a200",
-      "section": "DIGITIZATION",
-      "time": "2:00",
       "start": 120,
-      "end": 140,
       "heading": "DIGITIZATION: THE SOUND OF LOSS",
-      "hear": null,
+      "section": "DIGITIZATION",
       "paragraphs": [
         [
           {
@@ -370,19 +327,13 @@
             "t": " diagnoses this exact bargain, where degraded copies gain circulation speed and reach precisely by shedding fidelity, context, and historical weight."
           }
         ]
-      ],
-      "concepts": [
-        "recuperation"
       ]
     },
     {
       "id": "a220",
-      "section": "DIGITIZATION",
-      "time": "2:20",
       "start": 140,
-      "end": 161.28,
       "heading": "DIGITIZATION: DETOURNEMENT",
-      "hear": null,
+      "section": "DIGITIZATION",
       "paragraphs": [
         [
           {
@@ -408,228 +359,7 @@
             "t": " that even critical aesthetic work is liable to be absorbed as a consumable commodity."
           }
         ]
-      ],
-      "concepts": [
-        "g-funk",
-        "cyberfunk",
-        "recuperation",
-        "replication",
-        "detournement"
       ]
-    }
-  ],
-  "items": [
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l001",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l002",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l003",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l004",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l005",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l006",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l007",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l008",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l009",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l010",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l011",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l012",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l013",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l014",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l015",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l016",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l017",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l018",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l019",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l020",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l021",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l022",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l023",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l024",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l025",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l026",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l027",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l035",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l037",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l038",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l041",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l044",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l045",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l046",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l047",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l048",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l049",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l050",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l051",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l054",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l061",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l062",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l064",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l065",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l066",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l067",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l068",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l069",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l070",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l072",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l073",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l077",
-      "annotation": null
-    },
-    {
-      "link": "at://did:web:dfunkt.art/art.dfunkt.lin.link/l078",
-      "annotation": null
     }
   ]
 }

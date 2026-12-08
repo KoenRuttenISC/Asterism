@@ -109,6 +109,13 @@
           return l ? el("span", null, "the link ", nameOf(l.subject), " ", el("span", { class: "rel" }, l.relation), " ", nameOf(l.object)) : a.subject; })();
     $("acts").append(el("li", null, el("span", { class: "act" }, a.act), " ", subj, ". ", ...actLine(a)));
   }
+  // seeds: one signed act each, by the steward, with its source; summarized so the graduation acts stay legible
+  const seeds = R.seeds || [];
+  if (seeds.length) {
+    const nTerms = seeds.filter((a) => concepts.get(a.subject)).length;
+    $("acts").append(el("li", null, el("span", { class: "act" }, "seed"), " ",
+      `The steward seeded ${nTerms} established terms and ${seeds.length - nTerms} sourced links, one signed act each, with its source.`));
+  }
 
   // ---- the web's issues
   $("issuelist").append(el("li", null, el("a", { href: ISSUE }, R.issue.title), " · edited by " + R.issue.editor +

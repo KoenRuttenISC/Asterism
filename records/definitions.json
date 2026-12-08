@@ -1,0 +1,23 @@
+[
+  {
+    "$type": "art.dfunkt.lin.definition",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.definition/cyberfunk-dfunkt",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "concept": "at://did:web:dfunkt.art/art.dfunkt.lin.concept/cyberfunk",
+    "text": "Cyberfunk denotes the technological and artificial nature of music expressed through processes of replication and recuperation."
+  }
+]
