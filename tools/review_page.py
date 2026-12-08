@@ -31,6 +31,7 @@ PRINT = """
   .flow, .spine, .gates { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
   .grad { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
   .outcomes { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .outcomes.two-out { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .outcomes::before { width: calc(25% - 16px) !important; }
   .stage:not(:last-child)::after, .gn:not(:last-child)::after { display: block !important; }
   .stage .phase, .stage .gtag { display: none !important; }

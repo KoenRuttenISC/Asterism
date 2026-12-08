@@ -48,6 +48,20 @@
 .gates .g.spec { border: 1.5px dashed var(--ink); }
 .phase, .gtag { display: none; }
 
+/* the two outcomes, each with a diagram: a scene web and a concept web, joined at the term or apart */
+.outcomes.two-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.webs { display: block; width: 100%; max-width: 420px; height: auto; margin: 6px auto 2px; }
+.webs ellipse { fill: none; stroke: var(--ink); stroke-width: 1.2; }
+.webs .w-concept { stroke-dasharray: 4 3; }
+.webs .edges line { stroke: var(--muted); stroke-width: 1; }
+.webs .nodes circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.webs .term { fill: var(--issue); stroke: var(--ink); stroke-width: 1.2; }
+.webs .claim { stroke: var(--issue); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.webs .folded { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; }
+.webs text { font-family: var(--font); font-size: 10.5px; fill: var(--muted); paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.webs .t-term { fill: var(--issue); font-weight: 700; }
+.webs .t-claim { fill: var(--issue); }
+
 /* graduation in detail: four acts in a row, then three outcomes */
 .grad { list-style: none; padding: 0; margin: 14px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
 .gn, .out { position: relative; border: 1.5px solid var(--ink); border-radius: 8px; padding: 10px 12px; background: #fff; }
@@ -60,7 +74,7 @@
 .gtag2::before { content: "who: "; color: var(--muted); }
 .out .as { font-weight: 400; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .03em; margin-left: 4px; }
 .outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 30px; position: relative; }
-.outcomes::before { content: "↓ adopt · decline · or a new web"; position: absolute; top: -24px; right: 0; width: calc(25% - 16px); text-align: center; font-size: 12px; color: var(--muted); }
+.outcomes::before { content: "↓ adopt, or decline"; position: absolute; top: -24px; right: 0; width: calc(25% - 16px); text-align: center; font-size: 12px; color: var(--muted); }
 @media (max-width: 900px) {
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage:not(:last-child)::after { display: none; }
@@ -72,5 +86,5 @@
   .gn:not(:last-child)::after { display: none; }
   .outcomes::before { width: 50%; }
 }
-@media (max-width: 520px) { .grad, .outcomes { grid-template-columns: 1fr; } .outcomes::before { width: 100%; } }
+@media (max-width: 520px) { .grad, .outcomes, .outcomes.two-out { grid-template-columns: 1fr; } .outcomes::before { width: 100%; } }
 @media (max-width: 520px) { .flow { grid-template-columns: 1fr; } }
