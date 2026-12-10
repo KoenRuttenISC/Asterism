@@ -13,6 +13,14 @@
 .button { display: inline-block; margin: 6px 0 2px; padding: 8px 14px; border-radius: 6px; background: var(--ink); color: var(--paper); text-decoration: none; }
 .button:hover { color: var(--paper); background: #333; }
 .hint { font-size: 13px !important; color: var(--muted); }
+/* why Asterism: the two forces and their cost, then the answer */
+.why { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.why.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.why .out { border-color: var(--issue); }
+.why .out.res, .why .out.ans { border-color: var(--ink); }
+.why .out p { font-size: 14px !important; line-height: 1.5 !important; }
+.why-to { margin: 20px 0 0; font-weight: 700; }
+@media (max-width: 640px) { .why, .why.three { grid-template-columns: 1fr; } }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .two ul { padding-left: 18px; margin: 0; }
 .two li { font-size: 14px; margin-bottom: 6px; }
