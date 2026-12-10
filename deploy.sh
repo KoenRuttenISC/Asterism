@@ -15,8 +15,9 @@ cp -R "$HERE/site/web" "$HERE/host/web"
 cp "$HERE/site/records.js" "$HERE/site/issue.css" "$HERE/host/"
 cp -R "$HERE/site/fonts" "$HERE/host/fonts"
 # the landing page at /about/ (the bare domain redirects there), and the newest signed extension
+# SKIP_ABOUT=1 leaves the landing page out (while its lede is still a placeholder)
 rm -rf "$HERE/host/about"
-cp -R "$HERE/site/about" "$HERE/host/about"
+if [ "${SKIP_ABOUT:-}" != 1 ]; then cp -R "$HERE/site/about" "$HERE/host/about"; else echo "note: landing page skipped (SKIP_ABOUT=1)"; fi
 XPI="$(ls -t "$HERE"/dist/*.xpi 2>/dev/null | head -1 || true)"
 if [ -n "$XPI" ]; then cp "$XPI" "$HERE/host/asterism.xpi"; else echo "note: no signed .xpi in dist/; the install link will 404"; fi
 cd "$HERE/host" && npx --yes vercel deploy --prod
