@@ -85,21 +85,22 @@ HIERARCHICAL = {"partOf", "versionOf", "descendsFrom", "madeUnder", "revises", "
 CONCEPT_KINDS = {"standard", "idea", "practice"}
 WEB_RKEY = "demo"
 
-# The core record set (research/lin_records_spec.md, 8 Dec). Records carry only these fields; everything else the
-# client shows is computed from the records (state) or is display data the proof of concept keeps beside them.
+# The core record set (research/lin_records_spec.md, 8 Dec, revised 10 Dec). Records carry only these fields; everything
+# else the client shows is computed from the records (state) or is display data the proof of concept keeps beside them.
 COMMON = {"$type", "uri", "did", "createdAt", "terms", "supersedes"}
 SPEC = {   # type: (required, optional)
-    "work": ({"title", "kind", "medium"}, {"credits", "date", "sources", "ids", "status"}),
+    "work": ({"title", "kind", "medium"}, {"credits", "contributors", "date", "sources", "ids", "status"}),
     "concept": ({"label", "kind"}, {"altLabels", "coinedIn", "source"}),
     "definition": ({"concept", "text"}, {"anchor"}),
     "link": ({"subject", "object", "relation"}, {"voice", "anchor", "reason", "citation", "interest"}),
-    "collection": ({"title", "kind", "annotations"}, {"medium", "timing", "url", "support", "sections"}),
+    "collection": ({"title", "kind", "annotations"}, {"work", "medium", "timing", "url", "support", "sections"}),
     "web": ({"title", "stewards"}, {"description", "url", "curators", "pact", "edge", "forkOf"}),
     "admission": ({"web", "member", "vouchedBy"}, set()),
     "stateChange": ({"web", "subject", "act"}, {"passage", "from", "definition", "reason"}),
 }
 ACTS = {"propose", "adopt", "fold", "seed", "supersede", "hideFromEdge", "delist", "revokeAdmission"}
-ANNOTATION_FIELDS = ("id", "start", "heading", "hear", "section", "paragraphs")
+ANNOTATION_FIELDS = ("id", "start", "heading", "hear", "section", "paragraphs", "works")   # works: [{work, use}]
+USES = {"link", "embed"}
 
 
 def split(rec):
@@ -112,6 +113,16 @@ def split(rec):
         out["passage"] = {k: v for k, v in out["passage"].items() if k != "link"}
     if kind == "collection":
         out["annotations"] = [{k: a[k] for k in ANNOTATION_FIELDS if a.get(k) is not None} for a in out["annotations"]]
+        if out.get("kind") in ("issue", "mixtape") and "work" not in out:      # 10 Dec: an issue is also a Work
+            problems.append(f"{rec['uri']}: {out['kind']} lacks its Work ('work')")
+        for a in out["annotations"]:
+            if out.get("timing") == "timed" and "start" not in a:
+                problems.append(f"{rec['uri']}: annotation {a['id']} in a timed collection lacks 'start'")
+            if not a.get("paragraphs") and not a.get("works"):
+                problems.append(f"{rec['uri']}: annotation {a['id']} has neither paragraphs nor works")
+            for w in a.get("works", []):
+                if w.get("use") not in USES:
+                    problems.append(f"{rec['uri']}: annotation {a['id']}: use must be link or embed")
     for k in req:
         if k not in out:
             problems.append(f"{rec['uri']}: {kind} lacks required field {k!r}")
@@ -456,8 +467,13 @@ def main():
         c["state"] = "adopted" if c["uri"] in held else "proposed" if c["uri"] in proposed else "none"
 
     # ---- the issue and the demo web ----
+    # 10 Dec: the issue is also a Work (kind issue), signed by its maker, so it can be credited, linked to and answered.
+    # Kept out of `works`: it is not a node on the map.
+    issue_work = {**base("work", ISSUE_ID), "title": "Cyberfunk #1", "kind": "issue", "medium": "mixed",
+                  "credits": f"edited by {HANDLE}", "contributors": [{"did": DID, "role": "editor"}],
+                  "sources": [{"url": ISSUE_URL}]}
     issue ={**base("collection", ISSUE_ID), "title": "Cyberfunk #1", "editor": HANDLE, "kind": "issue",
-             "url": ISSUE_URL, "medium": uri("work", TRACK_ID), "timing": "timed",
+             "work": issue_work["uri"], "url": ISSUE_URL, "medium": uri("work", TRACK_ID), "timing": "timed",
              "sections": sections,
              "annotations": [{k: a[k] for k in ("id", "section", "time", "start", "end", "heading", "hear", "paragraphs", "concepts")}
                              for a in anns],
@@ -500,7 +516,7 @@ def main():
     # (each record with its computed state and the proof of concept's display data beside it)
     OUT.mkdir(exist_ok=True)
     dump = lambda o: json.dumps(o, ensure_ascii=False, indent=2)
-    (OUT / "works.json").write_text(dump([split(w) for w in works.values()]))
+    (OUT / "works.json").write_text(dump([split(w) for w in works.values()] + [split(issue_work)]))
     (OUT / "concepts.json").write_text(dump([split(c) for c in concepts.values()]))
     (OUT / "definitions.json").write_text(dump([split(d) for d in definitions]))
     (OUT / "links.json").write_text(dump([split(l) for l in links if not l.get("derived")]))
@@ -509,7 +525,7 @@ def main():
     (OUT / "issue.json").write_text(dump(split(issue)))
     (OUT / "web.json").write_text(dump(split(web)))
     bundle = {"works": list(works.values()), "concepts": list(concepts.values()), "links": links,
-              "changes": changes, "seeds": seeds, "issue": issue, "web": web, "editor": HANDLE}
+              "changes": changes, "seeds": seeds, "issue": issue, "issueWork": issue_work, "web": web, "editor": HANDLE}
     js = ("// generated by build_records.py: the records in records/*.json, with the state a client computes from\n"
           "// them and the proof of concept's display data beside each one; do not edit\nwindow.LIN_RECORDS = "
           + json.dumps(bundle, ensure_ascii=False) + ";\n")

@@ -945,5 +945,39 @@
     "credits": "Snoop Doggy Dogg",
     "date": "1993",
     "status": "available"
+  },
+  {
+    "$type": "art.dfunkt.lin.work",
+    "uri": "at://did:web:dfunkt.art/art.dfunkt.lin.work/cyberfunk-1-issue",
+    "did": "did:web:dfunkt.art",
+    "createdAt": "2026-12-06T00:00:00Z",
+    "terms": {
+      "version": "lin-default-draft-1",
+      "aiTraining": "reserved",
+      "allows": [
+        "read",
+        "link",
+        "quote",
+        "index",
+        "archive",
+        "research"
+      ],
+      "attribution": "required"
+    },
+    "title": "Cyberfunk #1",
+    "kind": "issue",
+    "medium": "mixed",
+    "credits": "edited by dfunkt",
+    "contributors": [
+      {
+        "did": "did:web:dfunkt.art",
+        "role": "editor"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://asterism.dfunkt.art/cyberfunk-1"
+      }
+    ]
   }
 ]
