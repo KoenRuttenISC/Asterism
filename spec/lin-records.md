@@ -222,6 +222,7 @@ A starting point a scene amends, never a rule the protocol imposes (the federal 
 | Founding | The scene's existing collective signs the Web record, with at least 3 stewards. Their reasons are public. |
 | Deciders | *field* `deciders: panel`, `panelSize`: 3 members drawn by lot for each proposal, excluding the parties' vouch chains. Pseudonymous to the parties; the ruling is signed as the panel, with public reasons. A scene may choose standing curators instead (nominated by members, confirmed by steward quorum, 12-month terms). |
 | Recall | By steward quorum, or by petition of a set share of members. |
+| Steward terms | Fixed, staggered terms (default: 6 months; at most 2 in a row, then a break of one term), so the roster never changes all at once. Recall still applies within a term. Spreads the administrative load and keeps the role from becoming anyone's own. |
 | Vocabulary decisions | Proposals come from members, once others have taken the term or link up (*field* `floor`, optional; the panel may still adopt an emerging link on a strong argument). *field* `quorum`: a majority of the panel to adopt, fold or return, always with a reason. *field* `reviewPeriod`: 7 days. No one decides on their own proposal. |
 | Sanctions | Warning, then delisting from the web's map, then exclusion. Decided by a drawn panel, with reasons. Never deletion of anyone's records. |
 | Admission | Any member vouches; a steward signs. Each member has a limited number of cards per period. |
