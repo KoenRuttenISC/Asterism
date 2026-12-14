@@ -11,3 +11,4 @@ host/issue.css
 dist/
 host/about/
 host/asterism.xpi
+extension/.amo-upload-uuid

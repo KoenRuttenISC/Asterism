@@ -1,4 +1,4 @@
-// The issue page (spec: research/asterism_poc_ui_spec.md, "The issue page").
+// The issue page.
 // Nothing here opens or pauses on its own (FR-P0-02); the narrative is paged, one annotation
 // per page, and the medium turns the pages unless the reader has turned them. Nothing is sent anywhere;
 // the last position is kept in this browser only (AX-03).

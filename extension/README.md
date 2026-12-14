@@ -2,7 +2,7 @@
 
 The web around the page you're on: links a web has selected (red), the issue's own links on top (blue), and your path (black). Hover over or tap a link's tag for its relation, author, status and reason.
 
-Spec: `research/asterism_poc_ui_spec.md`. The records come from `../build_records.py`, which also writes `records.js` here.
+Record spec: `../spec/lin-records.md`. The records come from `../build_records.py`, which also writes `records.js` here.
 
 ## Try it in Firefox (desktop)
 

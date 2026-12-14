@@ -1,5 +1,5 @@
 {
-  "_note": "Work-to-work links, from research/asterism_poc_texts/candidate_links.md (Claude's findings, 5-6 Dec). The user decides: set status to 'approved' or delete the entry, and write every reason. 'layer' is 'web' (selected in the demo web) or 'issue' (an issue link, not in a web). The build prints a TODO for every candidate and every missing reason; the page goes public only without TODOs.",
+  "_note": "Work-to-work links (Claude's findings, 5-6 Dec). The user decides: set status to 'approved' or delete the entry, and write every reason. 'layer' is 'web' (selected in the demo web) or 'issue' (an issue link, not in a web). The build prints a TODO for every candidate and every missing reason; the page goes public only without TODOs.",
 
   "_triage": "7 Dec (notes: 'A web of meaning'). Authored links carry meaning only; every one needs the user's reason. 'kind': 'fact' = checkable, held by a source; it stops being a drawn link and becomes information on a work's card ('card' says what it shows), needing no reason. 'meaning' = a judgement no descriptor gives; drawn on the map, reason required. 'voice': 'intent' = the artist on their own work (dfunkt on dfunkt), 'interpretation' = the editor on others' work; the two are labelled apart. 'note' holds Claude's flags. The build does not read 'kind' yet.",
 

@@ -1,8 +1,8 @@
-"""Build the proof-of-concept records (spec: research/asterism_poc_ui_spec.md, round 4/5, 6 Dec 2026).
+"""Build the proof-of-concept records (record spec: spec/lin-records.md).
 
 Reads
-  research/asterism_poc_texts/fragments.md   the annotations (the user's copy)
-  research/asterism_poc_texts/parents.md     section titles and which annotations they hold
+  texts/fragments.md                         the annotations (the author's copy)
+  texts/parents.md                           section titles and which annotations they hold
   source/catalog.json                        works the annotations reference, keyed by URL
   source/extra_works.json                    works no annotation references directly
   source/work_links.json                     work-to-work links (candidates until the user approves them);
@@ -12,7 +12,7 @@ Reads
 Writes
   records/works.json, concepts.json, definitions.json, links.json, changes.json, admissions.json, issue.json, web.json
                                              the records as the protocol has them: only the fields of
-                                             research/lin_records_spec.md, checked here
+                                             spec/lin-records.md, checked here
   site/records.js and extension/records.js   the client's bundle: each record with the state computed from the acts
                                              (in the web, proposed) and the proof of concept's display data beside it
 Prints every problem: ERROR lines fail the build; TODO lines are content still owed.
@@ -23,7 +23,7 @@ import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TEXTS = ROOT.parent / "research" / "asterism_poc_texts"
+TEXTS = ROOT / "texts"
 SRC = ROOT / "source"
 OUT = ROOT / "records"
 
@@ -85,7 +85,7 @@ HIERARCHICAL = {"partOf", "versionOf", "descendsFrom", "madeUnder", "revises", "
 CONCEPT_KINDS = {"standard", "idea", "practice"}
 WEB_RKEY = "demo"
 
-# The core record set (research/lin_records_spec.md, 8 Dec, revised 10 Dec). Records carry only these fields; everything
+# The core record set (spec/lin-records.md). Records carry only these fields; everything
 # else the client shows is computed from the records (state) or is display data the proof of concept keeps beside them.
 COMMON = {"$type", "uri", "did", "createdAt", "terms", "supersedes"}
 SPEC = {   # type: (required, optional)
